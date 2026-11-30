@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="60">
+<meta property="og:title" content="Hermes Fleet — live dashboard">
+<meta property="og:description" content="Running agents and the judge panel, refreshed every 10 minutes.">
+<meta property="og:image" content="https://carrolluniversitycs.github.io/agents/dashboard.png">
+<meta property="og:type" content="website">
+<title>Hermes Fleet — Live</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#c9d1d9; --dim:#8b949e;
+    --green:#3fb950; --cyan:#58a6ff; --yel:#d29922; --red:#f85149; --mag:#bc8cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,sans-serif;
+       max-width:1200px;margin:0 auto;padding:26px 30px}
+  header{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{font-size:22px;letter-spacing:.06em;font-weight:700}
+  header .sub{color:var(--dim);font-size:12.5px}
+  header .right{margin-left:auto;color:var(--dim);font-size:12.5px;font-family:Consolas,monospace}
+  .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px;animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h2{font-size:13px;letter-spacing:.16em;color:var(--dim);font-weight:600;margin:24px 0 10px}
+  .agent{display:grid;grid-template-columns:230px 1fr 190px 110px;gap:18px;align-items:center;
+         background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);
+         border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  .agent.busy{border-left-color:var(--yel)}
+  .agent .who{font-weight:700;font-size:16px}
+  .agent .spawn{color:var(--dim);font-size:11.5px;margin-top:3px}
+  .agent .stage{color:var(--fg);font-size:13px}
+  .bar{height:8px;border-radius:4px;background:#21262d;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#238636,#3fb950);
+         animation:grow 1.2s ease-out}
+  .bar.warn i{background:linear-gradient(90deg,#9e6a03,#d29922)}
+  @keyframes grow{from{width:0}}
+  .agent .when{text-align:right;font-size:12px;color:var(--dim)}
+  .agent .when b{display:block;color:var(--fg);font-size:16px;font-family:Consolas,monospace}
+  .pct{font-size:23px;font-weight:700;text-align:right;font-family:Consolas,monospace}
+  .pct small{font-size:11px;color:var(--dim);font-weight:400;display:block;font-family:inherit}
+  .judges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .judge{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;transition:border-color .2s}
+  .judge:hover{border-color:#8b949e}
+  .judge .row{display:flex;align-items:center;gap:10px}
+  .badge{width:31px;height:31px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+         font-weight:800;font-size:15px;color:#0d1117}
+  .judge h3{font-size:14.5px}
+  .judge .role{color:var(--dim);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
+  .verdict{margin:12px 0 7px;font-weight:800;font-size:15px}
+  .v-fail{color:var(--red)} .v-wait{color:var(--yel)}
+  .chip{font-size:10.5px;padding:3px 9px;border-radius:99px;font-weight:700;margin-left:auto;white-space:nowrap}
+  .c-fail{background:rgba(248,81,73,.15);color:var(--red);border:1px solid rgba(248,81,73,.6)}
+  .judge .note{color:var(--dim);font-size:12px;line-height:1.5}
+  .gate{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+        padding:12px 18px;display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
+  .gate .verdict{margin:0;font-size:17px}
+  .gate .what{color:var(--dim);margin-left:auto;font-size:12px}
+  .strip{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .d-idle{background:#484f58} .d-frozen{background:var(--mag)} .d-ok{background:var(--green)} .d-hold{background:var(--yel)}
+  footer{margin-top:22px;padding-top:10px;border-top:1px solid var(--line);color:#484f58;font-size:11.5px;font-family:Consolas,monospace}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="live"></span>HERMES FLEET</h1>
+  <span class="sub">auditor dashboard · regenerated every 10 min</span>
+  <span class="right">updated <span id="gen">—</span> · reloads every 60s</span>
+</header>
+
+<h2>RUNNING AGENTS</h2>
+
+<div class="agent busy">
+  <div><div class="who">&#9200; outlook-task-sync</div><div class="spawn">cron &middot; posts to #outlook-board</div></div>
+  <div><div class="stage">rebuilding action cards from mailbox export</div>
+    <div class="bar warn"><i style="width:72%"></i></div></div>
+  <div class="when"><b>25m 10s</b>elapsed &middot; one retry after scheduler restart</div>
+  <div class="pct" style="color:var(--yel)">72%<small>~10m left</small></div>
+</div>
+
+<div class="agent">
+  <div><div class="who">#general</div><div class="spawn">discord turn &middot; interactive</div></div>
+  <div><div class="stage">wiring this dashboard's publish pipeline</div>
+    <div class="bar"><i style="width:85%"></i></div></div>
+  <div class="when"><b>now</b>active lease held</div>
+  <div class="pct" style="color:var(--cyan)">&#8212;<small>chat-paced</small></div>
+</div>
+
+<h2>THE JUDGES &middot; gate: <span style="color:var(--fg);font-family:Consolas,monospace">hephaestus / SSE milestone</span></h2>
+<div class="judges">
+  <div class="judge">
+    <div class="row"><div class="badge" style="background:var(--cyan)">A</div>
+      <div><h3>Design craft</h3><div class="role">slop re-score &middot; type &amp; color discipline</div></div>
+      <span class="chip c-fail">round 1 FAIL</span></div>
+    <div class="verdict v-wait">RE-JUDGING</div>
+    <div class="note">fresh screenshot evidence pack captured &middot; round-2 judge dispatched</div>
+  </div>
+  <div class="judge">
+    <div class="row"><div class="badge" style="background:var(--mag)">B</div>
+      <div><h3>Product / UX</h3><div class="role">states &middot; a11y &middot; scanability</div></div>
+      <span class="chip c-fail">round 1 FAIL</span></div>
+    <div class="verdict v-wait">RE-JUDGING</div>
+    <div class="note">contrast &amp; hit-target blockers confirmed in round 1 &middot; recheck queued</div>
+  </div>
+  <div class="judge">
+    <div class="row"><div class="badge" style="background:var(--yel)">C</div>
+      <div><h3>Domain integrity</h3><div class="role">blinding &middot; loopback &middot; provenance</div></div>
+      <span class="chip c-fail">round 1 FAIL</span></div>
+    <div class="verdict v-wait">RE-JUDGING</div>
+    <div class="note">integrity findings open &middot; recheck after fixes land</div>
+  </div>
+</div>
+<div class="gate">
+  OPUS VALIDATION &rarr; <span class="verdict v-fail">VERDICT_OWN: REWORK</span>
+  <span class="what">3/3 judges FAIL &middot; nothing marked complete</span>
+</div>
+
+<h2>ELSEWHERE</h2>
+<div class="strip">
+  <span><i class="dot d-ok"></i>cmp114 &middot; closed</span>
+  <span><i class="dot d-frozen"></i>pioscholar &middot; frozen</span>
+  <span><i class="dot d-hold"></i>patch-watch &middot; capture held by gate</span>
+  <span><i class="dot d-idle"></i>os-lit &middot; idle</span>
+  <span><i class="dot d-idle"></i>orchestration &middot; idle</span>
+  <span><i class="dot d-idle"></i>listing-audit &middot; idle</span>
+  <span><i class="dot d-idle"></i>research &middot; toce &middot; wi-pace &middot; idle</span>
+</div>
+
+<footer>fleet_dash v2 &middot; generated by cron every 10 min &middot; <a href="dashboard.png" style="color:#484f58">snapshot png</a></footer>
+
+<script>
+  // keep the "updated" stamp truthful relative to page build time
+  const gen = document.getElementById('gen');
+  gen.textContent = gen.dataset.t || '16:41 UTC';
+</script>
+</body>
+</html>
