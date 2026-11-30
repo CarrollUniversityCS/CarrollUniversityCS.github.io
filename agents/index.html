@@ -1,139 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="60">
-<meta property="og:title" content="Hermes Fleet — live dashboard">
-<meta property="og:description" content="Running agents and the judge panel, refreshed every 10 minutes.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="60">
+<meta property="og:title" content="Hermes Fleet — connection map">
+<meta property="og:description" content="Agents, judges and gates as a live graph — regenerated every 10 minutes.">
 <meta property="og:image" content="https://carrolluniversitycs.github.io/agents/dashboard.png">
-<meta property="og:type" content="website">
-<title>Hermes Fleet — Live</title>
-<style>
-  :root{
-    --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#c9d1d9; --dim:#8b949e;
-    --green:#3fb950; --cyan:#58a6ff; --yel:#d29922; --red:#f85149; --mag:#bc8cff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,sans-serif;
-       max-width:1200px;margin:0 auto;padding:26px 30px}
-  header{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  header h1{font-size:22px;letter-spacing:.06em;font-weight:700}
-  header .sub{color:var(--dim);font-size:12.5px}
-  header .right{margin-left:auto;color:var(--dim);font-size:12.5px;font-family:Consolas,monospace}
-  .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px;animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-  h2{font-size:13px;letter-spacing:.16em;color:var(--dim);font-weight:600;margin:24px 0 10px}
-  .agent{display:grid;grid-template-columns:230px 1fr 190px 110px;gap:18px;align-items:center;
-         background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);
-         border-radius:10px;padding:14px 18px;margin-bottom:10px}
-  .agent.busy{border-left-color:var(--yel)}
-  .agent .who{font-weight:700;font-size:16px}
-  .agent .spawn{color:var(--dim);font-size:11.5px;margin-top:3px}
-  .agent .stage{color:var(--fg);font-size:13px}
-  .bar{height:8px;border-radius:4px;background:#21262d;overflow:hidden;margin-top:8px}
-  .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#238636,#3fb950);
-         animation:grow 1.2s ease-out}
-  .bar.warn i{background:linear-gradient(90deg,#9e6a03,#d29922)}
-  @keyframes grow{from{width:0}}
-  .agent .when{text-align:right;font-size:12px;color:var(--dim)}
-  .agent .when b{display:block;color:var(--fg);font-size:16px;font-family:Consolas,monospace}
-  .pct{font-size:23px;font-weight:700;text-align:right;font-family:Consolas,monospace}
-  .pct small{font-size:11px;color:var(--dim);font-weight:400;display:block;font-family:inherit}
-  .judges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .judge{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;transition:border-color .2s}
-  .judge:hover{border-color:#8b949e}
-  .judge .row{display:flex;align-items:center;gap:10px}
-  .badge{width:31px;height:31px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-         font-weight:800;font-size:15px;color:#0d1117}
-  .judge h3{font-size:14.5px}
-  .judge .role{color:var(--dim);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
-  .verdict{margin:12px 0 7px;font-weight:800;font-size:15px}
-  .v-fail{color:var(--red)} .v-wait{color:var(--yel)}
-  .chip{font-size:10.5px;padding:3px 9px;border-radius:99px;font-weight:700;margin-left:auto;white-space:nowrap}
-  .c-fail{background:rgba(248,81,73,.15);color:var(--red);border:1px solid rgba(248,81,73,.6)}
-  .judge .note{color:var(--dim);font-size:12px;line-height:1.5}
-  .gate{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
-        padding:12px 18px;display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
-  .gate .verdict{margin:0;font-size:17px}
-  .gate .what{color:var(--dim);margin-left:auto;font-size:12px}
-  .strip{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12px}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-  .d-idle{background:#484f58} .d-frozen{background:var(--mag)} .d-ok{background:var(--green)} .d-hold{background:var(--yel)}
-  footer{margin-top:22px;padding-top:10px;border-top:1px solid var(--line);color:#484f58;font-size:11.5px;font-family:Consolas,monospace}
-</style>
-</head>
-<body>
-
-<header>
-  <h1><span class="live"></span>HERMES FLEET</h1>
-  <span class="sub">auditor dashboard · regenerated every 10 min</span>
-  <span class="right">updated <span id="gen">—</span> · reloads every 60s</span>
-</header>
-
-<h2>RUNNING AGENTS</h2>
-
-<div class="agent busy">
-  <div><div class="who">&#9200; outlook-task-sync</div><div class="spawn">cron &middot; posts to #outlook-board</div></div>
-  <div><div class="stage">rebuilding action cards from mailbox export</div>
-    <div class="bar warn"><i style="width:72%"></i></div></div>
-  <div class="when"><b>25m 10s</b>elapsed &middot; one retry after scheduler restart</div>
-  <div class="pct" style="color:var(--yel)">72%<small>~10m left</small></div>
-</div>
-
-<div class="agent">
-  <div><div class="who">#general</div><div class="spawn">discord turn &middot; interactive</div></div>
-  <div><div class="stage">wiring this dashboard's publish pipeline</div>
-    <div class="bar"><i style="width:85%"></i></div></div>
-  <div class="when"><b>now</b>active lease held</div>
-  <div class="pct" style="color:var(--cyan)">&#8212;<small>chat-paced</small></div>
-</div>
-
-<h2>THE JUDGES &middot; gate: <span style="color:var(--fg);font-family:Consolas,monospace">hephaestus / SSE milestone</span></h2>
-<div class="judges">
-  <div class="judge">
-    <div class="row"><div class="badge" style="background:var(--cyan)">A</div>
-      <div><h3>Design craft</h3><div class="role">slop re-score &middot; type &amp; color discipline</div></div>
-      <span class="chip c-fail">round 1 FAIL</span></div>
-    <div class="verdict v-wait">RE-JUDGING</div>
-    <div class="note">fresh screenshot evidence pack captured &middot; round-2 judge dispatched</div>
-  </div>
-  <div class="judge">
-    <div class="row"><div class="badge" style="background:var(--mag)">B</div>
-      <div><h3>Product / UX</h3><div class="role">states &middot; a11y &middot; scanability</div></div>
-      <span class="chip c-fail">round 1 FAIL</span></div>
-    <div class="verdict v-wait">RE-JUDGING</div>
-    <div class="note">contrast &amp; hit-target blockers confirmed in round 1 &middot; recheck queued</div>
-  </div>
-  <div class="judge">
-    <div class="row"><div class="badge" style="background:var(--yel)">C</div>
-      <div><h3>Domain integrity</h3><div class="role">blinding &middot; loopback &middot; provenance</div></div>
-      <span class="chip c-fail">round 1 FAIL</span></div>
-    <div class="verdict v-wait">RE-JUDGING</div>
-    <div class="note">integrity findings open &middot; recheck after fixes land</div>
-  </div>
-</div>
-<div class="gate">
-  OPUS VALIDATION &rarr; <span class="verdict v-fail">VERDICT_OWN: REWORK</span>
-  <span class="what">3/3 judges FAIL &middot; nothing marked complete</span>
-</div>
-
-<h2>ELSEWHERE</h2>
-<div class="strip">
-  <span><i class="dot d-ok"></i>cmp114 &middot; closed</span>
-  <span><i class="dot d-frozen"></i>pioscholar &middot; frozen</span>
-  <span><i class="dot d-hold"></i>patch-watch &middot; capture held by gate</span>
-  <span><i class="dot d-idle"></i>os-lit &middot; idle</span>
-  <span><i class="dot d-idle"></i>orchestration &middot; idle</span>
-  <span><i class="dot d-idle"></i>listing-audit &middot; idle</span>
-  <span><i class="dot d-idle"></i>research &middot; toce &middot; wi-pace &middot; idle</span>
-</div>
-
-<footer>fleet_dash v2 &middot; generated by cron every 10 min &middot; <a href="dashboard.png" style="color:#484f58">snapshot png</a></footer>
-
-<script>
-  // keep the "updated" stamp truthful relative to page build time
-  const gen = document.getElementById('gen');
-  gen.textContent = gen.dataset.t || '16:41 UTC';
-</script>
-</body>
-</html>
+<title>Hermes Fleet — Live</title><style>
+body{background:#0d1117;color:#c9d1d9;font-family:"Segoe UI",system-ui,sans-serif;max-width:1260px;margin:0 auto;padding:20px}
+header{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1px solid #30363d;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:20px;letter-spacing:.06em}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3fb950;margin-right:7px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.3}}
+.right{margin-left:auto;color:#484f58;font:12px Consolas,monospace}
+.legend{display:flex;gap:18px;font-size:11.5px;color:#8b949e;margin:2px 0 4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+footer{margin-top:6px;color:#484f58;font:11.5px Consolas,monospace} a{color:#484f58}
+</style></head><body>
+<header><h1><span class="live"></span>HERMES FLEET · CONNECTION MAP</h1>
+<span class="right">updated 11:33 CST · auto-refresh 60s · regenerated every 10 min</span></header>
+<div class="legend"><span><i style="background:#3fb950"></i>thinking / running (halo)</span><span><i style="background:#d29922"></i>awaiting / held</span><span><i style="background:#8b949e"></i>waiting turn (dashed)</span><span><i style="background:#f85149"></i>failed gate / rework</span><span><i style="background:#484f58"></i>idle</span></div>
+<svg viewBox="0 0 1220 780" width="1220" height="780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs>
+<path d="M 330 147 C 300 195, 228 215, 228 300 L 228 590" fill="none" stroke="#21262d" stroke-width="1.4"/>
+<path d="M 102 590 L 1117 590" fill="none" stroke="#21262d" stroke-width="1.4"/>
+<line x1="102" y1="590" x2="102" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="247" y1="590" x2="247" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="392" y1="590" x2="392" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="537" y1="590" x2="537" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="682" y1="590" x2="682" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="827" y1="590" x2="827" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="972" y1="590" x2="972" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<line x1="1117" y1="590" x2="1117" y2="614" stroke="#21262d" stroke-width="1.4"/>
+<path d="M 200 102 L 280 108" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr)" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1s" repeatCount="indefinite"/></path><text x="248" y="97" fill="#3fb950" font-size="10.5" font-family="Consolas,monospace">turn</text>
+<path d="M 200 285 L 280 288" fill="none" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1s" repeatCount="indefinite"/></path>
+<path d="M 470 130 L 520 336" fill="none" stroke="#d29922" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr)" opacity=".9"></path><text x="503" y="225" fill="#d29922" font-size="10.5" font-family="Consolas,monospace">handoff</text>
+<path d="M 700 352 L 800 155" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr)" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1s" repeatCount="indefinite"/></path><text x="758" y="246" fill="#3fb950" font-size="10.5" font-family="Consolas,monospace">dispatch J1</text>
+<path d="M 985 152 L 1063 230" fill="none" stroke="#484f58" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr)" opacity=".9"></path><text x="1032" y="183" fill="#484f58" font-size="10.5" font-family="Consolas,monospace">then</text>
+<path d="M 1085 310 L 1085 350" fill="none" stroke="#484f58" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr)" opacity=".9"></path><text x="1093" y="322" fill="#484f58" font-size="10.5" font-family="Consolas,monospace">then</text>
+<path d="M 1010 430 L 935 458" fill="none" stroke="#484f58" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr)" opacity=".9"></path><text x="980" y="436" fill="#484f58" font-size="10.5" font-family="Consolas,monospace">3/3 required</text>
+<path d="M 737 470 C 698.5 520, 698.5 464, 560 414" fill="none" stroke="#f85149" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr)" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1s" repeatCount="indefinite"/></path><text x="694" y="477" fill="#f85149" font-size="10.5" font-family="Consolas,monospace">REWORK loop</text>
+<g><rect x="40" y="72" width="160" height="60" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/><circle cx="120.0" cy="102.0" r="84.0" fill="none" stroke="#3fb950" stroke-width="1.5" opacity=".5"><animate attributeName="r" values="84.0;94.0" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="58" cy="92" r="5" fill="#3fb950"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="72" y="97" fill="#c9d1d9" font-size="14" font-weight="700">💬 Jack</text><text x="54" y="119" fill="#8b949e" font-size="11">discord #general</text><text x="186" y="121" fill="#3fb950" font-size="11" text-anchor="end" font-family="Consolas,monospace">here</text></g>
+<g><rect x="40" y="258" width="160" height="60" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/><circle cx="58" cy="278" r="5" fill="#3fb950"></circle><text x="72" y="283" fill="#c9d1d9" font-size="14" font-weight="700">⏰ cron</text><text x="54" y="305" fill="#8b949e" font-size="11">scheduler</text><text x="186" y="307" fill="#3fb950" font-size="11" text-anchor="end" font-family="Consolas,monospace">tick ok</text></g>
+<g><rect x="280" y="75" width="190" height="72" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/><circle cx="375.0" cy="111.0" r="99.0" fill="none" stroke="#3fb950" stroke-width="1.5" opacity=".5"><animate attributeName="r" values="99.0;109.0" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="298" cy="95" r="5" fill="#3fb950"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="312" y="100" fill="#c9d1d9" font-size="14" font-weight="700">default agent</text><text x="294" y="122" fill="#8b949e" font-size="11">interactive turn · #general</text><text x="456" y="136" fill="#3fb950" font-size="11" text-anchor="end" font-family="Consolas,monospace">now</text></g>
+<g><rect x="280" y="258" width="190" height="64" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/><circle cx="298" cy="278" r="5" fill="#3fb950"></circle><text x="312" y="283" fill="#c9d1d9" font-size="14" font-weight="700">outlook-task-sync</text><text x="294" y="305" fill="#8b949e" font-size="11">rebuild action cards</text><text x="456" y="311" fill="#3fb950" font-size="11" text-anchor="end" font-family="Consolas,monospace">done 10:51 ✓</text></g>
+<g><rect x="520" y="340" width="180" height="72" rx="12" fill="#161b22" stroke="#d29922" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="538" cy="360" r="5" fill="#d29922"></circle><text x="552" y="365" fill="#c9d1d9" font-size="14" font-weight="700">orchestration</text><text x="534" y="387" fill="#8b949e" font-size="11">hephaestus · SSE milestone</text><text x="686" y="401" fill="#d29922" font-size="11" text-anchor="end" font-family="Consolas,monospace">awaiting 3/3</text></g>
+<g><rect x="800" y="68" width="200" height="84" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/><circle cx="900.0" cy="110.0" r="104.0" fill="none" stroke="#3fb950" stroke-width="1.5" opacity=".5"><animate attributeName="r" values="104.0;114.0" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="818" cy="88" r="5" fill="#3fb950"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="832" y="93" fill="#c9d1d9" font-size="14" font-weight="700">JUDGE A · design</text><text x="814" y="115" fill="#8b949e" font-size="11">slop re-score · type/color</text><text x="986" y="141" fill="#3fb950" font-size="11" text-anchor="end" font-family="Consolas,monospace">round 2 · judging</text></g>
+<g><rect x="980" y="230" width="190" height="80" rx="12" fill="#161b22" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="998" cy="250" r="5" fill="#8b949e"></circle><text x="1012" y="255" fill="#c9d1d9" font-size="14" font-weight="700">JUDGE B · UX</text><text x="994" y="277" fill="#8b949e" font-size="11">states · a11y</text><text x="1156" y="299" fill="#8b949e" font-size="11" text-anchor="end" font-family="Consolas,monospace">queued behind J1</text></g>
+<g><rect x="980" y="350" width="190" height="80" rx="12" fill="#161b22" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="998" cy="370" r="5" fill="#8b949e"></circle><text x="1012" y="375" fill="#c9d1d9" font-size="14" font-weight="700">JUDGE C · domain</text><text x="994" y="397" fill="#8b949e" font-size="11">blinding · provenance</text><text x="1156" y="419" fill="#8b949e" font-size="11" text-anchor="end" font-family="Consolas,monospace">queued behind J2</text></g>
+<g><rect x="740" y="450" width="200" height="66" rx="12" fill="#161b22" stroke="#f85149" stroke-width="1.2"/><circle cx="758" cy="470" r="5" fill="#f85149"></circle><text x="772" y="475" fill="#c9d1d9" font-size="14" font-weight="700">OPUS validation</text><text x="754" y="497" fill="#8b949e" font-size="11">gate verdict</text><text x="926" y="505" fill="#f85149" font-size="11" text-anchor="end" font-family="Consolas,monospace">REWORK ×3</text></g>
+<text x="300" y="578" fill="#8b949e" font-size="12" letter-spacing="2">PROJECT SWARM · spawned by default</text>
+<g><circle cx="102" cy="664" r="24" fill="#161b22" stroke="#3fb950" stroke-width="1.3"/><text x="102" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">cmp114</text></g><text x="102" y="702" fill="#3fb950" font-size="9.5" text-anchor="middle">closed</text>
+<g><circle cx="247" cy="664" r="24" fill="#161b22" stroke="#bc8cff" stroke-width="1.3"/><text x="247" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">pioschola</text></g><text x="247" y="702" fill="#bc8cff" font-size="9.5" text-anchor="middle">frozen</text>
+<g><circle cx="392" cy="664" r="24" fill="#161b22" stroke="#d29922" stroke-width="2"/><text x="392" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">patch-wat</text><circle cx="392" cy="664" r="24" fill="none" stroke="#d29922"><animate attributeName="r" values="24;33" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.6s" repeatCount="indefinite"/></circle></g><text x="392" y="702" fill="#d29922" font-size="9.5" text-anchor="middle">GATE HOLD</text>
+<g><circle cx="537" cy="664" r="24" fill="#161b22" stroke="#484f58" stroke-width="1.3"/><text x="537" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">os-lit</text></g><text x="537" y="702" fill="#484f58" font-size="9.5" text-anchor="middle">idle</text>
+<g><circle cx="682" cy="664" r="24" fill="#161b22" stroke="#484f58" stroke-width="1.3"/><text x="682" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">listing-a</text></g><text x="682" y="702" fill="#484f58" font-size="9.5" text-anchor="middle">idle</text>
+<g><circle cx="827" cy="664" r="24" fill="#161b22" stroke="#484f58" stroke-width="1.3"/><text x="827" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">research</text></g><text x="827" y="702" fill="#484f58" font-size="9.5" text-anchor="middle">idle</text>
+<g><circle cx="972" cy="664" r="24" fill="#161b22" stroke="#484f58" stroke-width="1.3"/><text x="972" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">toce</text></g><text x="972" y="702" fill="#484f58" font-size="9.5" text-anchor="middle">idle</text>
+<g><circle cx="1117" cy="664" r="24" fill="#161b22" stroke="#484f58" stroke-width="1.3"/><text x="1117" y="667" fill="#c9d1d9" font-size="8.6" text-anchor="middle" font-weight="600">wi-pace</text></g><text x="1117" y="702" fill="#484f58" font-size="9.5" text-anchor="middle">idle</text>
+</svg>
+<footer>fleet_dash v3 · animated edge = work in flight · dashed = queued behind someone · <a href="dashboard.png">snapshot</a></footer>
+</body></html>
