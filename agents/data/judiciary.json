@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T17:00:54Z",
+ "_generated": "2026-12-02T18:06:29Z",
  "schema": "judiciary-v1",
  "tiers": [
   {
@@ -19,6 +19,12 @@
    "role": "Default venue for every research/design case."
   },
   {
+   "name": "Certiorari (PI gate)",
+   "seats": [],
+   "cost": "human, one-word decision",
+   "role": "Contested district rulings stay pending cert; denial = district final; grant = supreme convene."
+  },
+  {
    "name": "Supreme",
    "seats": [
     "chief",
@@ -36,7 +42,7 @@
     "gem-flash"
    ],
    "cost": "Claude 4h window + Copilot premium",
-   "role": "Contested appeals, direct cert, precedent overturns."
+   "role": "Granted-cert appeals, direct cert, precedent overturns."
   },
   {
    "name": "PI (constitution)",
@@ -46,13 +52,16 @@
   }
  ],
  "finality": {
-  "version": "v0-pilot",
-  "max_dissents": 0,
+  "version": "v1-cert",
+  "max_dissents": 1,
   "confident_dissent_floor": 0.7,
-  "max_criterion_spread": 2,
+  "max_criterion_spread": 4,
   "min_cast": 4,
   "flags_contest": true,
-  "random_appel_every": 5
+  "incomplete_contests": false,
+  "random_appel_every": 5,
+  "cert_required": true,
+  "_note": "v1-cert (PI 2026-12-02): only confident dissents (>=0.7) contest, max 1; spread contests only at >=4/5 (1-vs-5 clash); seat failures don't contest above min_cast (quorum voids below it); flags and 1-in-5 lottery unchanged; contested rulings STAY PENDING CERT \u2014 PI grants/denies; denial = district final."
  },
  "seats": [
   {
@@ -174,6 +183,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -203,6 +215,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -231,6 +246,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -258,6 +276,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -287,6 +308,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -317,6 +341,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -344,6 +371,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -370,6 +400,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -399,6 +432,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -430,6 +466,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -460,6 +499,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -491,6 +533,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -519,6 +564,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -549,6 +597,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -579,6 +630,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -609,6 +663,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -634,6 +691,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -659,6 +719,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -685,6 +748,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
@@ -709,6 +775,9 @@
    },
    "settled": null,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": null,
+   "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [
@@ -736,6 +805,9 @@
    },
    "settled": false,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v0",
+   "tolerated_dissents": [],
    "reasons_count": 5,
    "random_appel": false,
    "dissent_seats": [
@@ -762,6 +834,9 @@
    },
    "settled": false,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v0",
+   "tolerated_dissents": [],
    "reasons_count": 1,
    "random_appel": false,
    "dissent_seats": [],
@@ -787,6 +862,9 @@
    },
    "settled": false,
    "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v0",
+   "tolerated_dissents": [],
    "reasons_count": 10,
    "random_appel": false,
    "dissent_seats": [
@@ -816,18 +894,22 @@
    },
    "settled": false,
    "appeal_required": true,
-   "reasons_count": 8,
-   "random_appel": false,
-   "dissent_seats": [
+   "cert_status": "pending",
+   "finality_test": "v1-cert",
+   "tolerated_dissents": [
     "functionalist"
    ],
+   "reasons_count": 1,
+   "random_appel": false,
+   "dissent_seats": [],
    "overturning_precedent": false,
-   "ruled_at": "2026-12-02T16:56:07Z"
+   "ruled_at": "2026-12-02T18:03:35Z"
   }
  ],
  "stats": {
   "cases_ruled": 24,
   "district_final": 0,
+  "cert_pending": 1,
   "contested_or_appeal": 4
  }
 }
