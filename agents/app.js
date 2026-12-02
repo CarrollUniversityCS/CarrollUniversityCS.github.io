@@ -437,7 +437,7 @@ function caseRow(c) {
   return row({ pill: dispoPill(c.vote), name: c.id, line: `${tagCls(c.bench)}${t ? ` <span class="num">${t}</span>` : ""}`, time: agoEl(c.at), href: openHref("case", c.id), fk: "c:" + c.id });
 }
 function courtPage() {
-  if (unavail("judiciary")) return card("Court", noData());
+  if (unavail("judiciary")) return liveBenchCard() + card("Court", noData());
   const M = S.M, cs = M.caseStats, st = cs.stats || {}, ps = M.court.dispositions || [], all = !!S.ui.expanded.allcases;
   const hero = `<section class="card"><p class="bignum num">${cs.total} <span>cases ruled</span></p>${verdictBar(cs)}<p class="meta">Contested or appeal ${st.contested_or_appeal ?? "not recorded"} · cert pending ${st.cert_pending ?? "not recorded"}. Per-seat ballots are not published.</p></section>`;
   const tiers = S.raw.judiciary.tiers || [], seats = i => tiers[i]?.seats?.length ? tiers[i].seats.length + " seats" : "";
@@ -448,7 +448,7 @@ function courtPage() {
   const recent = card(`Recent rulings · ${M.cases.length}`, M.cases.length ? `<ul class="rows">${shown.map(caseRow).join("")}</ul>${M.cases.length > 8 ? `<button class="btn-q more" data-expand="allcases">${all ? "Show fewer" : `Show all ${M.cases.length}`}</button>` : ""}` : empty("No rulings recorded."));
   const precs = card(`Precedents on file · ${ps.length}`, `<p class="meta">Rulings filed to the HEP library.</p>` + expander("precs", "Show precedents", `<ul class="rows">${ps.map(p => row({ pill: dispoPill(p.disposition), name: p.docket, sub: p.title, time: esc(p.date || ""), href: openHref("prec", p.docket), fk: "r:" + p.docket })).join("")}</ul>`));
   const pendCard = pendingCard();
-  return hero + ladder + pendCard + latest + recent + precs;
+  return liveBenchCard() + hero + ladder + pendCard + latest + recent + precs;
 }
 
 /* ------------------------------------------------------------------ activity */
@@ -825,6 +825,7 @@ const PAGES = { overview: ["Overview", overview], agents: ["Agents", agentsPage]
 function parseRoute() {
   const h = (location.hash || "").replace(/^#\/?/, "").split("/");
   let page = h[0];
+  if (page.includes("?")) { h[0] = page = page.split("?")[0]; }  /* tolerate #/court?demo=1-style query-in-hash */
   const legacy = { projects: "overview", runs: "activity", judiciary: "court" };
   if (legacy[page]) { location.replace("#/" + legacy[page]); return false; }
   if (!PAGES[page]) page = "overview";
