@@ -1,11 +1,11 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796181183,
+ "sampled_at": 1796181367,
  "counts": {
   "IDLE": 6,
-  "RUNNING": 2,
+  "RUNNING": 1,
   "WAITING": 2,
-  "STALLED": 1
+  "STALLED": 2
  },
  "agents": [
   {
@@ -18,7 +18,7 @@
    "waiting_on_pi": true,
    "gist": "Walk through Claude Code login",
    "last_activity_at": 1796180862,
-   "last_activity_age_s": 321,
+   "last_activity_age_s": 505,
    "calls": 44
   },
   {
@@ -30,9 +30,9 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796181163,
-   "last_activity_age_s": 20,
-   "last_tick_at": 1796180330,
+   "last_activity_at": 1796181352,
+   "last_activity_age_s": 15,
+   "last_tick_at": 1796181261,
    "children_supervised": 2
   },
   {
@@ -48,7 +48,7 @@
    "gist": "running now “Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS ” (attempt 0/3, accepted); 20 more task(s) open; last report 2.1h ago: outcome missing_report (no summary text)",
    "open_tasks": 21,
    "last_activity_at": 1796177223,
-   "last_activity_age_s": 3960
+   "last_activity_age_s": 4144
   },
   {
    "id": "child:patch-watch-agent",
@@ -60,10 +60,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 1.4h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 1.5h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 4873
+   "last_activity_age_s": 5057
   },
   {
    "id": "child:wi-pace-tracker",
@@ -78,7 +78,7 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 4.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 13125
+   "last_activity_age_s": 13309
   },
   {
    "id": "proj:cmp114",
@@ -109,12 +109,12 @@
    "display": "OS Lit",
    "kind": "standby",
    "role": "standby project agent · idle between assignments",
-   "status": "RUNNING",
+   "status": "STALLED",
    "stale": false,
    "waiting_on_pi": false,
-   "gist": "Catch up on all prior channel chats",
+   "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 753
+   "last_activity_age_s": 937
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 129904
+   "last_activity_age_s": 130088
   },
   {
    "id": "proj:research",
@@ -160,12 +160,28 @@
  },
  "dispatch": [
   {
-   "at": 1796180330,
+   "at": 1796181261,
    "target": "Orchestration",
    "state": "DONE",
    "task": "HEPH BATCH 2 (D05+D06)",
    "gist": "Execute the canonical HEPH BATCH 2 D05+D06 backlog item exactly as directed by the PI board and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3), beginning with the backlog's HEAD an",
    "attempts": "0/3"
+  },
+  {
+   "at": 1796180630,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796180630,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
   },
   {
    "at": 1796179703,
@@ -217,38 +233,6 @@
   },
   {
    "at": 1796178320,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796177901,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796177901,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796177523,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796177523,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
