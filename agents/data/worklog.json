@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796212121,
+ "sampled_at": 1796212305,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "model ?",
    "start": 1796192612,
    "duration_s": 2,
-   "last_activity_age_s": 19508,
+   "last_activity_age_s": 19691,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "model ?",
    "start": 1796182167,
    "duration_s": 0,
-   "last_activity_age_s": 29954,
+   "last_activity_age_s": 30137,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "model ?",
    "start": 1796182164,
    "duration_s": 0,
-   "last_activity_age_s": 29956,
+   "last_activity_age_s": 30140,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796181235,
    "duration_s": 0,
-   "last_activity_age_s": 30885,
+   "last_activity_age_s": 31069,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -86,7 +86,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796192612,
-   "last_event_at": 1796192613,
+   "last_event_at": 1796192614,
    "duration_s": 2,
    "in_progress": false,
    "outcome": "completed",
@@ -331,7 +331,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796182167,
-   "last_event_at": 1796182167,
+   "last_event_at": 1796182168,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
