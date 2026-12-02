@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796227586,
+ "sampled_at": 1796227773,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "carroll-standalone-rework",
-  "title": "B.S. Cybersecurity proposal vehicle gate: the 2026-11-18 committee approved the major as STANDALONE (IT continues) but the latest v5 proposal text still asks as an [file] of the IT major — choose the…",
+  "id": "carroll-is-minor-sequencing",
+  "title": "Sullivan School sequencing gate: how the 16-credit Information Systems Minor catalog-amendment ask (filed Nov 30, 2026) should be sequenced and coupled against the standalone B.S. Cybersecurity major…",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796227464,
+  "started_at": 1796227689,
   "ended_at": null,
-  "eta_at": 1796227547,
+  "eta_at": 1796227773,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796227458
+  "at": 1796227684
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "carroll-standalone-rework",
-   "title": "B.S. Cybersecurity proposal vehicle gate: the 2026-11-18 committee approved the major as STANDALONE (IT continues) but the latest v5 proposal text still asks as an [file] of the IT major — choose the…",
+   "docket": "carroll-is-minor-sequencing",
+   "title": "Sullivan School sequencing gate: how the 16-credit Information Systems Minor catalog-amendment ask (filed Nov 30, 2026) should be sequenced and coupled against the standalone B.S. Cybersecurity major…",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796227464,
+   "date_at": 1796227689,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796227458
+   "at": 1796227684
   }
  }
 }
