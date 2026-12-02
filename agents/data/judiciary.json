@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T18:11:34Z",
+ "_generated": "2026-12-02T18:40:12Z",
  "schema": "judiciary-v1",
  "tiers": [
   {
@@ -13,7 +13,9 @@
     "reader",
     "nemo-ultra",
     "ernie",
-    "gem-flash"
+    "gem-flash",
+    "minimax",
+    "glm5"
    ],
    "cost": "$0 (free-tier weights)",
    "role": "Default venue for every research/design case."
@@ -39,7 +41,9 @@
     "copilot",
     "nemo-ultra",
     "ernie",
-    "gem-flash"
+    "gem-flash",
+    "minimax",
+    "glm5"
    ],
    "cost": "Claude 4h window + Copilot premium",
    "role": "Granted-cert appeals, direct cert, precedent overturns."
@@ -166,6 +170,22 @@
    "tier": 1,
    "model": "gemini-3-flash-preview",
    "provider": "Google AI Studio (free)",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "minimax",
+   "title": "Associate Justice (Systematist)",
+   "tier": 1,
+   "model": "minimax",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "glm5",
+   "title": "Associate Justice (Pragmatist)",
+   "tier": 1,
+   "model": "glm-5",
+   "provider": "Nous Router",
    "bench": "district+supreme"
   }
  ],
