@@ -458,10 +458,10 @@ function usageCard() {
   return card("Tokens & cost", head + pbody + court + expander("usess", "Recent sessions", srows));
 }
 function activityPage() {
-  if (unavail("fleet")) return card("Activity", noData());
+  if (unavail("fleet")) return usageCard() + card("Activity", noData());
   const M = S.M, real = M.disp.filter(f => f.meaningful);
   const head = `<p class="insight">${real.length} real event${real.length === 1 ? "" : "s"} · ${M.hbCount} idle check-in${M.hbCount === 1 ? "" : "s"} hidden</p>`;
-  if (!real.length) return card("Activity", head + empty("No real work recorded in the last 24 h"));
+  if (!real.length) return usageCard() + card("Activity", head + empty("No real work recorded in the last 24 h"));
   let day = null, html = "";
   real.forEach(f => {
     const d = dayKey(f.at);
@@ -469,7 +469,7 @@ function activityPage() {
     const m = TASKST[f.state] || TASKST.IDLE;
     html += row({ pill: PILL(m[0], m[1]), name: f.target, sub: taskTitle(f.gist), time: esc(clock(f.at)), href: openHref("event", f.key), fk: "e:" + f.key });
   });
-  return card("Activity", head + html + "</ul>");
+  return usageCard() + card("Activity", head + html + "</ul>");
 }
 
 /* -------------------------------------------------------------------- drawer */

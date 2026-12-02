@@ -1,6 +1,6 @@
 {
- "_generated": "2026-12-02T18:40:12Z",
- "schema": "judiciary-v1",
+ "_generated": "2026-12-02T19:50:41Z",
+ "schema": "judiciary-v2",
  "tiers": [
   {
    "name": "District",
@@ -926,10 +926,106 @@
    "ruled_at": "2026-12-02T18:11:33Z"
   }
  ],
+ "pending": [
+  {
+   "id": "oslit-g03-ieee-scope",
+   "state": "cert-granted",
+   "evidence": true,
+   "updated": "2026-12-02T18:11:33Z"
+  },
+  {
+   "id": "oslit-am04-ratification",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:35:33Z"
+  },
+  {
+   "id": "oslit-comparator-sequencing",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:26:19Z"
+  },
+  {
+   "id": "oslit-coverage-stack",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:24:48Z"
+  },
+  {
+   "id": "oslit-fulltext-tier",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:20:55Z"
+  },
+  {
+   "id": "oslit-seed-lock-drift",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:21:52Z"
+  },
+  {
+   "id": "oslit-sensitivity-owed",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:30:54Z"
+  },
+  {
+   "id": "oslit-venue-series-cap",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:35:00Z"
+  },
+  {
+   "id": "oslit-window-tail",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T14:26:29Z"
+  },
+  {
+   "id": "pw-archive-pathway",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T19:06:51Z"
+  },
+  {
+   "id": "pw-data-descriptor",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T19:06:20Z"
+  },
+  {
+   "id": "pw-dec5-landing-window",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T19:08:47Z"
+  },
+  {
+   "id": "pw-due-date-burst-rule",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T19:05:41Z"
+  },
+  {
+   "id": "pw-mirror-crosscheck",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T19:07:54Z"
+  },
+  {
+   "id": "pw-provenance-stack",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T19:09:48Z"
+  }
+ ],
  "stats": {
   "cases_ruled": 24,
   "district_final": 0,
   "cert_pending": 0,
-  "contested_or_appeal": 4
+  "contested_or_appeal": 4,
+  "pending_total": 15,
+  "pending_draft": 8,
+  "pending_staged": 6,
+  "cert_granted_waiting": 1
  }
 }

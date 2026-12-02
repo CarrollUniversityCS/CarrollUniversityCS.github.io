@@ -1,0 +1,839 @@
+{
+ "schema": "usage-v1",
+ "_generated": "2026-12-02T19:50:40Z",
+ "tz": "Central Standard Time",
+ "today": {
+  "cost_usd": 20.339,
+  "api_s": 2032,
+  "lines_added": 783,
+  "lines_removed": 239,
+  "sessions": 99,
+  "input": 449222,
+  "output": 271425,
+  "thinking": 94923,
+  "cache_read": 5390163,
+  "cache_creation": 2391982
+ },
+ "week": {
+  "cost_usd": 79.884,
+  "api_s": 9970,
+  "lines_added": 4023,
+  "lines_removed": 390,
+  "sessions": 199,
+  "input": 2387727,
+  "output": 1168507,
+  "thinking": 428751,
+  "cache_read": 20949243,
+  "cache_creation": 7629068
+ },
+ "by_project": [
+  {
+   "label": "scripts-supreme-court",
+   "cost_usd": 38.398,
+   "api_s": 4839,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 150,
+   "input": 872217,
+   "output": 613289,
+   "thinking": 246351,
+   "cache_read": 1756533,
+   "cache_creation": 4364651
+  },
+  {
+   "label": "scratch-claude-audit-court",
+   "cost_usd": 16.549,
+   "api_s": 2929,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 8,
+   "input": 604086,
+   "output": 293228,
+   "thinking": 95267,
+   "cache_read": 11906168,
+   "cache_creation": 601497
+  },
+  {
+   "label": "projecthephaestus",
+   "cost_usd": 7.304,
+   "api_s": 416,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 8,
+   "input": 278980,
+   "output": 51932,
+   "thinking": 22837,
+   "cache_read": 281723,
+   "cache_creation": 1032890
+  },
+  {
+   "label": "scripts-fleet-dash",
+   "cost_usd": 6.235,
+   "api_s": 989,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 2,
+   "input": 238538,
+   "output": 101370,
+   "thinking": 31722,
+   "cache_read": 2324199,
+   "cache_creation": 182283
+  },
+  {
+   "label": "workspace",
+   "cost_usd": 6.028,
+   "api_s": 267,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 14,
+   "input": 254475,
+   "output": 35404,
+   "thinking": 16572,
+   "cache_read": 282557,
+   "cache_creation": 783683
+  },
+  {
+   "label": "hub-site",
+   "cost_usd": 3.4,
+   "api_s": 512,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 3,
+   "input": 139423,
+   "output": 71281,
+   "thinking": 15225,
+   "cache_read": 4394945,
+   "cache_creation": 175998
+  },
+  {
+   "label": "scripts",
+   "cost_usd": 0.99,
+   "api_s": 4,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 4,
+   "input": 6,
+   "output": 24,
+   "thinking": 0,
+   "cache_read": 3118,
+   "cache_creation": 248040
+  },
+  {
+   "label": "scripts-driver",
+   "cost_usd": 0.98,
+   "api_s": 14,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 9,
+   "input": 2,
+   "output": 1979,
+   "thinking": 777,
+   "cache_read": 0,
+   "cache_creation": 240026
+  },
+  {
+   "label": "profile-docs-orchestration",
+   "cost_usd": 0.0,
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0,
+   "sessions": 1,
+   "input": 0,
+   "output": 0,
+   "thinking": 0,
+   "cache_read": 0,
+   "cache_creation": 0
+  }
+ ],
+ "sessions": [
+  {
+   "label": "hub-site",
+   "started_at": 1796237199458,
+   "dur_s": 1044,
+   "cost_usd": 3.112,
+   "models": [
+    "claude-fable-5-2",
+    "claude-sonnet-5-5"
+   ],
+   "tokens": {
+    "input": 139419,
+    "output": 71016,
+    "thinking": 15081,
+    "cache_read": 4393386,
+    "cache_creation": 140650
+   },
+   "api_s": 508,
+   "lines_added": 783,
+   "lines_removed": 239
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796228064852,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796228062815,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796228060541,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796228034547,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796228032030,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796228028947,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227718870,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227716852,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227714950,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227693886,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227691891,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227689582,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227487808,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227485559,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227483510,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227468566,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227466769,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227464434,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227054147,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227052206,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227050326,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227016519,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227014512,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796227012483,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226618496,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226616241,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226613619,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226589736,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226587870,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226585672,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226283503,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226281624,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226279592,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226250460,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226248472,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226246163,
+   "dur_s": 1,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226110606,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226108451,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796226106400,
+   "dur_s": 0,
+   "cost_usd": 0.0,
+   "models": [],
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+   },
+   "api_s": 0,
+   "lines_added": 0,
+   "lines_removed": 0
+  }
+ ],
+ "court": {
+  "ballots": 193,
+  "errors": 32,
+  "median_s": 46.6,
+  "p95_s": 301.9
+ }
+}
