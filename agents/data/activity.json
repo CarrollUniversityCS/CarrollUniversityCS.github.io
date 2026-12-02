@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796248938,
+ "sampled_at": 1796249123,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1796248486,
@@ -46,12 +46,12 @@
    "src": "hermes",
    "profile": "orchestration",
    "label": "orchestration",
-   "sessions": 4,
-   "first_started_at": 1796161757,
+   "sessions": 3,
+   "first_started_at": 1796175107,
    "last_activity_at": 1796237022,
    "active_sessions": 0,
-   "msgs": 197,
-   "tools": 111,
+   "msgs": 168,
+   "tools": 95,
    "active": false
   },
   {
