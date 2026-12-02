@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:47:28Z",
+ "_generated": "2026-12-02T22:50:45Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -978,7 +978,7 @@
    "id": "heph-holdout-outcome",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:46:25Z"
+   "updated": "2026-12-02T22:50:38Z"
   },
   {
    "id": "oslit-am04-ratification",
@@ -1032,13 +1032,31 @@
    "id": "pw-archive-pathway",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:46:19Z"
+   "updated": "2026-12-02T22:50:34Z"
   },
   {
    "id": "pw-atom-t0-source",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:45:49Z"
+   "updated": "2026-12-02T22:47:36Z"
+  },
+  {
+   "id": "pw-comparison-arm-hold",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T22:47:44Z"
+  },
+  {
+   "id": "pw-dec5-landing-window",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T22:49:20Z"
+  },
+  {
+   "id": "pw-due-date-burst-rule",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T22:49:50Z"
   },
   {
    "id": "pw-mirror-crosscheck",
@@ -1050,37 +1068,19 @@
    "id": "pw-provenance-stack",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:46:39Z"
+   "updated": "2026-12-02T22:49:08Z"
   },
   {
-   "id": "pw-comparison-arm-hold",
-   "state": "staged",
+   "id": "pw-vendor-advisory-family",
+   "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:44:42Z"
+   "updated": "2026-12-02T22:50:27Z"
   },
   {
    "id": "pw-data-descriptor",
    "state": "staged",
    "evidence": true,
    "updated": "2026-12-02T19:06:20Z"
-  },
-  {
-   "id": "pw-dec5-landing-window",
-   "state": "staged",
-   "evidence": true,
-   "updated": "2026-12-02T19:08:47Z"
-  },
-  {
-   "id": "pw-due-date-burst-rule",
-   "state": "staged",
-   "evidence": true,
-   "updated": "2026-12-02T19:05:41Z"
-  },
-  {
-   "id": "pw-vendor-advisory-family",
-   "state": "staged",
-   "evidence": true,
-   "updated": "2026-12-02T22:44:17Z"
   }
  ],
  "stats": {
@@ -1089,8 +1089,8 @@
   "cert_pending": 0,
   "contested_or_appeal": 5,
   "pending_total": 20,
-  "pending_draft": 14,
-  "pending_staged": 5,
+  "pending_draft": 18,
+  "pending_staged": 1,
   "cert_granted_waiting": 1
  }
 }
