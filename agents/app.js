@@ -490,12 +490,19 @@ const spMonday = ds => { const [y, mo, d] = ds.split("-").map(Number); const t =
 
 function spMerge(store, key, b) {
   let g = store.get(key);
-  if (!g) { g = { key, runs: 0, cost: {}, tok: {}, inp: {}, cr: {}, cc: {} }; store.set(key, g); }
-  g.runs += b.runs || 0;
-  for (const m of ["cost", "tok", "inp", "cr", "cc"]) for (const [p, v] of Object.entries(b[m] || {})) g[m][p] = (g[m][p] || 0) + v;
+  if (!g) { g = { key, runs: 0, ms: 0, tc: 0, api: 0, cost: {}, ce: {}, tok: {}, inp: {}, out: {}, rsn: {}, cr: {}, cc: {} }; store.set(key, g); }
+  for (const m of ["runs", "ms", "tc", "api"]) g[m] += b[m] || 0;
+  for (const m of ["cost", "ce", "tok", "inp", "out", "rsn", "cr", "cc"]) for (const [p, v] of Object.entries(b[m] || {})) g[m][p] = (g[m][p] || 0) + v;
   return g;
 }
-function spSeriesTot(bk, keys) { const t = {}; for (const m of ["cost", "tok", "cr"]) { t[m] = {}; for (const k of keys) t[m][k] = bk.reduce((s, b) => s + ((b[m] || {})[k] || 0), 0); } return t; }
+/* cost seen by the eye = real billed + estimated-for-unpriced endpoints */
+const spBVal = (b, metric, k) => metric === "cost"
+  ? ((b.cost || {})[k] || 0) + ((b.ce || {})[k] || 0)
+  : (b[metric] || {})[k] || 0;
+const spMetricTot = (b, metric, keys) => metric === "act"
+  ? (b.ms || 0) + (b.tc || 0)
+  : keys.reduce((s, k) => s + spBVal(b, metric, k), 0);
+function spSeriesTot(bk, keys) { const t = {}; for (const m of ["cost", "tok", "cr"]) { t[m] = {}; for (const k of keys) t[m][k] = bk.reduce((s, b) => s + spBVal(b, m, k), 0); } return t; }
 const spSplitSum = (d, proj) => proj ? (d || {})[proj] || 0 : Object.values(d || {}).reduce((s, v) => s + v, 0);
 
 /* Buckets: [{key,label,sub,runs,cost,tok,...}] — day objects carry sub=ISO date
@@ -530,14 +537,19 @@ function spChart(prep, keys, color, metric, sel, proj) {
   const bk = prep.bk, n = bk.length;
   if (!n || !bk.reduce((s, b) => s + (b.runs || 0), 0)) return `<div class="sp-empty">Nothing recorded in this window yet.</div>`;
   const HOUR = (S.raw.usage.series.hour || {});
+  const ACT = metric === "act";
+  const partsOf = b => ACT
+    ? [["messages", b.ms || 0, "#17743f"], ["tool calls", b.tc || 0, "#b45309"]]
+    : keys.map(k => [k, spBVal(b, metric, k), color[k]]).filter(x => x[1]);
   const W = 760, H = 250, L = 54, R = 6, T = 12, B = 26, iw = W - L - R, ih = H - T - B;
-  const totals = bk.map(b => keys.reduce((s, k) => s + ((b[metric] || {})[k] || 0), 0));
+  const totals = bk.map(b => partsOf(b).reduce((s, [, v]) => s + v, 0));
   const { max, ticks } = niceScale(Math.max(...totals));
   const bw = iw / n, pad = Math.min(5, bw * 0.18);
   let g = "";
+  const axv = (v) => ACT ? spTok(v) : spVal(v, metric);
   for (const tv of [0, ...ticks]) {
     const y = T + ih - tv / max * ih;
-    g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="ax" x="${L - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end">${spVal(tv, metric)}</text>`;
+    g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="ax" x="${L - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end">${axv(tv)}</text>`;
   }
   const step = Math.max(1, Math.ceil(n / 13));
   let cols = "";
@@ -546,12 +558,12 @@ function spChart(prep, keys, color, metric, sel, proj) {
     const selCls = sel === i ? " is-sel" : "";
     const drill = !prep.hourly && b.sub && HOUR[b.sub];
     let acc = 0, segs = "";
-    for (const k of keys) {
-      const v = (b[metric] || {})[k] || 0; if (!v) continue;
+    for (const [k, v, c] of partsOf(b)) {
+      if (!v) continue;
       const h = Math.max(1, v / max * ih);
       const y = T + ih - acc - h; acc += v / max * ih;
       const share = totals[i] ? Math.round(v / totals[i] * 100) : 0;
-      segs += `<rect class="cs" x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${color[k]}" data-tip="${esc((b.sub && !prep.hourly ? spDateFull(b.sub) : b.label) + (prep.hourly ? " · " + String(b.h).padStart(2, "0") + ":00" : "") + " — " + k + ": " + spVal(v, metric) + " · " + share + "% of " + spVal(totals[i], metric) + (b.runs ? " · " + b.runs + " runs" : ""))}"/>`;
+      segs += `<rect class="cs" x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${c}" data-tip="${esc((b.sub && !prep.hourly ? spDateFull(b.sub) : b.label) + (prep.hourly ? " · " + String(b.h).padStart(2, "0") + ":00" : "") + " — " + k + ": " + (ACT ? spTok(v) : spVal(v, metric)) + " · " + share + "% of " + axv(totals[i]) + (b.runs ? " · " + Math.round(b.runs) + " sessions" : ""))}"/>`;
     }
     if (!acc) segs = `<rect class="cs0" x="${x0.toFixed(1)}" y="${(T + ih - 1).toFixed(1)}" width="${w.toFixed(1)}" height="1"/>`;
     const top = T + ih - acc;
@@ -560,7 +572,8 @@ function spChart(prep, keys, color, metric, sel, proj) {
       + `<rect class="hit" x="${x.toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ih}"/>`
       + `<g class="segs">${segs}</g><line class="cap" x1="${x0.toFixed(1)}" x2="${(x0 + w).toFixed(1)}" y1="${(top - 3).toFixed(1)}" y2="${(top - 3).toFixed(1)}"/>${lab}</g>`;
   });
-  return `<svg class="sp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${metric} per ${prep.unit}${proj ? " for " + proj : ""}">${g}${cols}</svg><p class="sp-hint">${esc("Bars are " + (metric === "cost" ? "spend" : "gross tokens") + " per " + prep.unit + (prep.hourly ? "" : " · click a day with detail to see its hours"))}</p>`;
+  const mLabel = ACT ? "messages + tool calls" : metric === "cost" ? "spend (billed + estimated)" : "gross tokens";
+  return `<svg class="sp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${metric} per ${prep.unit}${proj && !ACT ? " for " + proj : ""}">${g}${cols}</svg><p class="sp-hint">${esc("Bars are " + mLabel + " per " + prep.unit + (prep.hourly ? "" : " · click a day with detail to see its hours"))}</p>`;
 }
 
 function spLegend(keys, sumOf, color, metric) {
@@ -568,16 +581,79 @@ function spLegend(keys, sumOf, color, metric) {
     + sumOf.map(({ k, v }) => `<button class="leg${keys.length === 1 && keys[0] === k ? " is-on" : ""}" data-sp="proj" data-v="${esc(k)}"><i class="sw" style="background:${color[k]}"></i>${esc(k === "other" ? "other projects" : k)} <b>${spVal(v, metric)}</b></button>`).join("") + "</div>";
 }
 
-function spCachePanel(u, prep, proj) {
-  const bk = prep.bk;
-  const sum = m => bk.reduce((s, b) => s + spSplitSum(b[m], proj), 0);
-  const runs = bk.reduce((s, b) => s + (b.runs || 0), 0);
-  const inp = sum("inp"), out = sum("tok") - inp, cr = sum("cr"), cc = sum("cc"), fresh = inp + Math.max(0, out);
-  const parts = [{ n: cr, cls: "spcr", label: "cache reads" }, { n: cc, cls: "spcc", label: "cache writes" }, { n: inp, cls: "spin", label: "fresh input" }, { n: Math.max(0, out), cls: "spout", label: "output + thinking" }];
-  return `<h3 class="d-s sp-c-h">Prompt cache · ${proj ? esc(proj) : "all projects"}</h3>`
-    + bar(parts, "sp-cache")
-    + `<p class="meta">cache reads ${spTok(cr)} · writes ${spTok(cc)} · fresh in ${spTok(inp)} · out+think ${spTok(out)}</p>`
-    + `<p class="meta">${cr > fresh * 10 ? "Cache is doing the heavy lifting — reads dwarf fresh work (" + (fresh ? (cr / fresh).toFixed(0) : "∞") + "× fresh), the cheap path." : "Cache reads ≈ " + (fresh ? (cr / fresh).toFixed(1) : "—") + "× fresh tokens across " + runs + " runs — if this drops, prompts are missing their cache."}</p>`;
+function spComposePanel(prep, proj) {
+  const sum = m => prep.bk.reduce((s, b) => s + spSplitSum(b[m], proj), 0);
+  const runs = Math.round(prep.bk.reduce((s, b) => s + (b.runs || 0), 0));
+  const inp = sum("inp"), out = sum("out"), rsn = sum("rsn"), cr = sum("cr"), cc = sum("cc");
+  const tot = inp + out + rsn + cr + cc;
+  const parts = [{ n: cr, cls: "spcr", label: "cache reads" }, { n: cc, cls: "spcc", label: "cache writes" },
+                 { n: inp, cls: "spin", label: "fresh input" }, { n: rsn, cls: "sprs", label: "reasoning" },
+                 { n: out, cls: "spout", label: "output" }].filter(p => p.n > 0);
+  const fresh = inp + Math.max(0, out + rsn);
+  const insight = tot === 0 ? "" : (cr > fresh * 10
+    ? "Cache is doing the heavy lifting — reads dwarf fresh work (" + (fresh ? (cr / fresh).toFixed(0) : "∞") + "× fresh), the cheap path."
+    : cr > 0
+      ? "Cache reads ≈ " + (cr / fresh).toFixed(1) + "× fresh tokens across " + runs + " sessions — if this drops, prompts are missing their cache."
+      : inp > 20 * Math.max(1, out + rsn)
+        ? "Almost all volume is re-sent context: " + (inp / Math.max(1, out + rsn)).toFixed(0) + " input tokens per token generated, uncached — the signature of long agent loops on self-hosted endpoints."
+        : "");
+  return `<h3 class="d-s sp-c-h">Token composition · ${proj ? esc(proj) : "all projects"}</h3>`
+    + (parts.length ? bar(parts, "sp-cache") : `<p class="meta">No tokens in this window.</p>`)
+    + `<p class="meta">fresh in ${spTok(inp)} · out ${spTok(out)} · reasoning ${spTok(rsn)} · cache reads ${spTok(cr)} · writes ${spTok(cc)}</p>`
+    + (insight ? `<p class="meta">${esc(insight)}</p>` : "");
+}
+
+function spModelsPanel(u) {
+  const ms = (u.series || {}).models || [];
+  if (!ms.length) return "";
+  const mx = Math.max(...ms.map(m => m.real + m.est), 0.01);
+  const rows = ms.filter(m => m.tok > 0).slice(0, 8).map(m => {
+    const v = m.real + m.est, lbl = m.est > 0 && m.real <= 0 ? "~$" + (v >= 100 ? Math.round(v) : v.toFixed(2)) + " est." : money(v);
+    return `<div class="sp-mod"><span class="sp-mod-n" title="${esc(m.m)}">${esc(m.m)}</span>`
+      + `<span class="sp-mod-t"><i style="width:${Math.max(1, v / mx * 100).toFixed(1)}%;background:${m.est > 0 && m.real <= 0 ? "repeating-linear-gradient(135deg,#0e7490,#0e7490 6px,#1294b6 6px,#1294b6 12px)"}"></i></span>`
+      + `<span class="sp-mod-v num">${lbl} <em>${spTok(m.tok)} tok · ${m.s} sess</em></span></div>`;
+  }).join("");
+  return `<h3 class="d-s">Models · last 12 months</h3>${rows}`
+    + `<p class="meta"><span class="sp-estkey"></span> dashed = estimated at public list-price equivalents — these endpoints report no pricing.</p>`;
+}
+
+/* year-scale calendar heatmap: 7 rows (Mon–Sun) × one column per week */
+function spHeat(days, metric, proj) {
+  const val = b => metric === "act" ? (b.ms || 0) + (b.tc || 0)
+    : metric === "tok" ? spSplitSum(b.tok, proj)
+    : spSplitSum(b.cost, proj) + spSplitSum(b.ce, proj);
+  const fmt = v => metric === "cost" ? money(v) : spTok(v);
+  const byDay = new Map(days.map(b => [b.d, b]));
+  const mx = Math.max(...days.map(val), 1e-9);
+  const last = new Date(); const start = new Date(last); start.setDate(start.getDate() - 364);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));      // back to Monday
+  const CELL = 12, GAP = 3;
+  let cols = 0, maxDay = 0;
+  const d0 = new Date(start);
+  maxDay = Math.round((new Date(last.getFullYear(), last.getMonth(), last.getDate()) - d0) / 864e5);
+  cols = Math.floor(maxDay / 7) + 1;
+  const W = cols * (CELL + GAP) + 24, H = 7 * (CELL + GAP) + 24, L = 20;
+  let html = "", months = "";
+  for (let i = 0; i <= maxDay; i++) {
+    const d = new Date(d0); d.setDate(d0.getDate() + i);
+    if (d > last) continue;
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const col = Math.floor(i / 7), row = (d.getDay() + 6) % 7;
+    const x = L + col * (CELL + GAP), y = 14 + row * (CELL + GAP);
+    const b = byDay.get(key), v = b ? val(b) : 0;
+    const a = v > 0 ? 0.10 + 0.90 * Math.pow(v / mx, 0.65) : 0;
+    const drill = b && (S.raw.usage.series.hour || {})[key];
+    const tip = key + (v ? " — " + fmt(v) + (metric === "cost" ? "" : metric === "act" ? " msgs+tools" : " tokens") + " · " + Math.round(b.runs || 0) + " sessions" : " — quiet");
+    if (!col && row === 0) html += "";
+    if (d.getDate() <= 7 && row === 0 && col > 0) months += `<text class="ax" x="${x}" y="9">${d.toLocaleDateString(undefined, { month: "short" })}</text>`;
+    html += `<g${drill ? ` class="col can-drill" data-sp="col" data-i="-1" data-day="${key}"` : ""}>`
+      + `<rect class="sp-hc${v ? "" : " off"}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2.5" fill="${v ? `rgba(31,79,216,${a.toFixed(3)})` : undefined}"${v || drill ? ` data-tip="${esc(tip)}"` : ""}/>`
+      + (v && !drill ? `<title>${esc(tip)}</title>` : "") + `</g>`;
+  }
+  const wd = ["", "Wed", "", "Fri", "", "Sun", ""];
+  const wlab = wd.map((w, r) => w ? `<text class="ax" x="0" y="${23 + r * (CELL + GAP)}">${w}</text>` : "").join("");
+  return `<svg class="sp-svg sp-heat" viewBox="0 0 ${W} ${H}" role="img" aria-label="daily ${metric} calendar">${months}${wlab}${html}</svg>`
+    + `<p class="sp-hint">Each square is one day (brighter = more ${metric === "cost" ? "spend" : metric === "act" ? "activity" : "tokens"}); click a day with hourly detail.</p>`;
 }
 
 function spSessionRows(u, prep, proj) {
