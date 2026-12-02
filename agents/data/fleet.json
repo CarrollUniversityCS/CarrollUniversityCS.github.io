@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796185976,
+ "sampled_at": 1796186162,
  "counts": {
   "RUNNING": 2,
   "WAITING": 2,
@@ -16,10 +16,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "receiving stream response",
-   "last_activity_at": 1796185958,
-   "last_activity_age_s": 18,
-   "calls": 6
+   "gist": "context compression in progress",
+   "last_activity_at": 1796186158,
+   "last_activity_age_s": 4,
+   "calls": 35
   },
   {
    "id": "driver",
@@ -30,8 +30,8 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796185965,
-   "last_activity_age_s": 11,
+   "last_activity_at": 1796186145,
+   "last_activity_age_s": 17,
    "last_tick_at": 1796185872,
    "children_supervised": 2
   },
@@ -48,7 +48,7 @@
    "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 23 more task(s) open; last report 3.4h ago: outcome missing_report (no summary text)",
    "open_tasks": 24,
    "last_activity_at": 1796183681,
-   "last_activity_age_s": 2295
+   "last_activity_age_s": 2481
   },
   {
    "id": "child:patch-watch-agent",
@@ -63,7 +63,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 2.8h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 9666
+   "last_activity_age_s": 9852
   },
   {
    "id": "child:wi-pace-tracker",
@@ -78,7 +78,7 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 6.0h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 17918
+   "last_activity_age_s": 18104
   },
   {
    "id": "proj:cmp114",
@@ -114,7 +114,7 @@
    "waiting_on_pi": false,
    "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 5546
+   "last_activity_age_s": 5733
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 134697
+   "last_activity_age_s": 134883
   },
   {
    "id": "proj:research",
