@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:20:06Z",
+ "_generated": "2026-12-02T23:23:32Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1077,6 +1077,12 @@
    "updated": "2026-12-02T22:56:47Z"
   },
   {
+   "id": "heph-envelope-verdicts",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T23:22:48Z"
+  },
+  {
    "id": "pw-data-descriptor",
    "state": "staged",
    "evidence": true,
@@ -1088,9 +1094,9 @@
   "district_final": 0,
   "cert_pending": 0,
   "contested_or_appeal": 5,
-  "pending_total": 20,
+  "pending_total": 21,
   "pending_draft": 18,
-  "pending_staged": 1,
+  "pending_staged": 2,
   "cert_granted_waiting": 1
  }
 }

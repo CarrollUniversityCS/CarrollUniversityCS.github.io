@@ -1,49 +1,49 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-02T23:20:05Z",
+ "_generated": "2026-12-02T23:23:30Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
-  "cost_usd": 46.401,
+  "cost_usd": 46.768,
   "api_s": 3417,
   "lines_added": 1473,
   "lines_removed": 283,
   "sessions": 187,
-  "msgs": 3511,
-  "tools": 1888,
-  "input": 108416678,
-  "output": 3235192,
-  "thinking": 1985337,
+  "msgs": 3622,
+  "tools": 1952,
+  "input": 110933262,
+  "output": 3280708,
+  "thinking": 2020887,
   "cache_read": 12265647,
   "cache_creation": 2597895
  },
  "week": {
-  "cost_usd": 157.371,
+  "cost_usd": 157.737,
   "api_s": 11355,
   "lines_added": 4713,
   "lines_removed": 434,
   "sessions": 358,
-  "msgs": 7169,
-  "tools": 3750,
-  "input": 474198786,
-  "output": 9643408,
-  "thinking": 5241438,
+  "msgs": 7280,
+  "tools": 3814,
+  "input": 476715370,
+  "output": 9688924,
+  "thinking": 5276988,
   "cache_read": 27824727,
   "cache_creation": 7834981
  },
  "by_project": [
   {
    "label": "hermes",
-   "cost_usd": 62.364,
+   "cost_usd": 62.731,
    "api_s": 0,
    "lines_added": 0,
    "lines_removed": 0,
    "sessions": 130,
    "msgs": 0,
    "tools": 0,
-   "input": 429373445,
-   "output": 7576843,
-   "thinking": 4301935,
+   "input": 431890029,
+   "output": 7622359,
+   "thinking": 4337485,
    "cache_read": 0,
    "cache_creation": 0
   },
@@ -189,17 +189,17 @@
    "started_at": 1796253314778,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0369,
-   "msgs": 26,
-   "tools": 14,
+   "cost_est": 0.0628,
+   "msgs": 41,
+   "tools": 24,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 281590,
-    "output": 2764,
-    "thinking": 1077,
+    "input": 464777,
+    "output": 5756,
+    "thinking": 2965,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -209,17 +209,17 @@
    "started_at": 1796253057963,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0836,
-   "msgs": 45,
-   "tools": 25,
+   "cost_est": 0.1472,
+   "msgs": 58,
+   "tools": 32,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 630027,
-    "output": 6542,
-    "thinking": 3434,
+    "input": 1081787,
+    "output": 13099,
+    "thinking": 8678,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -229,17 +229,17 @@
    "started_at": 1796253057935,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0475,
-   "msgs": 32,
-   "tools": 20,
+   "cost_est": 0.0834,
+   "msgs": 39,
+   "tools": 24,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 318768,
-    "output": 6971,
-    "thinking": 4539,
+    "input": 512581,
+    "output": 15601,
+    "thinking": 11701,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -249,17 +249,17 @@
    "started_at": 1796253057930,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.035,
-   "msgs": 27,
-   "tools": 16,
+   "cost_est": 0.0581,
+   "msgs": 34,
+   "tools": 20,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 249493,
-    "output": 4141,
-    "thinking": 2195,
+    "input": 382731,
+    "output": 8832,
+    "thinking": 6399,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -269,17 +269,17 @@
    "started_at": 1796253057924,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0126,
-   "msgs": 18,
-   "tools": 12,
+   "cost_est": 0.0493,
+   "msgs": 37,
+   "tools": 25,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 88254,
-    "output": 1755,
-    "thinking": 720,
+    "input": 365813,
+    "output": 4390,
+    "thinking": 2364,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -289,17 +289,17 @@
    "started_at": 1796253057917,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0271,
-   "msgs": 20,
-   "tools": 12,
+   "cost_est": 0.0617,
+   "msgs": 31,
+   "tools": 17,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 175618,
-    "output": 4726,
-    "thinking": 2860,
+    "input": 430308,
+    "output": 7948,
+    "thinking": 4651,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -309,17 +309,17 @@
    "started_at": 1796253057915,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0293,
-   "msgs": 21,
-   "tools": 13,
+   "cost_est": 0.0651,
+   "msgs": 36,
+   "tools": 22,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 220355,
-    "output": 2569,
-    "thinking": 982,
+    "input": 466428,
+    "output": 7080,
+    "thinking": 4388,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -329,17 +329,17 @@
    "started_at": 1796253057908,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.1031,
-   "msgs": 43,
-   "tools": 24,
+   "cost_est": 0.1338,
+   "msgs": 49,
+   "tools": 27,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 746999,
-    "output": 9759,
-    "thinking": 7105,
+    "input": 965465,
+    "output": 12788,
+    "thinking": 9629,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -349,17 +349,17 @@
    "started_at": 1796253057899,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0702,
-   "msgs": 30,
-   "tools": 16,
+   "cost_est": 0.1237,
+   "msgs": 40,
+   "tools": 21,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 507680,
-    "output": 6941,
-    "thinking": 4687,
+    "input": 872320,
+    "output": 13486,
+    "thinking": 10274,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -369,17 +369,17 @@
    "started_at": 1796253057889,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.0614,
-   "msgs": 35,
-   "tools": 21,
+   "cost_est": 0.0884,
+   "msgs": 42,
+   "tools": 25,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 414611,
-    "output": 8474,
-    "thinking": 6119,
+    "input": 607769,
+    "output": 11178,
+    "thinking": 8219,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -638,7 +638,7 @@
    "dur_s": 0,
    "cost_real": 0.0,
    "cost_est": 0.7083,
-   "msgs": 14,
+   "msgs": 15,
    "tools": 7,
    "src": "hermes",
    "models": [
@@ -7267,37 +7267,37 @@
    {
     "d": "2026-12-02",
     "runs": 187.0,
-    "ms": 3511.0,
-    "tc": 1888.0,
-    "api": 2259.0,
+    "ms": 3622.0,
+    "tc": 1952.0,
+    "api": 2304.0,
     "cost": {
      "scripts-supreme-court": 16.1312,
      "other": 13.3262
     },
     "ce": {
-     "hermes": 16.2107,
+     "hermes": 16.5775,
      "home": 0.733
     },
     "tok": {
-     "hermes": 107057440,
+     "hermes": 109655090,
      "home": 5241629,
      "scripts-supreme-court": 589507,
      "other": 748631
     },
     "inp": {
-     "hermes": 102564096,
+     "hermes": 105080680,
      "home": 5088799,
      "scripts-supreme-court": 309783,
      "other": 454000
     },
     "out": {
-     "hermes": 2729210,
+     "hermes": 2774726,
      "home": 95373,
      "scripts-supreme-court": 200100,
      "other": 210509
     },
     "rsn": {
-     "hermes": 1764134,
+     "hermes": 1799684,
      "home": 57457,
      "scripts-supreme-court": 79624,
      "other": 84122
@@ -13400,7 +13400,7 @@
     {
      "h": 16,
      "runs": 10.5,
-     "ms": 478.5,
+     "ms": 479.0,
      "tc": 258.5,
      "api": 369.5,
      "cost": {},
@@ -13425,28 +13425,28 @@
     {
      "h": 17,
      "runs": 12.5,
-     "ms": 425.5,
-     "tc": 240.5,
-     "api": 224.5,
+     "ms": 536.0,
+     "tc": 304.5,
+     "api": 269.5,
      "cost": {},
      "ce": {
-      "hermes": 1.3193,
+      "hermes": 1.6861,
       "home": 0.1273
      },
      "tok": {
-      "hermes": 9009314,
+      "hermes": 11606964,
       "home": 913539
      },
      "inp": {
-      "hermes": 8693209,
+      "hermes": 11209793,
       "home": 887613
      },
      "out": {
-      "hermes": 198518,
+      "hermes": 244034,
       "home": 17276
      },
      "rsn": {
-      "hermes": 117588,
+      "hermes": 153138,
       "home": 8650
      },
      "cr": {},
@@ -13555,8 +13555,8 @@
    {
     "m": "qwen3",
     "s": 397,
-    "tok": 1658840131,
-    "est": 225.78,
+    "tok": 1661437781,
+    "est": 226.15,
     "real": 0.0
    },
    {
