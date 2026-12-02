@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796230196,
+ "sampled_at": 1796230381,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -15,7 +15,7 @@
   "live": true,
   "started_at": 1796230112,
   "ended_at": null,
-  "eta_at": 1796230201,
+  "eta_at": 1796230146,
   "stages": [
    {
     "name": "convene",
