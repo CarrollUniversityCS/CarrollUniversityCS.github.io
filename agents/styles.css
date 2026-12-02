@@ -220,7 +220,7 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
    app's theme is switched ([data-theme] attribute or media query). Colors:
    green = sealed, indigo = deliberating, red = failed/dissent, amber =
    abstain/stalled, slate = recused. */
-.lb-card{--lb-ink:var(--ink);--lb-ink2:var(--ink2);--lb-mute:var(--mute);--lb-line:var(--line);--lb-line2:var(--line2);--lb-bg:var(--card);--lb-ghost:#c3c9d4;--lb-del:#4f46e5;--lb-del-bg:rgba(79,70,229,.10);--lb-del-glow:rgba(79,70,229,.22);--lb-seal:#17743f;--lb-seal-ink:#fff;--lb-fail:#cf3a2e;--lb-fail-bg:#fbe7e5;--lb-abst:#b45309;--lb-abst-bg:rgba(217,162,27,.5);--lb-rec:#8a919d;--lb-tip-bg:var(--ink);--lb-tip-ink:#fff;--lb-hot-bg:#eef2fd;position:relative}
+.lb-card{--lb-ink:var(--ink);--lb-ink2:var(--ink2);--lb-mute:var(--mute);--lb-line:var(--line);--lb-line2:var(--line2);--lb-bg:var(--card);--lb-ghost:#c3c9d4;--lb-del:#4f46e5;--lb-del-bg:rgba(79,70,229,.10);--lb-del-glow:rgba(79,70,229,.22);--lb-seal:#17743f;--lb-seal-ink:#fff;--lb-fail:#cf3a2e;--lb-fail-bg:#fbe7e5;--lb-fail-bg2:rgba(207,58,46,.25);--lb-abst:#b45309;--lb-abst-bg:rgba(217,162,27,.5);--lb-rec:#8a919d;--lb-tip-bg:var(--ink);--lb-tip-ink:#fff;--lb-hot-bg:#eef2fd;position:relative}
 .lb-card .lb-head-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .lb-demo-badge{background:#fdf3dc;border:1px solid #e5c987;color:#8c6100;font-size:10.5px;font-weight:700;letter-spacing:.07em;border-radius:999px;padding:2px 9px;text-transform:uppercase}
 .lb-stall-badge{border:1px solid var(--st-stall);color:var(--st-stall);background:#fff6e0;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 9px}
@@ -264,7 +264,7 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
 @keyframes lb-stamp{0%{transform:scale(1.65);opacity:.35}55%{transform:scale(.93)}100%{transform:scale(1);opacity:1}}
 @keyframes lb-ripple{from{transform:scale(.7);opacity:.8}to{transform:scale(1.55);opacity:0}}
 /* — failed: hatched red + bang — */
-.lb-seat.st-fail .lb-token{border-color:var(--lb-fail);background:repeating-linear-gradient(45deg,var(--lb-fail-bg),var(--lb-fail-bg) 4px,rgba(207,58,46,.22) 4px,rgba(207,58,46,.22) 8px)}
+.lb-seat.st-fail .lb-token{border-color:var(--lb-fail);background:repeating-linear-gradient(45deg,var(--lb-fail-bg),var(--lb-fail-bg) 4px,var(--lb-fail-bg2) 4px,var(--lb-fail-bg2) 8px)}
 .lb-seat.st-fail .lb-mono{color:var(--lb-fail)}
 .lb-seat.st-fail .lb-token::after{content:"!";position:absolute;top:-6px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--lb-fail);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
 .lb-seat.st-fail .lb-pstate{color:var(--lb-fail)}
