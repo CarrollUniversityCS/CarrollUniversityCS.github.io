@@ -544,7 +544,7 @@ const lbPaid = r => +r.tier >= 2 || /metered|premium|paid/i.test(String(r.lane |
 function lbSeat(r, b, live, now, votesShown) {
   const state = live ? (b ? lbNormState(b) : "wait") : "off";
   const voteRaw = votesShown && b ? String(b.vote ?? b.disposition ?? b.ruling ?? "").toUpperCase() : "";
-  const vote = state === "sealed" && (voteRaw === "PASS" || voteRaw === "REWORK") ? voteRaw : "";
+  const vote = state !== "sealed" ? "" : votesShown && (voteRaw === "PASS" || voteRaw === "REWORK") ? voteRaw : "SEALED";
   let final = lbSeatElapsed(b);
   if ((state === "sealed" || state === "fail" || state === "abst") && final == null) final = 0;
   const start = state === "del" && b && +b.started_at > 1e8 ? +b.started_at : null;
@@ -717,7 +717,7 @@ function lbFrameDemoBench(bench, mode) {
     else state = "del";
     if (state === "del") start = cStart + delAt(i);
     if (state === "sealed" || state === "fail" || state === "abst") final = Math.round(sealAt(i) - delAt(i));
-    if (state === "sealed" && votesShown) vote = (i === diss || vetoIds.includes(String(r.id))) ? "REWORK" : "PASS";
+    if (state === "sealed") vote = votesShown ? ((i === diss || vetoIds.includes(String(r.id))) ? "REWORK" : "PASS") : "SEALED";
     const s = lbSeat(r, { state, elapsed_s: final, started_at: start ? Math.round(start) : null }, true, nowS(), votesShown);
     s.state = state; s.final = final; s.start = start; s.vote = state === "sealed" ? vote : "";
     return s;
@@ -746,7 +746,7 @@ function lbVisible(sessions) {
   if (sessions.size >= 2) return ["district", "supreme"];
   let b = LB.pick;
   if (b !== "district" && b !== "supreme") { try { b = localStorage.getItem(LB_PICK_KEY); } catch (e) { b = null; } }
-  if (sessions.size === 1 && (!LB.pickTouched || !b)) b = [...sessions][0];
+  if (sessions.size === 1 && !LB.pickTouched) b = [...sessions][0];
   if (b !== "district" && b !== "supreme") b = "district";
   return [b];
 }
