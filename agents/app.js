@@ -2,7 +2,7 @@
 /* Hermes fleet - lean control room. Static, read-only, no build step, no external assets. Fetches only relative data/*.json. */
 
 const REFRESH_MS = 60000;
-const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json", judiciary: "data/judiciary.json" };
+const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json", judiciary: "data/judiciary.json", usage: "data/usage.json" };
 const DEFAULT_TH = { current: 360, stale: 1800, stalled: 1800, not_advanced: 10800 };
 
 /* ------------------------------------------------------------------ utils */
@@ -24,6 +24,7 @@ function span(s) {
 }
 const ago = ts => ts == null ? NR : (nowS() - ts < 45 ? "just now" : span(nowS() - ts) + " ago");
 const agoEl = ts => `<span class="js-ago" data-ts="${ts ?? ""}">${esc(ago(ts))}</span>`;
+const fmtK = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(Math.round(n || 0));
 const TZ = "America/Chicago";
 const stamp = ts => ts == null ? "\u2014" : new Date(ts * 1000).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const clock = ts => ts == null ? "\u2014" : new Date(ts * 1000).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
@@ -45,7 +46,7 @@ const GLOSSARY = [
 
 /* ------------------------------------------------------------------ state */
 const S = {
-  raw: { fleet: null, court: null, worklog: null, judiciary: null }, err: {}, loadedAt: null, M: null, paused: false,
+  raw: { fleet: null, court: null, worklog: null, judiciary: null, usage: null }, err: {}, loadedAt: null, M: null, paused: false,
   route: { page: "overview", type: null, id: null }, opener: null,
   ui: { st: "all", q: "", view: "list", expanded: {} },
 };
@@ -426,10 +427,36 @@ function courtPage() {
   const shown = all ? M.cases : M.cases.slice(0, 8);
   const recent = card(`Recent rulings · ${M.cases.length}`, M.cases.length ? `<ul class="rows">${shown.map(caseRow).join("")}</ul>${M.cases.length > 8 ? `<button class="btn-q more" data-expand="allcases">${all ? "Show fewer" : `Show all ${M.cases.length}`}</button>` : ""}` : empty("No rulings recorded."));
   const precs = card(`Precedents on file · ${ps.length}`, `<p class="meta">Rulings filed to the HEP library.</p>` + expander("precs", "Show precedents", `<ul class="rows">${ps.map(p => row({ pill: dispoPill(p.disposition), name: p.docket, sub: p.title, time: esc(p.date || ""), href: openHref("prec", p.docket), fk: "r:" + p.docket })).join("")}</ul>`));
-  return hero + ladder + latest + recent + precs;
+  const pendCard = pendingCard();
+  return hero + ladder + pendCard + latest + recent + precs;
 }
 
 /* ------------------------------------------------------------------ activity */
+const PENDST = { drafted: ["wait", "Drafted"], staged: ["idle", "Staged"], ready: ["run", "Ready"], queued: ["wait", "Queued"], held: ["stall", "Held"], blocked: ["stall", "Blocked"], "cert-granted": ["run", "Cert granted"] };
+function pendingCard() {
+  const ps = (S.raw.judiciary || {}).pending || [];
+  if (!ps.length) return "";
+  const shown = S.ui.expanded.allpend ? ps : ps.slice(0, 8);
+  const body = `<ul class="rows">${shown.map(p => {
+    const m = PENDST[p.state] || ["idle", p.state];
+    return row({ pill: PILL(m[0], m[1]), name: p.id, sub: p.evidence ? "evidence on file" : "packet pending", time: p.updated ? agoEl(Date.parse(p.updated) / 1000) : "" });
+  }).join("")}</ul>` + (ps.length > 8 ? `<button class="btn-q more" data-expand="allpend">${S.ui.expanded.allpend ? "Show fewer" : `Show all ${ps.length}`}</button>` : "");
+  return card(`Pending · ${ps.length}`, body);
+}
+function usageCard() {
+  const u = S.raw.usage;
+  if (!u) return card("Tokens & cost", noData());
+  const t = u.today || {}, wk = u.week || {}, c = u.court || {};
+  const tok = w => fmtK((w.input || 0) + (w.output || 0) + (w.thinking || 0));
+  const sum = w => `${w.sessions || 0} runs · ${tok(w)} tokens (in ${fmtK(w.input)} · out ${fmtK(w.output)} · think ${fmtK(w.thinking)} · cache reads ${fmtK(w.cache_read)}) · ${Math.round((w.api_s || 0) / 60)} min API · +${w.lines_added || 0}/−${w.lines_removed || 0} lines`;
+  const head = `<p class="bignum num">$${(t.cost_usd || 0).toFixed(2)} <span>today</span></p><p class="meta">${sum(t)}</p><p class="meta">7 days · $${(wk.cost_usd || 0).toFixed(2)} · ${sum(wk)}</p>`;
+  const proj = (u.by_project || []).slice(0, 6);
+  const pbody = proj.length ? `<ul class="rows">${proj.map(p => row({ name: p.label, sub: `${p.sessions} session${p.sessions === 1 ? "" : "s"} · ${tok(p)} tokens`, time: "$" + (p.cost_usd || 0).toFixed(2) })).join("")}</ul>` : empty("No sessions this week.");
+  const sess = (u.sessions || []).slice(0, 12);
+  const srows = sess.length ? `<ul class="rows">${sess.map(s => row({ name: s.label, sub: `${(s.models || []).join(", ") || "model n/r"} · out ${fmtK(s.tokens?.output)} · ${Math.round((s.dur_s || 0) / 60)} min`, time: "$" + (s.cost_usd || 0).toFixed(2) })).join("")}</ul>` : "";
+  const court = `<p class="meta">Court ballots ${c.ballots ?? "n/r"} · ${c.errors ?? 0} seat errors · median ${c.median_s ?? "?"}s · p95 ${c.p95_s ?? "?"}s</p>`;
+  return card("Tokens & cost", head + pbody + court + expander("usess", "Recent sessions", srows));
+}
 function activityPage() {
   if (unavail("fleet")) return card("Activity", noData());
   const M = S.M, real = M.disp.filter(f => f.meaningful);
