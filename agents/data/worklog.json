@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796187221,
+ "sampled_at": 1796187604,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "model ?",
    "start": 1796182167,
    "duration_s": 0,
-   "last_activity_age_s": 5054,
+   "last_activity_age_s": 5437,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "model ?",
    "start": 1796182164,
    "duration_s": 0,
-   "last_activity_age_s": 5056,
+   "last_activity_age_s": 5439,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "model ?",
    "start": 1796181235,
    "duration_s": 0,
-   "last_activity_age_s": 5986,
+   "last_activity_age_s": 6368,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796181233,
    "duration_s": 0,
-   "last_activity_age_s": 5988,
+   "last_activity_age_s": 6371,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -54,7 +54,7 @@
  "child_reports": [
   {
    "child": "Orchestration",
-   "at": 1796173798,
+   "at": 1796187239,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -79,6 +79,47 @@
  ],
  "runs": [
   {
+   "id": "task:orchestration-backlog-api-drift-audit",
+   "kind": "driver_task",
+   "name": "orchestration-backlog-api-drift-audit",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796187355,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "missing",
+    "at": 1796187239,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "attempts": "6/3"
+  },
+  {
    "id": "task:tick-2026-12-02T04:36",
    "kind": "driver_task",
    "name": "tick-2026-12-02T04:36",
@@ -94,12 +135,12 @@
    "stalled": false,
    "freshness": "delayed",
    "report": {
-    "state": "missing",
-    "at": 1796173798,
-    "summary_present": false
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
    },
    "artifact": {
-    "state": "not_produced",
+    "state": "unknown",
     "kind": null
    },
    "evaluation": {
@@ -373,7 +414,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796181235,
-   "last_event_at": 1796181235,
+   "last_event_at": 1796181236,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
@@ -610,47 +651,6 @@
    },
    "summary": "Post-remediation verification and [file] refresh. (1) Run the full test suite on current HEAD (ad45307): pytest (expect 15/15 green), tsc --noEmit, both vite builds. Confirm all [file]/",
    "attempts": "0/3"
-  },
-  {
-   "id": "task:orchestration-backlog-api-drift-audit",
-   "kind": "driver_task",
-   "name": "orchestration-backlog-api-drift-audit",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796173979,
-   "duration_s": null,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "5/3"
   },
   {
    "id": "task:tick-2026-12-02T01:04",
