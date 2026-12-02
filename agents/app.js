@@ -398,13 +398,13 @@ function agentsPage() {
   let body;
   if (S.ui.view === "tree") {
     const kids = p => M.agents.filter(a => a.parent === p);
-    const node = a => { const k = kids(a.id); return `<li>${row({ pill: statePill(a), name: a.display, sub: KIND_LABEL[a.kind] || a.kind, time: a.last_activity_at ? agoEl(a.last_activity_at) : "", href: openHref("agent", a.id), fk: "a:" + a.id })}${k.length ? `<ul class="tree">${k.map(node).join("")}</ul>` : ""}</li>`; };
+    const node = a => { const k = kids(a.id); return `<li><ul class="rows">${row({ pill: statePill(a), name: a.display, sub: KIND_LABEL[a.kind] || a.kind, time: a.last_activity_at ? agoEl(a.last_activity_at) : "", href: openHref("agent", a.id), fk: "a:" + a.id })}</ul>${k.length ? `<ul class="tree">${k.map(node).join("")}</ul>` : ""}</li>`; };
     const roots = M.agents.filter(a => a.parent == null || !M.agentById[a.parent]);
     body = `<ul class="tree root">${roots.map(node).join("")}</ul>`;
   } else {
     body = list.length ? `<table class="tbl"><thead><tr><th>Agent</th><th>State</th><th>Doing now</th><th>Last active</th></tr></thead><tbody>${list.map(a => {
       const [m, t] = doing(a), h = openHref("agent", a.id);
-      return `<tr class="is-link" data-href="${h}" data-fk="a:${esc(a.id)}"><td><a class="nm" href="${h}">${esc(a.display)}</a><span class="sub">${esc(KIND_LABEL[a.kind] || a.kind)}</span></td><td>${statePill(a)}</td><td>${esc(m)}${t ? `<span class="sub ln">${esc(t)}</span>` : ""}</td><td title="${esc(stamp(a.last_activity_at))}">${a.last_activity_at ? agoEl(a.last_activity_at) : '<span class="muted">Not recorded</span>'}</td></tr>`; }).join("")}</tbody></table>` : empty("No agents match.");
+      return `<tr class="is-link" data-href="${h}" data-fk="a:${esc(a.id)}"><td><a class="nm" href="${h}">${esc(a.display)}</a><span class="sub">${esc(KIND_LABEL[a.kind] || a.kind)}</span></td><td>${statePill(a)}</td><td>${esc(m)}${t ? `<span class="sub ln">${esc(t)}</span>` : ""}</td><td title="${esc(stamp(a.last_activity_at))}">${a.last_activity_at ? agoEl(a.last_activity_at) : '<span class="muted">—</span>'}</td></tr>`; }).join("")}</tbody></table>` : empty("No agents match.");
   }
   return card(`Agents · ${M.agents.length}`, ctl + body);
 }
@@ -419,7 +419,8 @@ function courtPage() {
   if (unavail("judiciary")) return card("Court", noData());
   const M = S.M, cs = M.caseStats, st = cs.stats || {}, ps = M.court.dispositions || [], all = !!S.ui.expanded.allcases;
   const hero = `<section class="card"><p class="bignum num">${cs.total} <span>cases ruled</span></p>${verdictBar(cs)}<p class="meta">Contested or appeal ${st.contested_or_appeal ?? "not recorded"} · cert pending ${st.cert_pending ?? "not recorded"}. Per-seat ballots are not published.</p></section>`;
-  const ladder = `<section class="card"><div class="ladder"><div class="lbox"><b>District</b><span>${cs.byBench.district} cases</span><small>9 seats</small></div><span class="arr" aria-hidden="true">→</span><div class="lbox"><b>Cert</b><span>${st.cert_pending ?? 0} waiting</span><small>human gate</small></div><span class="arr" aria-hidden="true">→</span><div class="lbox"><b>Supreme</b><span>${cs.byBench.supreme} cases</span><small>13 seats</small></div>${cs.otherBench ? `<div class="lbox"><b>Other</b><span>${cs.otherBench} cases</span></div>` : ""}</div></section>`;
+  const tiers = S.raw.judiciary.tiers || [], seats = i => tiers[i]?.seats?.length ? tiers[i].seats.length + " seats" : "";
+  const ladder = `<section class="card"><div class="ladder"><div class="lbox"><b>District</b><span>${cs.byBench.district} cases</span><small>${seats(0)}</small></div><span class="arr" aria-hidden="true">→</span><div class="lbox"><b>Cert</b><span>${st.cert_pending ?? 0} waiting</span><small>human gate</small></div><span class="arr" aria-hidden="true">→</span><div class="lbox"><b>Supreme</b><span>${cs.byBench.supreme} cases</span><small>${seats(2)}</small></div>${cs.otherBench ? `<div class="lbox"><b>Other</b><span>${cs.otherBench} cases</span></div>` : ""}</div></section>`;
   const lc = M.court.case;
   const latest = lc ? card("Latest ruling", `<ul class="rows">${row({ pill: dispoPill(lc.disposition), name: clip(String(lc.title || lc.docket).split(/:\s/)[0], 90), time: lc.date_at ? agoEl(lc.date_at) : "" })}</ul>`) : "";
   const shown = all ? M.cases : M.cases.slice(0, 8);
@@ -493,7 +494,7 @@ function renderDrawer() {
   if (html === "") html = null;
   const open = html != null, full = open ? `<button class="drawer-x" data-act="close" aria-label="Close detail">×</button><div class="drawer-body">${html}</div>` : "";
   if (full !== lastDrawer) {
-    const sy = $(".drawer-body", d)?.scrollTop || 0, fx = d.contains(document.activeElement) && document.activeElement.closest(".drawer-body") ? [...d.querySelectorAll("a,button")].indexOf(document.activeElement) : -1;
+    const sy = $(".drawer-body", d)?.scrollTop || 0, fx = d.contains(document.activeElement) ? [...d.querySelectorAll("a,button")].indexOf(document.activeElement) : -1;
     d.innerHTML = full; lastDrawer = full;
     const b = $(".drawer-body", d); if (b) b.scrollTop = sy;
     if (fx > -1 && d.querySelectorAll("a,button")[fx]) d.querySelectorAll("a,button")[fx].focus();

@@ -1,51 +1,51 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796237103,
+ "sampled_at": 1796238023,
  "delegated_runs": [
   {
    "id": "run-0",
+   "name": "one-shot run 6c3b3c89",
+   "state": "ACTIVE",
+   "model_chip": "sonnet",
+   "start": 1796237201,
+   "duration_s": 822,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "56.7k out · 3.5M in",
+   "gist": "running"
+  },
+  {
+   "id": "run-1",
    "name": "one-shot run 72baec35",
    "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796228065,
    "duration_s": 0,
-   "last_activity_age_s": 9038,
-   "stale": true,
-   "usage": "0 out · 0 in",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-1",
-   "name": "one-shot run 16dc1c66",
-   "state": "FINISHED",
-   "model_chip": "model ?",
-   "start": 1796228063,
-   "duration_s": 0,
-   "last_activity_age_s": 9040,
+   "last_activity_age_s": 9957,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   },
   {
    "id": "run-2",
-   "name": "one-shot run 65d46ae5",
+   "name": "one-shot run 16dc1c66",
    "state": "FINISHED",
    "model_chip": "model ?",
-   "start": 1796228061,
+   "start": 1796228063,
    "duration_s": 0,
-   "last_activity_age_s": 9042,
+   "last_activity_age_s": 9959,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   },
   {
    "id": "run-3",
-   "name": "one-shot run b004e8a8",
+   "name": "one-shot run 65d46ae5",
    "state": "FINISHED",
    "model_chip": "model ?",
-   "start": 1796228035,
-   "duration_s": 1,
-   "last_activity_age_s": 9067,
+   "start": 1796228061,
+   "duration_s": 0,
+   "last_activity_age_s": 9961,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -54,7 +54,7 @@
  "child_reports": [
   {
    "child": "Orchestration",
-   "at": 1796187239,
+   "at": 1796237056,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -81,18 +81,18 @@
   {
    "id": "run-0",
    "kind": "one_shot",
-   "name": "one-shot run 72baec35",
+   "name": "one-shot run 6c3b3c89",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796228065,
-   "last_event_at": 1796228065,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
+   "started_at": 1796237201,
+   "last_event_at": 1796238023,
+   "duration_s": 822,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
    "stalled": false,
-   "freshness": "stale",
+   "freshness": "current",
    "report": {
     "state": "unknown",
     "at": null,
@@ -106,28 +106,24 @@
     "state": "not_evaluated"
    },
    "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": 0,
-    "tokens_out": 0
+    "complete": true,
+    "missing": [],
+    "model": "sonnet",
+    "tokens_in": 3500000,
+    "tokens_out": 56700
    },
-   "summary": "final reply sent",
+   "summary": "running",
    "attempts": null
   },
   {
    "id": "run-1",
    "kind": "one_shot",
-   "name": "one-shot run 16dc1c66",
+   "name": "one-shot run 72baec35",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796228063,
-   "last_event_at": 1796228063,
+   "started_at": 1796228065,
+   "last_event_at": 1796228066,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
@@ -163,12 +159,12 @@
   {
    "id": "run-2",
    "kind": "one_shot",
-   "name": "one-shot run 65d46ae5",
+   "name": "one-shot run 16dc1c66",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796228061,
-   "last_event_at": 1796228061,
+   "started_at": 1796228063,
+   "last_event_at": 1796228064,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
@@ -204,13 +200,13 @@
   {
    "id": "run-3",
    "kind": "one_shot",
-   "name": "one-shot run b004e8a8",
+   "name": "one-shot run 65d46ae5",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796228035,
-   "last_event_at": 1796228036,
-   "duration_s": 1,
+   "started_at": 1796228061,
+   "last_event_at": 1796228062,
+   "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -232,7 +228,8 @@
     "complete": false,
     "missing": [
      "model",
-     "tokens"
+     "tokens",
+     "duration"
     ],
     "model": null,
     "tokens_in": 0,
@@ -258,7 +255,7 @@
    "freshness": "stale",
    "report": {
     "state": "missing",
-    "at": 1796187239,
+    "at": 1796237056,
     "summary_present": false
    },
    "artifact": {
