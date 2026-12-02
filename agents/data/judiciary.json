@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:06:34Z",
+ "_generated": "2026-12-02T23:09:40Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1044,7 +1044,7 @@
    "id": "pw-comparison-arm-hold",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:04:49Z"
+   "updated": "2026-12-02T23:08:01Z"
   },
   {
    "id": "pw-dec5-landing-window",
