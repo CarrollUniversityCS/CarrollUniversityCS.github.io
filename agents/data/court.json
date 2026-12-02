@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796220622,
+ "sampled_at": 1796220805,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -13,9 +13,9 @@
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796220594,
+  "started_at": 1796220754,
   "ended_at": null,
-  "eta_at": 1796220791,
+  "eta_at": 1796220950,
   "stages": [
    {
     "name": "convene",
@@ -126,7 +126,7 @@
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796220594,
+   "date_at": 1796220754,
    "required_revisions": null
   },
   "dimensions": [
