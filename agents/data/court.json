@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796226461,
+ "sampled_at": 1796226650,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "pw-paper2-csaf-figures",
-  "title": "Paper-2 (CSAF CVE-dating study): how are the 8 recorded unreproducible CSAF dataset figures (69 domains / 146 removals / 60 advisories / 29 dated + 4 memory-only) dispositioned for the WEIS-Feb paper…",
+  "id": "wipace-muni-house-rows",
+  "title": "Certified scorecard scope: disposition of the house ([file]) and municipality actuals rows the certified 2026 artifacts cannot supply — (A) permanently amend the plan to county-level-only actuals via…",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796226245,
+  "started_at": 1796226585,
   "ended_at": null,
-  "eta_at": 1796226329,
+  "eta_at": 1796226669,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796226239
+  "at": 1796226580
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "pw-paper2-csaf-figures",
-   "title": "Paper-2 (CSAF CVE-dating study): how are the 8 recorded unreproducible CSAF dataset figures (69 domains / 146 removals / 60 advisories / 29 dated + 4 memory-only) dispositioned for the WEIS-Feb paper…",
+   "docket": "wipace-muni-house-rows",
+   "title": "Certified scorecard scope: disposition of the house ([file]) and municipality actuals rows the certified 2026 artifacts cannot supply — (A) permanently amend the plan to county-level-only actuals via…",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796226245,
+   "date_at": 1796226585,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796226239
+   "at": 1796226580
   }
  }
 }
