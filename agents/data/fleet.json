@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796229271,
+ "sampled_at": 1796229456,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,17 +10,17 @@
   }
  },
  "counts": {
-  "RUNNING": 1,
-  "STALLED": 2,
+  "RUNNING": 2,
+  "STALLED": 1,
   "WAITING": 2,
   "IDLE": 6
  },
  "summary": {
-  "running": 1,
+  "running": 2,
   "waiting": 1,
   "idle": 6,
-  "stalled": 2,
-  "missing_report": 3,
+  "stalled": 1,
+  "missing_report": 2,
   "unknown": 1
  },
  "agents": [
@@ -32,10 +32,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "receiving stream response",
-   "last_activity_at": 1796229241,
-   "last_activity_age_s": 30,
-   "calls": 73,
+   "gist": "context compression in progress",
+   "last_activity_at": 1796229447,
+   "last_activity_age_s": 9,
+   "calls": 76,
    "agent_state": "running",
    "freshness": "current",
    "stalled": false,
@@ -57,8 +57,8 @@
    "waiting_on_pi": true,
    "gist": null,
    "last_activity_at": 1796187212,
-   "last_activity_age_s": 42059,
-   "last_tick_at": 1796229050,
+   "last_activity_age_s": 42244,
+   "last_tick_at": 1796229350,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -84,7 +84,7 @@
    "gist": "running now “File the HEP-2026-010 court precedent (Study-1 power threats; 7/7 PASS, case_hash 4c72b68d38652d9c, ” (attempt 0/3, accepted); 24 more task(s) open; last report 11.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796187355,
-   "last_activity_age_s": 41916,
+   "last_activity_age_s": 42101,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": false,
@@ -103,24 +103,24 @@
    "kind": "child",
    "project": "patch-watch",
    "role": "driver-managed active project",
-   "status": "STALLED",
-   "stale": true,
+   "status": "RUNNING",
+   "stale": false,
    "waiting_on_pi": false,
-   "substate": "no report received",
-   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 14.8h ago: outcome missing_report (no summary text)",
+   "substate": null,
+   "gist": "running now “Housekeeping commit: verify the full test suite passes with the current dirty [file]” (attempt 0/3, accepted); 2 more task(s) open; last report 5m ago: Full read-only audit of 16 Windows tasks + 4 Hermes jobs + logs + 6 SQLite…",
    "open_tasks": 3,
-   "last_activity_at": 1796176310,
-   "last_activity_age_s": 52961,
-   "agent_state": "unknown",
-   "freshness": "stale",
-   "stalled": true,
+   "last_activity_at": 1796229350,
+   "last_activity_age_s": 106,
+   "agent_state": "running",
+   "freshness": "current",
+   "stalled": false,
    "parent": "driver",
    "project_id": "patch-watch",
    "report": {
-    "state": "missing",
-    "at": 1796176026,
-    "summary_present": false,
-    "outcome": "missing_report"
+    "state": "received",
+    "at": 1796229137,
+    "summary_present": true,
+    "outcome": "done"
    }
   },
   {
@@ -133,10 +133,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 18.0h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 18.1h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 61213,
+   "last_activity_age_s": 61398,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -203,7 +203,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 48841,
+   "last_activity_age_s": 49026,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -225,7 +225,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 177992,
+   "last_activity_age_s": 178177,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -284,6 +284,39 @@
  ],
  "projects": [
   {
+   "id": "patch-watch",
+   "name": "Patch Watch",
+   "kind": "active",
+   "workstream": "Patch Watch",
+   "agent_id": "child:patch-watch-agent",
+   "objective": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "latest_update": {
+    "at": 1796176310,
+    "state": "WAITING",
+    "text": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+    "run_id": "task:patch-watch-agent-backlog-report-fix"
+   },
+   "deliverable": {
+    "kind": "report",
+    "title": "[withheld]",
+    "at": 1796229137,
+    "run_id": "task:patch-watch-agent-backlog-report-fix"
+   },
+   "deliverable_state": "produced",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": 1796229137,
+   "open_tasks": 3,
+   "report_state": "received",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "last_event_at": 1796229350
+  },
+  {
    "id": "hephaestus",
    "name": "Hephaestus",
    "kind": "active",
@@ -319,43 +352,6 @@
    "stalled": false,
    "freshness": "stale",
    "last_event_at": 1796187355
-  },
-  {
-   "id": "patch-watch",
-   "name": "Patch Watch",
-   "kind": "active",
-   "workstream": "Patch Watch",
-   "agent_id": "child:patch-watch-agent",
-   "objective": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "latest_update": {
-    "at": 1796176310,
-    "state": "WAITING",
-    "text": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-    "run_id": "task:patch-watch-agent-backlog-report-fix"
-   },
-   "deliverable": null,
-   "deliverable_state": "not_produced",
-   "evaluation": {
-    "state": "not_evaluated",
-    "court_ref": null
-   },
-   "blockers": [
-    {
-     "kind": "stalled",
-     "text": "Stalled: no progress event in over 30 min"
-    },
-    {
-     "kind": "report_missing",
-     "text": "Expected report not received"
-    }
-   ],
-   "last_progress_at": null,
-   "open_tasks": 3,
-   "report_state": "missing",
-   "agent_state": "unknown",
-   "stalled": true,
-   "freshness": "stale",
-   "last_event_at": 1796176310
   },
   {
    "id": "wi-pace-tracker",
@@ -535,6 +531,30 @@
  },
  "dispatch": [
   {
+   "at": 1796229350,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796229350,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
    "at": 1796229050,
    "target": "Orchestration",
    "state": "IDLE",
@@ -668,30 +688,6 @@
   },
   {
    "at": 1796227549,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796227249,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796227249,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
