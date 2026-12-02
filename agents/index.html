@@ -1,81 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hermes Fleet — Control Room</title>
-<meta name="description" content="Public, read-only status of the Hermes Fleet: live subagents, the Court, dispatch events and finished runs.">
+<meta name="robots" content="noindex">
+<title>Research operations</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="app">
-
-  <aside class="sidebar" aria-label="Main navigation">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">Hermes Fleet</span>
-      <span class="brand-sub">Control Room</span>
-    </div>
-    <nav class="nav" role="tablist" aria-label="Sections">
-      <button class="nav-item is-active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
-      <button class="nav-item" role="tab" aria-selected="false" data-tab="subagents">Subagents</button>
-      <button class="nav-item" role="tab" aria-selected="false" data-tab="court">Court</button>
-      <button class="nav-item" role="tab" aria-selected="false" data-tab="dispatch">Dispatch</button>
-      <button class="nav-item" role="tab" aria-selected="false" data-tab="worklog">Work log</button>
+<div class="shell">
+  <aside class="side" aria-label="Primary">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-t">Hermes<small>Fleet control room</small></span></div>
+    <nav class="nav">
+      <a href="#/overview" data-page="overview">Overview</a>
+      <a href="#/projects" data-page="projects">Projects</a>
+      <a href="#/runs" data-page="runs">Runs</a>
+      <a href="#/agents" data-page="agents">Agents</a>
+      <a href="#/court" data-page="court">Court</a>
+      <a href="#/activity" data-page="activity">Activity</a>
     </nav>
-    <div class="side-foot">
-      <button class="btn-ghost" id="palette-btn" aria-label="Open command palette (Ctrl+K)">&#8984;K&nbsp; Jump to&hellip;</button>
-      <details class="glossary">
-        <summary>What do these words mean?</summary>
-        <dl id="glossary-list"></dl>
-      </details>
-      <p class="foot-note">Public, read-only sample of fleet state. Decisions that need the PI are made elsewhere; the page only shows that something is <span class="pill pill-wait"><span class="dot" aria-hidden="true"></span>waiting on PI</span>.</p>
-    </div>
+    <button class="btn side-search" data-act="palette">Search <kbd>Ctrl K</kbd></button>
+    <details class="gloss">
+      <summary>How to read statuses</summary>
+      <dl id="glossary"></dl>
+    </details>
   </aside>
-
-  <main class="main" id="main">
-    <header class="topbar">
-      <h1 class="page-title" id="page-title">Overview</h1>
-      <div class="top-controls">
-        <p class="sampled" id="sampled-line" aria-live="off">awaiting first sample&hellip;</p>
-        <div class="seg" role="group" aria-label="View controls">
-          <button class="btn" id="btn-theme" title="Toggle light / dark theme">Dark</button>
-          <button class="btn" id="btn-auto" aria-pressed="false" title="Pause or resume the view's 60-second data refresh">Pause refresh</button>
-          <button class="btn" id="btn-refresh" title="Re-fetch the sampled data now">Refresh</button>
-        </div>
+  <main class="main">
+    <header class="top">
+      <div class="top-l">
+        <h1 id="page-title">Research operations</h1>
+        <p class="top-sub" id="sampled">Awaiting first sample</p>
+      </div>
+      <div class="top-r">
+        <span id="fresh-badge" class="fbadge fbadge-unknown">Freshness unknown</span>
+        <button class="btn" data-act="refresh" title="Re-reads the published data files in this browser only">Refresh</button>
+        <button class="btn btn-quiet" id="btn-pause" data-act="pause" aria-pressed="false">Pause auto-refresh</button>
       </div>
     </header>
-
-    <section class="tab is-active" id="tab-overview" role="tabpanel" aria-label="Overview"></section>
-    <section class="tab" id="tab-subagents" role="tabpanel" aria-label="Subagents" hidden>
-      <div class="filterbar" id="sub-filterbar"></div>
-      <div id="sub-body"></div>
-    </section>
-    <section class="tab" id="tab-court" role="tabpanel" aria-label="Court"></section>
-    <section class="tab" id="tab-dispatch" role="tabpanel" aria-label="Dispatch">
-      <div class="filterbar" id="disp-filterbar"></div>
-      <div id="disp-body"></div>
-    </section>
-    <section class="tab" id="tab-worklog" role="tabpanel" aria-label="Work log"></section>
+    <div id="banner"></div>
+    <div id="view" class="view" aria-live="polite"></div>
   </main>
-
-  <aside class="drawer" id="drawer" role="dialog" aria-labelledby="drawer-title" tabindex="-1" hidden>
-    <div class="drawer-head">
-      <h2 id="drawer-title">Details</h2>
-      <button class="btn-icon" id="drawer-close" aria-label="Close details (Esc)">&times;</button>
-    </div>
-    <div class="drawer-body" id="drawer-body"></div>
-  </aside>
 </div>
-
-<div class="palette" id="palette" hidden>
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="palette-input" type="search" placeholder="Jump to an agent, case, seat, precedent or run&hellip;"
-           aria-controls="palette-list" autocomplete="off">
-    <ul id="palette-list" role="listbox"></ul>
+<div id="backdrop" class="backdrop"></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Detail"></aside>
+<div id="palette" class="palette" role="dialog" aria-label="Search">
+  <div class="pal-box">
+    <input id="pal-input" type="search" placeholder="Search projects, runs, deliverables, agents, dockets..." autocomplete="off">
+    <ul id="pal-list" role="listbox"></ul>
   </div>
 </div>
-
 <script src="./app.js"></script>
 </body>
 </html>
