@@ -343,15 +343,11 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
   .lb-seat.st-del .lb-orbit{display:none}
   .lb-banner{transition:none}
 }
-/* — dark theme overrides (media-query or [data-theme], whichever the app uses) — */
+/* — dark theme overrides: the app is light-only today, so dark is opt-in via
+   [data-theme="dark"] on <html> (no OS media-query auto-dark — that would
+   mismatch the always-light app chrome). — */
 [data-theme="dark"] .lb-card{--lb-ink:#e5e9f0;--lb-ink2:#aab3c2;--lb-mute:#8a93a3;--lb-line:#2a313d;--lb-line2:#20262f;--lb-bg:#12161d;--lb-ghost:#3d4654;--lb-del:#818cf8;--lb-del-bg:rgba(129,140,248,.12);--lb-del-glow:rgba(129,140,248,.30);--lb-seal:#2ea36a;--lb-fail:#f87171;--lb-fail-bg:rgba(248,113,113,.14);--lb-fail-bg2:rgba(248,113,113,.42);--lb-abst:#fbbf24;--lb-abst-bg:rgba(251,191,36,.38);--lb-rec:#6b7280;--lb-tip-bg:#e8ecf3;--lb-tip-ink:#14181f;--lb-hot-bg:rgba(129,140,248,.14)}
 [data-theme="dark"] .lb-card{background:#12161d;border-color:#262c36;color:#e5e9f0}
 [data-theme="dark"] .lb-demo-badge{background:rgba(251,191,36,.12);border-color:#7a6114;color:#fbbf24}
 [data-theme="dark"] .lb-stall-badge{background:rgba(251,191,36,.10)}
 [data-theme="dark"] .lb-stamp::after{border-color:var(--lb-seal)}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .lb-card{--lb-ink:#e5e9f0;--lb-ink2:#aab3c2;--lb-mute:#8a93a3;--lb-line:#2a313d;--lb-line2:#20262f;--lb-bg:#12161d;--lb-ghost:#3d4654;--lb-del:#818cf8;--lb-del-bg:rgba(129,140,248,.12);--lb-del-glow:rgba(129,140,248,.30);--lb-seal:#2ea36a;--lb-fail:#f87171;--lb-fail-bg:rgba(248,113,113,.14);--lb-fail-bg2:rgba(248,113,113,.42);--lb-abst:#fbbf24;--lb-abst-bg:rgba(251,191,36,.38);--lb-rec:#6b7280;--lb-tip-bg:#e8ecf3;--lb-tip-ink:#14181f;--lb-hot-bg:rgba(129,140,248,.14)}
-  :root:not([data-theme="light"]) .lb-card{background:#12161d;border-color:#262c36;color:#e5e9f0}
-  :root:not([data-theme="light"]) .lb-demo-badge{background:rgba(251,191,36,.12);border-color:#7a6114;color:#fbbf24}
-  :root:not([data-theme="light"]) .lb-stall-badge{background:rgba(251,191,36,.10)}
-}

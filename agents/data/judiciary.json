@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:54:04Z",
+ "_generated": "2026-12-02T22:57:13Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1038,25 +1038,25 @@
    "id": "pw-atom-t0-source",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:52:46Z"
+   "updated": "2026-12-02T22:56:19Z"
   },
   {
    "id": "pw-comparison-arm-hold",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:51:43Z"
+   "updated": "2026-12-02T22:57:11Z"
   },
   {
    "id": "pw-dec5-landing-window",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:51:56Z"
+   "updated": "2026-12-02T22:54:37Z"
   },
   {
    "id": "pw-due-date-burst-rule",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:53:36Z"
+   "updated": "2026-12-02T22:54:19Z"
   },
   {
    "id": "pw-mirror-crosscheck",
@@ -1068,13 +1068,13 @@
    "id": "pw-provenance-stack",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:53:49Z"
+   "updated": "2026-12-02T22:54:44Z"
   },
   {
    "id": "pw-vendor-advisory-family",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:50:27Z"
+   "updated": "2026-12-02T22:56:47Z"
   },
   {
    "id": "pw-data-descriptor",
