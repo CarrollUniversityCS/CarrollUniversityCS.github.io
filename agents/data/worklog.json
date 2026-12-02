@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796189097,
+ "sampled_at": 1796189280,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "model ?",
    "start": 1796182167,
    "duration_s": 0,
-   "last_activity_age_s": 6930,
+   "last_activity_age_s": 7113,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "model ?",
    "start": 1796182164,
    "duration_s": 0,
-   "last_activity_age_s": 6932,
+   "last_activity_age_s": 7116,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "model ?",
    "start": 1796181235,
    "duration_s": 0,
-   "last_activity_age_s": 7861,
+   "last_activity_age_s": 8045,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796181233,
    "duration_s": 0,
-   "last_activity_age_s": 7864,
+   "last_activity_age_s": 8047,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -92,7 +92,7 @@
    "outcome": "unknown",
    "agent_state": "waiting",
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "missing",
     "at": 1796187239,
@@ -332,7 +332,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796182164,
-   "last_event_at": 1796182165,
+   "last_event_at": 1796182164,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
@@ -414,7 +414,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796181235,
-   "last_event_at": 1796181236,
+   "last_event_at": 1796181235,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
