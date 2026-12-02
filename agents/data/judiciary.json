@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:34:39Z",
+ "_generated": "2026-12-02T22:38:01Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -937,7 +937,7 @@
    "id": "court-queue-source-of-truth",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:33:29Z"
+   "updated": "2026-12-02T22:36:45Z"
   },
   {
    "id": "oslit-am04-ratification",
