@@ -366,6 +366,7 @@ button.lb-chip:hover{border-color:var(--lb-del);color:var(--lb-del)}
 @keyframes lb-pulse{0%,100%{border-color:var(--lb-seat-line2);background:transparent}50%{border-color:var(--lb-seat-line);background:var(--lb-seg-bg)}}
 @keyframes lb-stamp-ring{0%{transform:scale(1.7);opacity:0}30%{opacity:.9}100%{transform:scale(1);opacity:0}}
 @keyframes lb-dflash{0%{box-shadow:0 0 0 0 rgba(23,166,115,.55)}100%{box-shadow:0 0 0 26px rgba(23,166,115,0)}}
+.lb-orbit i{position:absolute;top:-2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--lb-del)}
 .lb-tap .lb-gavel-head{animation:lb-tap .6s ease}
 @keyframes lb-tap{0%{transform:rotate(-38deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
 .lb-card.lb-paused *{animation-play-state:paused!important}
@@ -375,7 +376,7 @@ button.lb-chip:hover{border-color:var(--lb-del);color:var(--lb-del)}
   .lb-desk{display:none}
   .lb-docket{position:static;transform:none;margin:2px auto 10px}
   .lb-seats{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 6px}
-  .lb-seat{position:static!important;width:auto}
+  .lb-seat{position:relative!important;width:auto;transform:none;left:auto;top:auto}
   .lb-token{width:52px;height:52px}
   .lb-seat.lb-chief .lb-token{width:62px;height:62px}
   .lb-seat .lb-pop{top:auto;bottom:100%;margin-bottom:4px}
