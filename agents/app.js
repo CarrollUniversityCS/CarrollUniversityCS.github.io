@@ -2,7 +2,7 @@
 /* Hermes fleet - lean control room. Static, read-only, no build step, no external assets. Fetches only relative data/*.json. */
 
 const REFRESH_MS = 60000;
-const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json", judiciary: "data/judiciary.json", usage: "data/usage.json" };
+const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json", judiciary: "data/judiciary.json", usage: "data/usage.json", activity: "data/activity.json" };
 const DEFAULT_TH = { current: 360, stale: 1800, stalled: 1800, not_advanced: 10800 };
 
 /* ------------------------------------------------------------------ utils */
@@ -217,6 +217,26 @@ function freshNow() {
 }
 /* ------------------------------------------------------------ one state per agent */
 function derive(M) {
+  /* Interactive (human-in-the-loop) Hermes/Claude sessions count as real work.
+     Preferred source: fleet.json's `activity` block + its `kind:"interactive"` dispatch
+     events (emitted server-side). Fallback: the activity.json sidecar, written by the
+     live usage emitter — merge its session groups as coarse timeline events (one row
+     per group, already deduped) so chat work is never mistaken for an idle fleet. */
+  const FA = S.raw.fleet?.activity ?? null, SC = unavail("activity") ? null : S.raw.activity;
+  M.act = FA ?? (SC?.sessions?.length ? SC : null);
+  M.interactiveRunning = (M.act && (M.act.interactive_running ?? M.act.running_sessions)) || 0;
+  if (!FA && SC?.sessions?.length && !M.disp.some(f => f.kind === "interactive")) {
+    for (const g of SC.sessions) {
+      if (!(g.last_activity_at > 0)) continue;
+      const src = g.src === "hermes" ? "Hermes" : "Claude";
+      M.disp.push({ at: g.last_activity_at, target: `${src} · ${g.label}`, state: g.active ? "RUNNING" : "DONE",
+        task: null, gist: `interactive ${src.toLowerCase()} session` + (g.sessions > 1 ? ` · ${g.sessions} in last 24 h` : "")
+          + (g.msgs ? ` · ${g.msgs} msgs · ${g.tools} tool calls` : ""),
+        attempts: null, kind: "interactive", meaningful: true, project_id: null, run_id: null,
+        key: `${g.last_activity_at}|${src} · ${g.label}|hb` });
+    }
+    M.disp.sort((a, b) => b.at - a.at);
+  }
   M.agents.forEach(a => {
     a.state = a.stalled ? "stalled" : a.waiting_on_pi ? "waiting" : ["running", "waiting", "idle"].includes(a.agent_state) ? a.agent_state : "unknown";
   });
@@ -340,13 +360,13 @@ function needsCard() {
 
 /* ------------------------------------------------------------------ overview */
 function heroCard() {
-  const M = S.M, c = M.counts, n = c.running, tot = M.agents.length;
+  const M = S.M, c = M.counts, ir = M.interactiveRunning || 0, n = c.running + ir, tot = M.agents.length;
   const order = [["running", "Running"], ["waiting", "Waiting"], ["stalled", "Stalled"], ["idle", "Idle"], ["unknown", "Unknown"]].filter(([k]) => k === "running" ? false : c[k] > 0 || k !== "unknown");
   const sentence = n === 0 ? "Nothing is executing right now." : n === 1 ? "1 agent is executing right now." : `${n} agents are executing right now.`;
   const legend = order.map(([k, w]) => `<button class="leg" data-filter-state="${k}"><span class="dot dot-${STATE[k][0]}" aria-hidden="true"></span>${w} <b>${c[k]}</b></button>`).join("");
-  const stack = bar(["running", "waiting", "stalled", "idle", "unknown"].map(k => ({ n: c[k], cls: STATE[k][0], label: k })), "bar-lg");
+  const stack = bar(["running", "waiting", "stalled", "idle", "unknown"].map(k => ({ n: k === "running" ? n : c[k], cls: STATE[k][0], label: k })), "bar-lg");
   return `<section class="card hero"><div class="hero-n"><div class="big num">${n}</div><div class="big-l">running now</div></div>
-    <div class="hero-r"><p class="hero-s">${sentence}</p>${stack}<div class="legend">${legend}</div>
+    <div class="hero-r"><p class="hero-s">${sentence}${ir ? ` Including ${ir} interactive session${ir === 1 ? "" : "s"} in the last ${Math.max(1, Math.round((M.act?.active_s ?? 300) / 60))} min.` : ""}</p>${stack}<div class="legend">${legend}</div>
     <p class="meta">${M.lastRealAt ? `Last real work ${agoEl(M.lastRealAt)}` : "No real work recorded"} · ${M.driverTickAt ? `Driver last tick ${agoEl(M.driverTickAt)}` : "Driver tick not recorded"}</p></div></section>`;
 }
 function agentsCard() {
