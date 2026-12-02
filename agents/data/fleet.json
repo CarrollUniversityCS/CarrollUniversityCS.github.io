@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796180263,
+ "sampled_at": 1796180448,
  "counts": {
   "RUNNING": 3,
   "WAITING": 2,
@@ -16,10 +16,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "⏳ waiting on qwen3 — 60s waiting for the first stream chunk",
-   "last_activity_at": 1796180243,
-   "last_activity_age_s": 20,
-   "calls": 37
+   "gist": "receiving stream response",
+   "last_activity_at": 1796180435,
+   "last_activity_age_s": 12,
+   "calls": 38
   },
   {
    "id": "driver",
@@ -30,9 +30,9 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796180252,
-   "last_activity_age_s": 11,
-   "last_tick_at": 1796179403,
+   "last_activity_at": 1796180442,
+   "last_activity_age_s": 6,
+   "last_tick_at": 1796180330,
    "children_supervised": 2
   },
   {
@@ -48,7 +48,7 @@
    "gist": "running now “Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS ” (attempt 0/3, accepted); 20 more task(s) open; last report 1.8h ago: outcome missing_report (no summary text)",
    "open_tasks": 21,
    "last_activity_at": 1796177223,
-   "last_activity_age_s": 3040
+   "last_activity_age_s": 3225
   },
   {
    "id": "child:patch-watch-agent",
@@ -63,7 +63,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 1.2h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 3953
+   "last_activity_age_s": 4138
   },
   {
    "id": "child:wi-pace-tracker",
@@ -75,10 +75,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 4.4h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 4.5h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 12205
+   "last_activity_age_s": 12390
   },
   {
    "id": "proj:cmp114",
@@ -112,9 +112,9 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": false,
-   "gist": "⏳ waiting on qwen3 — 60s waiting for the first stream chunk (auto-reconnect: stream stale…",
-   "last_activity_at": 1796180249,
-   "last_activity_age_s": 14
+   "gist": "receiving stream response",
+   "last_activity_at": 1796180430,
+   "last_activity_age_s": 18
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 128984
+   "last_activity_age_s": 129169
   },
   {
    "id": "proj:research",
@@ -160,12 +160,28 @@
  },
  "dispatch": [
   {
-   "at": 1796179403,
+   "at": 1796180330,
    "target": "Orchestration",
    "state": "DONE",
    "task": "HEPH BATCH 2 (D05+D06)",
    "gist": "Execute the canonical HEPH BATCH 2 D05+D06 backlog item exactly as directed by the PI board and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3), beginning with the backlog's HEAD an",
    "attempts": "0/3"
+  },
+  {
+   "at": 1796179703,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796179703,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
   },
   {
    "at": 1796178767,
@@ -246,22 +262,6 @@
    "task": "tick-2026-12-02T02:05",
    "gist": "Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3). D05=C: split Gate-2 into two named passes — gate2-design (wirefram",
    "attempts": "0/3"
-  },
-  {
-   "at": 1796177131,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796177131,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
   },
   {
    "at": 1796176310,

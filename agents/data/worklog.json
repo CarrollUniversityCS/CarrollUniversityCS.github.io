@@ -1,52 +1,52 @@
 {
  "schema": "worklog.v1",
- "sampled_at": 1796180263,
+ "sampled_at": 1796180448,
  "delegated_runs": [
   {
    "id": "run-0",
+   "name": "one-shot run c0cf9220",
+   "state": "ACTIVE",
+   "model_chip": "model ?",
+   "start": 1796180309,
+   "duration_s": 139,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "0 out · 0 in",
+   "gist": "writing a reply"
+  },
+  {
+   "id": "run-1",
+   "name": "one-shot run 13c1b3e0",
+   "state": "ACTIVE",
+   "model_chip": "model ?",
+   "start": 1796180306,
+   "duration_s": 141,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "0 out · 0 in",
+   "gist": "writing a reply"
+  },
+  {
+   "id": "run-2",
    "name": "one-shot run 46937716",
    "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796179375,
    "duration_s": 0,
-   "last_activity_age_s": 888,
+   "last_activity_age_s": 1072,
    "stale": false,
-   "usage": "0 out · 0 in",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-1",
-   "name": "one-shot run 2adb2273",
-   "state": "FINISHED",
-   "model_chip": "model ?",
-   "start": 1796179371,
-   "duration_s": 2,
-   "last_activity_age_s": 891,
-   "stale": false,
-   "usage": "0 out · 0 in",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-2",
-   "name": "one-shot run 1c7b77e4",
-   "state": "FINISHED",
-   "model_chip": "model ?",
-   "start": 1796167493,
-   "duration_s": 0,
-   "last_activity_age_s": 12770,
-   "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   },
   {
    "id": "run-3",
-   "name": "one-shot run 43693ba9",
+   "name": "one-shot run 2adb2273",
    "state": "FINISHED",
    "model_chip": "model ?",
-   "start": 1796167493,
-   "duration_s": 0,
-   "last_activity_age_s": 12770,
-   "stale": true,
+   "start": 1796179371,
+   "duration_s": 2,
+   "last_activity_age_s": 1075,
+   "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   }
