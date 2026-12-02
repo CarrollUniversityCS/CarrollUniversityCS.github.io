@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:38:01Z",
+ "_generated": "2026-12-02T22:41:09Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -924,6 +924,41 @@
    "dissent_seats": [],
    "overturning_precedent": false,
    "ruled_at": "2026-12-02T18:11:33Z"
+  },
+  {
+   "id": "court-queue-source-of-truth",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 3,
+    "cast": [
+     "ernie",
+     "evidentiary",
+     "functionalist",
+     "glm5",
+     "minimax",
+     "nemo-ultra",
+     "reader",
+     "textualist"
+    ],
+    "seated": 8,
+    "threshold": 5
+   },
+   "settled": false,
+   "appeal_required": true,
+   "cert_status": "pending",
+   "finality_test": "v1-cert",
+   "tolerated_dissents": [],
+   "reasons_count": 1,
+   "random_appel": false,
+   "dissent_seats": [
+    "evidentiary",
+    "functionalist",
+    "minimax"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T22:40:21Z"
   }
  ],
  "pending": [
@@ -932,12 +967,6 @@
    "state": "cert-granted",
    "evidence": true,
    "updated": "2026-12-02T18:11:33Z"
-  },
-  {
-   "id": "court-queue-source-of-truth",
-   "state": "drafted",
-   "evidence": true,
-   "updated": "2026-12-02T22:36:45Z"
   },
   {
    "id": "oslit-am04-ratification",
@@ -988,6 +1017,18 @@
    "updated": "2026-12-02T14:26:29Z"
   },
   {
+   "id": "heph-disclosure-instrument",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T22:40:17Z"
+  },
+  {
+   "id": "heph-holdout-outcome",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T22:39:23Z"
+  },
+  {
    "id": "pw-archive-pathway",
    "state": "staged",
    "evidence": true,
@@ -1031,13 +1072,13 @@
   }
  ],
  "stats": {
-  "cases_ruled": 24,
+  "cases_ruled": 25,
   "district_final": 0,
-  "cert_pending": 0,
-  "contested_or_appeal": 4,
-  "pending_total": 17,
-  "pending_draft": 9,
-  "pending_staged": 7,
+  "cert_pending": 1,
+  "contested_or_appeal": 5,
+  "pending_total": 18,
+  "pending_draft": 8,
+  "pending_staged": 9,
   "cert_granted_waiting": 1
  }
 }
