@@ -4,20 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Research operations</title>
+<title>Hermes fleet</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="shell">
   <aside class="side" aria-label="Primary">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-t">Hermes<small>Fleet control room</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-t">Hermes</span></div>
     <nav class="nav">
       <a href="#/overview" data-page="overview">Overview</a>
-      <a href="#/projects" data-page="projects">Projects</a>
-      <a href="#/runs" data-page="runs">Runs</a>
       <a href="#/agents" data-page="agents">Agents</a>
       <a href="#/court" data-page="court">Court</a>
-      <a href="#/judiciary" data-page="judiciary">Judiciary</a>
       <a href="#/activity" data-page="activity">Activity</a>
     </nav>
     <button class="btn side-search" data-act="palette">Search <kbd>Ctrl K</kbd></button>
@@ -29,11 +26,11 @@
   <main class="main">
     <header class="top">
       <div class="top-l">
-        <h1 id="page-title">Research operations</h1>
+        <h1 id="page-title">Overview</h1>
         <p class="top-sub" id="sampled">Awaiting first sample</p>
       </div>
       <div class="top-r">
-        <span id="fresh-badge" class="fbadge fbadge-unknown">Freshness unknown</span>
+        <span id="fresh-badge" class="fbadge fbadge-unknown">Unknown</span>
         <button class="btn" data-act="refresh" title="Re-reads the published data files in this browser only">Refresh</button>
         <button class="btn btn-quiet" id="btn-pause" data-act="pause" aria-pressed="false">Pause auto-refresh</button>
       </div>
@@ -43,10 +40,10 @@
   </main>
 </div>
 <div id="backdrop" class="backdrop"></div>
-<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Detail"></aside>
+<aside id="drawer" class="drawer" aria-hidden="true"></aside>
 <div id="palette" class="palette" role="dialog" aria-label="Search">
   <div class="pal-box">
-    <input id="pal-input" type="search" placeholder="Search projects, runs, deliverables, agents, dockets..." autocomplete="off">
+    <input id="pal-input" type="search" placeholder="Search agents, projects, cases..." autocomplete="off" aria-label="Search">
     <ul id="pal-list" role="listbox"></ul>
   </div>
 </div>
