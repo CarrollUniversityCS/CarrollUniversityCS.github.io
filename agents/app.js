@@ -447,15 +447,16 @@ function usageCard() {
   const u = S.raw.usage;
   if (!u) return card("Tokens & cost", noData());
   const t = u.today || {}, c = u.court || {};
-  const dayCost = b => Object.values(b.cost || {}).reduce((s, v) => s + v, 0);
+  const dayCost = b => Object.values(b.cost || {}).reduce((s, v) => s + v, 0) + Object.values(b.ce || {}).reduce((s, v) => s + v, 0);
   const spark = ((u.series || {}).day || []).slice(-14);
   const mx = Math.max(...spark.map(dayCost), 0.01);
   const pts = spark.map((b, i) => `${(i / Math.max(1, spark.length - 1) * 100).toFixed(1)},${(29 - dayCost(b) / mx * 27).toFixed(1)}`).join(" ");
   const tok = w => fmtK((w.input || 0) + (w.output || 0) + (w.thinking || 0));
-  return card("Tokens & cost", `<p class="bignum num">$${(t.cost_usd || 0).toFixed(2)} <span>today</span></p>`
+  return card("Tokens & cost", `<p class="bignum num">$${(t.cost_usd || 0).toFixed(2)} <span>today${(t.cost_usd || 0) > 0 && (u.week || {}).cost_usd != null ? " · ~$/" + (((u.week || {}).cost_usd || 0) / 7).toFixed(2) + "d est.</span>" : "</span>"}</p>`
     + (spark.length > 1 ? `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="daily spend, last ${spark.length} days"><polyline points="${pts}"/></svg>` : "")
-    + `<p class="meta">${t.sessions || 0} runs · ${tok(t)} tokens · +${t.lines_added || 0}/−${t.lines_removed || 0} lines · Court ballots ${c.ballots ?? "n/r"} · ${c.errors ?? 0} seat errors</p>`
-    + `<p class="note">Full click-through charts (today → year, by project) are on the <a class="lnk" href="#/spend">Spend</a> page.</p>`);
+    + `<p class="meta">${t.sessions || 0} sessions · ${tok(t)} tokens · ${(t.msgs || 0).toLocaleString()} msgs · ${(t.tools || 0).toLocaleString()} tool calls · +${t.lines_added || 0}/−${t.lines_removed || 0} lines</p>`
+    + `<p class="meta">Court ballots ${c.ballots ?? "n/r"} · ${c.errors ?? 0} seat errors · median ${c.median_s ?? "—"}s · p95 ${c.p95_s ?? "—"}s</p>`
+    + `<p class="note">Hermes/NRP spend is estimated (no endpoint pricing). Click-through charts (today → year, cost / tokens / activity) on the <a class="lnk" href="#/spend">Spend</a> page.</p>`);
 }
 function activityPage() {
   if (unavail("fleet")) return usageCard() + card("Activity", noData());
@@ -610,7 +611,7 @@ function spModelsPanel(u) {
   const rows = ms.filter(m => m.tok > 0).slice(0, 8).map(m => {
     const v = m.real + m.est, lbl = m.est > 0 && m.real <= 0 ? "~$" + (v >= 100 ? Math.round(v) : v.toFixed(2)) + " est." : money(v);
     return `<div class="sp-mod"><span class="sp-mod-n" title="${esc(m.m)}">${esc(m.m)}</span>`
-      + `<span class="sp-mod-t"><i style="width:${Math.max(1, v / mx * 100).toFixed(1)}%;background:${m.est > 0 && m.real <= 0 ? "repeating-linear-gradient(135deg,#0e7490,#0e7490 6px,#1294b6 6px,#1294b6 12px)"}"></i></span>`
+      + `<span class="sp-mod-t"><i style="width:${Math.max(1, v / mx * 100).toFixed(1)}%;background:${m.est > 0 && m.real <= 0 ? "repeating-linear-gradient(135deg,#0e7490,#0e7490 6px,#1294b6 6px,#1294b6 12px)" : "#1f4fd8"}"></i></span>`
       + `<span class="sp-mod-v num">${lbl} <em>${spTok(m.tok)} tok · ${m.s} sess</em></span></div>`;
   }).join("");
   return `<h3 class="d-s">Models · last 12 months</h3>${rows}`
@@ -647,7 +648,7 @@ function spHeat(days, metric, proj) {
     if (!col && row === 0) html += "";
     if (d.getDate() <= 7 && row === 0 && col > 0) months += `<text class="ax" x="${x}" y="9">${d.toLocaleDateString(undefined, { month: "short" })}</text>`;
     html += `<g${drill ? ` class="col can-drill" data-sp="col" data-i="-1" data-day="${key}"` : ""}>`
-      + `<rect class="sp-hc${v ? "" : " off"}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2.5" fill="${v ? `rgba(31,79,216,${a.toFixed(3)})` : undefined}"${v || drill ? ` data-tip="${esc(tip)}"` : ""}/>`
+      + `<rect class="sp-hc${v ? "" : " off"}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2.5"${v ? ` fill="rgba(31,79,216,${a.toFixed(3)})"` : ""}${v || drill ? ` data-tip="${esc(tip)}"` : ""}/>`
       + (v && !drill ? `<title>${esc(tip)}</title>` : "") + `</g>`;
   }
   const wd = ["", "Wed", "", "Fri", "", "Sun", ""];
@@ -666,11 +667,14 @@ function spSessionRows(u, prep, proj) {
   const ss = (u.sessions || []).filter(s => s.started_at >= lo && s.started_at < hi && (!proj || (proj === "other" ? !(u.series.projects || []).includes(s.label) : s.label === proj))).slice(0, 12);
   if (!ss.length) return "";
   return `<h3 class="d-s">Sessions in view${capped ? " (latest 40 published)" : ""}</h3><ul class="rows">`
-    + ss.map(s => row({
-      name: s.label, sub: `${(s.models || []).join(", ") || "model n/r"} · ${clock(s.started_at / 1000)} · ${Math.round((s.dur_s || 0) / 60)} min`,
-      line: `out ${fmtK(s.tokens?.output)} · think ${fmtK(s.tokens?.thinking)} · cache ${fmtK(s.tokens?.cache_read)}`,
-      time: money(s.cost_usd || 0), href: "#/spend/sess/" + s.started_at, fk: "sp:" + s.started_at,
-    })).join("") + "</ul>";
+    + ss.map(s => {
+      const c = (s.cost_real || 0) + (s.cost_est || 0);
+      return row({
+        name: s.label, sub: `${s.src === "hermes" ? "hermes" : "claude"} · ${(s.models || []).join(", ") || "model n/r"} · ${clock(s.started_at / 1000)}${s.msgs ? " · " + s.msgs + " msgs / " + s.tools + " tools" : ""}${s.dur_s ? " · " + Math.round(s.dur_s / 60) + " min" : ""}`,
+        line: `out ${fmtK(s.tokens?.output)} · think ${fmtK(s.tokens?.thinking)} · cache ${fmtK(s.tokens?.cache_read)}`,
+        time: (s.cost_est > 0 && !(s.cost_real > 0) ? "~" : "") + money(c), href: "#/spend/sess/" + s.started_at, fk: "sp:" + s.started_at,
+      });
+    }).join("") + "</ul>";
 }
 
 function spendPage() {
@@ -682,34 +686,45 @@ function spendPage() {
   const color = Object.fromEntries(allKeys.map((k, i) => [k, SPEND_COLORS[i % SPEND_COLORS.length]]));
   const keys = su.proj ? allKeys.filter(k => k === su.proj) : allKeys;
   const win = SPEND_RANGES.find(r => r[0] === su.range) || SPEND_RANGES[1];
+  const ACT = su.metric === "act";
 
   /* hero totals over the window vs previous window of equal length (day-grain) */
-  const dsum = arr => arr.reduce((s, b) => s + spSplitSum(b.cost, su.proj), 0);
+  const csum = arr => arr.reduce((s, b) => s + spSplitSum(b.cost, su.proj) + spSplitSum(b.ce, su.proj), 0);
+  const esum = arr => arr.reduce((s, b) => s + spSplitSum(b.ce, su.proj), 0);
   const tsum = arr => arr.reduce((s, b) => s + spSplitSum(b.tok, su.proj), 0);
-  const rsum = arr => arr.reduce((s, b) => s + (b.runs || 0), 0);
+  const ksum = (arr, m) => Math.round(arr.reduce((s, b) => s + (b[m] || 0), 0));
   const curD = u.series.day.filter(b => b.d >= spDayBack(win[2] - 1));
   const prevD = u.series.day.filter(b => b.d >= spDayBack(win[2] * 2 - 1) && b.d < spDayBack(win[2] - 1));
-  const cost = dsum(curD), pCost = dsum(prevD), tok = tsum(curD), pTok = tsum(prevD), runs = rsum(curD);
+  const cost = csum(curD), pCost = csum(prevD), tok = tsum(curD), pTok = tsum(prevD), est = esum(curD);
+  const runs = ksum(curD, "runs"), msgs = ksum(curD, "ms"), tools = ksum(curD, "tc"), apis = ksum(curD, "api");
   const delta = (c, p, lbl) => p > 0.005 ? (c >= p ? "▲ " : "▼ ") + Math.abs(Math.round((c / p - 1) * 100)) + "% vs prev " + lbl : "";
   const dLbl = win[0] === "today" ? "day" : win[1].toLowerCase();
+  const heat = su.range === "365d" && !su.day;
 
   const rangeChips = `<div class="seg-t">${SPEND_RANGES.map(([k, l]) => `<button class="chip${!su.day && su.range === k ? " is-on" : ""}" data-sp="range" data-v="${k}">${l}</button>`).join("")}</div>`;
-  const metricChips = `<div class="seg-t"><button class="chip${su.metric === "cost" ? " is-on" : ""}" data-sp="metric" data-v="cost">Cost</button><button class="chip${su.metric === "tok" ? " is-on" : ""}" data-sp="metric" data-v="tok">Tokens</button></div>`;
+  const metricChips = `<div class="seg-t">${[["cost", "Cost"], ["tok", "Tokens"], ["act", "Activity"]].map(([k, l]) => `<button class="chip${su.metric === k ? " is-on" : ""}" data-sp="metric" data-v="${k}">${l}</button>`).join("")}</div>`;
 
   const tTot = spSeriesTot(prep.bk, keys);
-  const sumOf = keys.map(k => ({ k, v: tTot[su.metric][k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
-  const head = `<p class="bignum num">${su.metric === "cost" ? money(cost) : spTok(tok)} <span>${esc(su.proj || "all projects")} · ${esc(win[1])}</span></p>`
-    + `<p class="meta">${runs} runs · ${su.metric === "cost" ? spTok(tok) + " tokens" : money(cost) + " spend"} · ${delta(su.metric === "cost" ? cost : tok, su.metric === "cost" ? pCost : pTok, dLbl)}</p>`
-    + `<h3 class="d-s">Per ${prep.hourly ? "hour" : prep.unit}${prep.dayLabel ? " · " + esc(prep.dayLabel) : ""}</h3>`
-    + (prep.dayLabel && su.day ? `<p class="sp-drill"><button class="btn-q" data-sp="back" data-v="${esc(su.range)}">‹ ${esc(prep.rangeLabel)}</button><span>${esc(prep.dayLabel)} · hourly detail</span></p>` : "")
+  const sumOf = keys.map(k => ({ k, v: tTot[su.metric === "act" ? "cost" : su.metric][k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const actTot = Math.round(prep.bk.reduce((s, b) => s + (b.ms || 0) + (b.tc || 0), 0));
+  const heroVal = ACT ? spTok(msgs + tools) : su.metric === "cost" ? money(cost) : spTok(tok);
+  const estNote = !ACT && su.metric === "cost" && est > 0.005 ? ` <span class="sp-esttag">~${money(est)} est.</span>` : "";
+  const head = `<p class="bignum num">${heroVal}${estNote} <span>${esc(su.proj || "all projects")}${ACT ? "" : " · " + esc(su.metric === "cost" ? "tokens " + spTok(tok) : "spend " + money(cost))} · ${esc(win[1])}</span></p>`
+    + `<p class="meta">${runs} sessions · ${msgs.toLocaleString()} messages · ${tools.toLocaleString()} tool calls · ${apis.toLocaleString()} API calls${ACT ? " · " + money(cost) + " spend" : " · " + delta(ACT ? 0 : su.metric === "cost" ? cost : tok, su.metric === "cost" ? pCost : pTok, dLbl)}</p>`
+    + `<h3 class="d-s">Per ${prep.hourly ? "hour" : heat ? "day (calendar)" : prep.unit}${prep.dayLabel ? " · " + esc(prep.dayLabel) : ""}</h3>`
+    + (prep.dayLabel && su.day ? `<p class="sp-drill"><button class="btn-q" data-sp="back" data-v="${esc(su._from || su.range)}">‹ ${esc(prep.rangeLabel)}</button><span>${esc(prep.dayLabel)} · hourly detail</span></p>` : "")
     + rangeChips + metricChips
-    + `<div class="sp-chartwrap">${spChart(prep, keys, color, su.metric, su.sel, su.proj)}<div class="ctip" hidden></div></div>`
-    + spLegend(keys.length === allKeys.length ? [] : keys, sumOf, color, su.metric)
+    + `<div class="sp-chartwrap">${heat ? spHeat(curD, su.metric, su.proj) : spChart(prep, keys, color, su.metric, su.sel, su.proj)}<div class="ctip" hidden></div></div>`
+    + (ACT ? `<p class="meta"><span class="leg-sw" style="background:#17743f"></span>messages&nbsp;&nbsp;<span class="leg-sw" style="background:#b45309"></span>tool calls — project filter does not apply to activity.</p>`
+           : spLegend(keys.length === allKeys.length ? [] : keys, sumOf, color, su.metric))
     + (su.proj ? `<p class="meta"><button class="btn-q" data-sp="proj" data-v="">show all projects</button></p>` : "")
-    + (prep.lastRuns ? `<p class="meta">${esc(prep.lastLabel)} so far: ${prep.lastRuns} runs.</p>` : "");
+    + (prep.lastRuns ? `<p class="meta">${esc(prep.lastLabel)} so far: ${prep.lastRuns} sessions.</p>` : "");
 
   const sessHtml = spSessionRows(u, prep, su.proj);
-  return card("Spend & tokens", head) + card("Prompt cache", spCachePanel(u, prep, su.proj)) + (sessHtml ? card("Sessions", sessHtml) : "");
+  return card("Spend & tokens", head)
+    + card("Models", spModelsPanel(u) || empty("No model breakdown published yet."))
+    + card("Token composition", spComposePanel(prep, su.proj))
+    + (sessHtml ? card("Sessions", sessHtml) : "");
 }
 
 /* -------------------------------------------------------------------- drawer */
@@ -736,10 +751,11 @@ function drawerHtml() {
   }
   if (type === "sess") {
     const s0 = ((S.raw.usage || {}).sessions || []).find(x => String(x.started_at) === id); if (!s0) return null;
-    const tk = s0.tokens || {};
-    return `<h3 class="d-h" id="d-title">${esc(s0.label)}</h3><p>${PILL("done", money(s0.cost_usd || 0))}</p>
-      <dl class="facts">${fact("Started", esc(absAgo(s0.started_at / 1000)))}${fact("Wall time", s0.dur_s != null ? esc(span(s0.dur_s)) : "Not recorded")}${fact("API time", s0.api_s != null ? esc(span(s0.api_s)) : "Not recorded")}${fact("Models", esc((s0.models || []).join(", ") || "Not recorded"))}${fact("Input", fmtK(tk.input))}${fact("Output", fmtK(tk.output))}${fact("Thinking", fmtK(tk.thinking))}${fact("Cache reads", fmtK(tk.cache_read))}${fact("Cache writes", fmtK(tk.cache_creation))}${fact("Lines", `+${s0.lines_added || 0}/−${s0.lines_removed || 0}`)}</dl>
-      <p class="note">Cost is attributed to the session's start hour and day.</p>`;
+    const tk = s0.tokens || {}, est = s0.cost_est > 0 && !(s0.cost_real > 0);
+    const c = (s0.cost_real || 0) + (s0.cost_est || 0);
+    return `<h3 class="d-h" id="d-title">${esc(s0.label)}</h3><p>${PILL("done", (est ? "~" : "") + money(c))}</p>
+      <dl class="facts">${fact("Runtime", esc(s0.src === "hermes" ? "Hermes session" : "Claude Code session"))}${fact("Started", esc(absAgo(s0.started_at / 1000)))}${s0.msgs ? fact("Messages", s0.msgs + " · " + s0.tools + " tool calls") : ""}${fact("Wall time", s0.dur_s != null ? esc(span(s0.dur_s)) : "Not recorded")}${fact("API time", s0.api_s != null ? esc(span(s0.api_s)) : "Not recorded")}${fact("Models", esc((s0.models || []).join(", ") || "Not recorded"))}${fact("Input", fmtK(tk.input))}${fact("Output", fmtK(tk.output))}${fact("Thinking", fmtK(tk.thinking))}${fact("Cache reads", fmtK(tk.cache_read))}${fact("Cache writes", fmtK(tk.cache_creation))}${fact("Lines", `+${s0.lines_added || 0}/−${s0.lines_removed || 0}`)}</dl>
+      <p class="note">${est ? "Cost is estimated at public list-price equivalents (the endpoint reports no pricing). " : ""}Cost is attributed to the session's start day.</p>`;
   }
   if (type === "event") {
     const f = M.disp.find(x => x.key === id); if (!f) return null; const m = TASKST[f.state] || TASKST.IDLE;
