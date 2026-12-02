@@ -581,8 +581,8 @@ function lbHemicycle(seats) {
   const put = (s, x, y) => { s.x = x; s.y = y; s.ph = ((++k * 7) % 11) / 11; };
   if (two) {
     const OUT = [[12.7, 63], [24.4, 78], [34.2, 100]];
-    const INN = [[7.6, 135], [16.2, 145], [24.6, 150], [32.6, 158]];
-    if (chief) put(chief, 50, 30);
+    const INN = [[8.6, 132], [16.8, 141], [25, 151], [33, 163]];
+    if (chief) put(chief, 50, 20);
     seats.slice(0, 6).forEach((s, i) => { const g = OUT[Math.floor(i / 2)], sgn = i % 2 ? -1 : 1; put(s, 50 + g[0] * sgn, g[1]); });
     seats.slice(6).forEach((s, i) => {
       const r = Math.floor(i / 2), sgn = i % 2 ? -1 : 1, g = INN[Math.min(3, r)];

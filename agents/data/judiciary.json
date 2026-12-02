@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:36:40Z",
+ "_generated": "2026-12-02T23:39:55Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -978,13 +978,13 @@
    "id": "heph-blind-ops-ledger",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:35:45Z"
+   "updated": "2026-12-02T23:37:41Z"
   },
   {
    "id": "heph-corpus-spine",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:31:57Z"
+   "updated": "2026-12-02T23:39:22Z"
   },
   {
    "id": "heph-disclosure-instrument",
@@ -996,7 +996,7 @@
    "id": "heph-e3-episode-unit",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:36:07Z"
+   "updated": "2026-12-02T23:39:09Z"
   },
   {
    "id": "heph-envelope-verdicts",
@@ -1008,7 +1008,7 @@
    "id": "heph-fidelity-assurance",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:35:57Z"
+   "updated": "2026-12-02T23:38:50Z"
   },
   {
    "id": "heph-holdout-outcome",
@@ -1020,13 +1020,13 @@
    "id": "heph-silent-mutation-grammar",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:36:08Z"
+   "updated": "2026-12-02T23:38:42Z"
   },
   {
    "id": "heph-time-on-task",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:35:46Z"
+   "updated": "2026-12-02T23:39:41Z"
   },
   {
    "id": "heph-voice-first-r6",
