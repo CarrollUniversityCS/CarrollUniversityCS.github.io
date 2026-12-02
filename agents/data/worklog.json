@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796221736,
+ "sampled_at": 1796221920,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "haiku",
    "start": 1796221402,
    "duration_s": 22,
-   "last_activity_age_s": 311,
+   "last_activity_age_s": 495,
    "stale": false,
    "usage": "4.8k out · 11.1k in",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "sonnet",
    "start": 1796221387,
    "duration_s": 14,
-   "last_activity_age_s": 335,
+   "last_activity_age_s": 519,
    "stale": false,
    "usage": "1.9k out · 11.1k in · $0.06",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "opus",
    "start": 1796221353,
    "duration_s": 33,
-   "last_activity_age_s": 350,
+   "last_activity_age_s": 534,
    "stale": false,
    "usage": "3.5k out · 11.1k in · $0.15",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "haiku",
    "start": 1796221336,
    "duration_s": 16,
-   "last_activity_age_s": 384,
+   "last_activity_age_s": 568,
    "stale": false,
    "usage": "3.0k out · 11.0k in",
    "gist": "final reply sent"
@@ -92,7 +92,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
@@ -129,7 +129,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
@@ -166,7 +166,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
