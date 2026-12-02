@@ -1,36 +1,36 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796230012,
+ "sampled_at": 1796230196,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
  "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": false,
- "status_chip": "OPINION",
+ "live": true,
+ "status_chip": "CONVENING",
  "case": {
-  "id": "oslit-stage1-repair-sequencing",
-  "title": "OS-LIT — Stage-1 Repair Sequencing vs. the IEEE G0.3 Export vs. Gate 1",
-  "chip": "OPINION",
-  "verdict": "PASS",
-  "live": false,
-  "started_at": 1796228028,
-  "ended_at": 1796228412,
-  "eta_at": null,
+  "id": "oslit-g03-ieee-scope",
+  "title": "IEEE G0.3 boolean scope for the API export: with server-side composition proven dead on the live IEEE Metadata API v1 (silent zeros, non-intersecting AND), which scope construction must Q-IEEE-01/02…",
+  "chip": "CONVENING",
+  "verdict": null,
+  "live": true,
+  "started_at": 1796230112,
+  "ended_at": null,
+  "eta_at": 1796230201,
   "stages": [
    {
     "name": "convene",
-    "state": "done",
-    "at": 1796228348
+    "state": "current",
+    "at": null
    },
    {
     "name": "tally",
-    "state": "done",
-    "at": 1796228348
+    "state": "pending",
+    "at": null
    },
    {
     "name": "opinion",
-    "state": "done",
-    "at": 1796228412
+    "state": "pending",
+    "at": null
    },
    {
     "name": "docket",
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "oslit-stage1-repair-sequencing",
-   "title": "OS-LIT — Stage-1 Repair Sequencing vs. the IEEE G0.3 Export vs. Gate 1",
+   "docket": "oslit-g03-ieee-scope",
+   "title": "IEEE G0.3 boolean scope for the API export: with server-side composition proven dead on the live IEEE Metadata API v1 (silent zeros, non-intersecting AND), which scope construction must Q-IEEE-01/02…",
    "work_product": null,
-   "disposition": "pass",
-   "status": "OPINION",
-   "date_at": 1796228412,
+   "disposition": "none",
+   "status": "CONVENING",
+   "date_at": 1796230112,
    "required_revisions": null
   },
   "dimensions": [
