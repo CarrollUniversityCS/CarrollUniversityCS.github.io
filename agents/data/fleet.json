@@ -1,11 +1,27 @@
 {
- "schema": "fleet.v1",
- "sampled_at": 1796187086,
+ "schema": "fleet.v2",
+ "sampled_at": 1796187221,
+ "meta": {
+  "thresholds_s": {
+   "current": 360,
+   "stale": 1800,
+   "stalled": 1800,
+   "not_advanced": 10800
+  }
+ },
  "counts": {
   "RUNNING": 2,
   "WAITING": 2,
   "STALLED": 2,
   "IDLE": 5
+ },
+ "summary": {
+  "running": 2,
+  "waiting": 1,
+  "idle": 5,
+  "stalled": 3,
+  "missing_report": 3,
+  "unknown": 0
  },
  "agents": [
   {
@@ -16,10 +32,20 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "tool completed: terminal (34.6s)",
-   "last_activity_at": 1796187066,
-   "last_activity_age_s": 19,
-   "calls": 56
+   "gist": "terminal command running (10s elapsed)",
+   "last_activity_at": 1796187191,
+   "last_activity_age_s": 30,
+   "calls": 59,
+   "agent_state": "running",
+   "freshness": "current",
+   "stalled": false,
+   "parent": null,
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "driver",
@@ -30,10 +56,20 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796187032,
-   "last_activity_age_s": 54,
+   "last_activity_at": 1796187212,
+   "last_activity_age_s": 9,
    "last_tick_at": 1796187055,
-   "children_supervised": 2
+   "children_supervised": 2,
+   "agent_state": "running",
+   "freshness": "current",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "child:orchestration",
@@ -48,7 +84,18 @@
    "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 24 more task(s) open; last report 3.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796183681,
-   "last_activity_age_s": 3405
+   "last_activity_age_s": 3540,
+   "agent_state": "waiting",
+   "freshness": "stale",
+   "stalled": false,
+   "parent": "driver",
+   "project_id": "hephaestus",
+   "report": {
+    "state": "missing",
+    "at": 1796173798,
+    "summary_present": false,
+    "outcome": "missing_report"
+   }
   },
   {
    "id": "child:patch-watch-agent",
@@ -63,7 +110,18 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 3.1h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 10776
+   "last_activity_age_s": 10911,
+   "agent_state": "unknown",
+   "freshness": "stale",
+   "stalled": true,
+   "parent": "driver",
+   "project_id": "patch-watch",
+   "report": {
+    "state": "missing",
+    "at": 1796176026,
+    "summary_present": false,
+    "outcome": "missing_report"
+   }
   },
   {
    "id": "child:wi-pace-tracker",
@@ -78,7 +136,18 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 6.3h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 19028
+   "last_activity_age_s": 19163,
+   "agent_state": "waiting",
+   "freshness": "stale",
+   "stalled": true,
+   "parent": "driver",
+   "project_id": "wi-pace-tracker",
+   "report": {
+    "state": "missing",
+    "at": 1796164399,
+    "summary_present": false,
+    "outcome": "missing_report"
+   }
   },
   {
    "id": "proj:cmp114",
@@ -90,7 +159,17 @@
    "waiting_on_pi": false,
    "gist": "idle",
    "last_activity_at": null,
-   "last_activity_age_s": null
+   "last_activity_age_s": null,
+   "agent_state": "idle",
+   "freshness": "unknown",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "proj:pioscholar",
@@ -102,7 +181,17 @@
    "waiting_on_pi": false,
    "gist": "idle",
    "last_activity_at": null,
-   "last_activity_age_s": null
+   "last_activity_age_s": null,
+   "agent_state": "idle",
+   "freshness": "unknown",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "proj:os-lit",
@@ -114,7 +203,17 @@
    "waiting_on_pi": false,
    "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 6656
+   "last_activity_age_s": 6792,
+   "agent_state": "unknown",
+   "freshness": "stale",
+   "stalled": true,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +225,17 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 135807
+   "last_activity_age_s": 135942,
+   "agent_state": "idle",
+   "freshness": "stale",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "proj:research",
@@ -138,7 +247,17 @@
    "waiting_on_pi": false,
    "gist": "idle",
    "last_activity_at": null,
-   "last_activity_age_s": null
+   "last_activity_age_s": null,
+   "agent_state": "idle",
+   "freshness": "unknown",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   },
   {
    "id": "proj:toce",
@@ -150,7 +269,263 @@
    "waiting_on_pi": false,
    "gist": "idle",
    "last_activity_at": null,
-   "last_activity_age_s": null
+   "last_activity_age_s": null,
+   "agent_state": "idle",
+   "freshness": "unknown",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
+  }
+ ],
+ "projects": [
+  {
+   "id": "hephaestus",
+   "name": "Hephaestus",
+   "kind": "active",
+   "workstream": "Orchestration",
+   "agent_id": "child:orchestration",
+   "objective": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "latest_update": {
+    "at": 1796186365,
+    "state": "DONE",
+    "text": "Mechanically close out the HEPH BATCH 2 (D05+D06) backlog entry. STEP-0 stop condition is already met: HEAD is ca69648, well ahead of f1ff65c, so the item's own instruction says 'sibling already ran b",
+    "run_id": "task:tick-2026-12-02T04:36"
+   },
+   "deliverable": null,
+   "deliverable_state": "not_produced",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [
+    {
+     "kind": "waiting_on_pi",
+     "text": "Waiting on PI"
+    },
+    {
+     "kind": "report_missing",
+     "text": "Expected report not received"
+    }
+   ],
+   "last_progress_at": 1796186365,
+   "open_tasks": 25,
+   "report_state": "missing",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "last_event_at": 1796183681
+  },
+  {
+   "id": "patch-watch",
+   "name": "Patch Watch",
+   "kind": "active",
+   "workstream": "Patch Watch",
+   "agent_id": "child:patch-watch-agent",
+   "objective": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "latest_update": {
+    "at": 1796176310,
+    "state": "WAITING",
+    "text": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+    "run_id": "task:patch-watch-agent-backlog-report-fix"
+   },
+   "deliverable": null,
+   "deliverable_state": "not_produced",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [
+    {
+     "kind": "stalled",
+     "text": "Stalled: no progress event in over 30 min"
+    },
+    {
+     "kind": "report_missing",
+     "text": "Expected report not received"
+    }
+   ],
+   "last_progress_at": null,
+   "open_tasks": 3,
+   "report_state": "missing",
+   "agent_state": "unknown",
+   "stalled": true,
+   "freshness": "stale",
+   "last_event_at": 1796176310
+  },
+  {
+   "id": "wi-pace-tracker",
+   "name": "WI Pace Tracker",
+   "kind": "active",
+   "workstream": "WI Pace Tracker",
+   "agent_id": "child:wi-pace-tracker",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "not_produced",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [
+    {
+     "kind": "stalled",
+     "text": "Stalled: no progress event in over 30 min"
+    },
+    {
+     "kind": "report_missing",
+     "text": "Expected report not received"
+    }
+   ],
+   "last_progress_at": null,
+   "open_tasks": 6,
+   "report_state": "missing",
+   "agent_state": "waiting",
+   "stalled": true,
+   "freshness": "stale",
+   "last_event_at": 1796168058
+  },
+  {
+   "id": "cmp114",
+   "name": "CMP114",
+   "kind": "standby",
+   "workstream": "CMP114",
+   "agent_id": "proj:cmp114",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "unknown",
+   "last_event_at": null
+  },
+  {
+   "id": "pi-scholar",
+   "name": "PI Scholar",
+   "kind": "standby",
+   "workstream": "PI Scholar",
+   "agent_id": "proj:pioscholar",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "unknown",
+   "last_event_at": null
+  },
+  {
+   "id": "os-lit",
+   "name": "OS Lit",
+   "kind": "standby",
+   "workstream": "OS Lit",
+   "agent_id": "proj:os-lit",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "unknown",
+   "stalled": true,
+   "freshness": "stale",
+   "last_event_at": 1796180430
+  },
+  {
+   "id": "listing-audit",
+   "name": "Listing Audit",
+   "kind": "standby",
+   "workstream": "Listing Audit",
+   "agent_id": "proj:listing-audit",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "stale",
+   "last_event_at": 1796051279
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "kind": "standby",
+   "workstream": "Research",
+   "agent_id": "proj:research",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "unknown",
+   "last_event_at": null
+  },
+  {
+   "id": "toce",
+   "name": "Toce",
+   "kind": "standby",
+   "workstream": "Toce",
+   "agent_id": "proj:toce",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "unknown",
+   "last_event_at": null
   }
  ],
  "court_branch": {
@@ -165,7 +540,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
   },
   {
    "at": 1796187019,
@@ -173,7 +552,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
   },
   {
    "at": 1796186665,
@@ -181,7 +564,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
   },
   {
    "at": 1796186665,
@@ -189,7 +576,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
   },
   {
    "at": 1796186365,
@@ -197,7 +588,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T04:36",
    "gist": "Mechanically close out the HEPH BATCH 2 (D05+D06) backlog entry. STEP-0 stop condition is already met: HEAD is ca69648, well ahead of f1ff65c, so the item's own instruction says 'sibling already ran b",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T04:36"
   },
   {
    "at": 1796186172,
@@ -205,7 +600,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
   },
   {
    "at": 1796186172,
@@ -213,7 +612,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
   },
   {
    "at": 1796185872,
@@ -221,7 +624,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T04:22",
    "gist": "[withheld]",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T04:22"
   },
   {
    "at": 1796185320,
@@ -229,7 +636,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
   },
   {
    "at": 1796185320,
@@ -237,7 +648,11 @@
    "state": "IDLE",
    "task": null,
    "gist": "reported idle at the driver's last tick",
-   "attempts": null
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
   },
   {
    "at": 1796185020,
@@ -245,7 +660,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T04:07",
    "gist": "Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirmed HEAD is ahead of f1ff65c (currently 5d12e38), satisfying the STEP-0 stop condition 'sibling alrea",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T04:07"
   },
   {
    "at": 1796183681,
@@ -253,7 +672,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T03:51",
    "gist": "Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD is a99caf8, which is ahead of f1ff65c, so the backlog item's own instruction says 'sibling already r",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T03:51"
   },
   {
    "at": 1796181261,
@@ -261,7 +684,11 @@
    "state": "DONE",
    "task": "HEPH BATCH 2 (D05+D06)",
    "gist": "Execute the canonical HEPH BATCH 2 D05+D06 backlog item exactly as directed by the PI board and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3), beginning with the backlog's HEAD an",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:HEPH BATCH 2 (D05+D06)"
   },
   {
    "at": 1796178466,
@@ -269,7 +696,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T02:25",
    "gist": "Verify HEPH BATCH 2 (D05+D06) completion and perform post-batch housekeeping. (1) Confirm D05 (gate2-design / gate2-instrument split per court heph-gate2-scope PASS 7-1, case_hash 984cb126935610f3) an",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T02:25"
   },
   {
    "at": 1796177223,
@@ -277,7 +708,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T02:05",
    "gist": "Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3). D05=C: split Gate-2 into two named passes — gate2-design (wirefram",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T02:05"
   },
   {
    "at": 1796176310,
@@ -285,7 +720,11 @@
    "state": "WAITING",
    "task": "patch-watch-agent-backlog-report-fix",
    "gist": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "attempts": "6/3"
+   "attempts": "6/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "patch-watch",
+   "run_id": "task:patch-watch-agent-backlog-report-fix"
   },
   {
    "at": 1796176010,
@@ -293,7 +732,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T01:43",
    "gist": "Post-remediation verification and [file] refresh. (1) Run the full test suite on current HEAD (ad45307): pytest (expect 15/15 green), tsc --noEmit, both vite builds. Confirm all [file]/",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T01:43"
   },
   {
    "at": 1796173979,
@@ -301,7 +744,11 @@
    "state": "WAITING",
    "task": "orchestration-backlog-api-drift-audit",
    "gist": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "5/3"
+   "attempts": "5/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:orchestration-backlog-api-drift-audit"
   },
   {
    "at": 1796173679,
@@ -309,7 +756,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T01:04",
    "gist": "Triage and remediate the 27 non-HIGH findings from [file]. D-1 through D-4 (HIGH) are closed. Read the full drift report, list every remaining finding by ID/[file], then:",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T01:04"
   },
   {
    "at": 1796173195,
@@ -317,7 +768,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T00:56",
    "gist": "[withheld]",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T00:56"
   },
   {
    "at": 1796172353,
@@ -325,7 +780,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T00:43",
    "gist": "Execute D-3 and D-4 remediation per [file] HIGH findings. D-3: replace the hardcoded sealed_test_count=5 in the [file] with a value derived at import time from the actual",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T00:43"
   },
   {
    "at": 1796170834,
@@ -333,7 +792,11 @@
    "state": "DONE",
    "task": "tick-2026-12-02T00:18",
    "gist": "Execute D-3 and D-4 remediation per drift report ([file]) HIGH findings. D-3: replace hardcoded sealed_test_count=5 with dynamic count derived from the actual test suite (current",
-   "attempts": "0/3"
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-02T00:18"
   }
  ]
 }

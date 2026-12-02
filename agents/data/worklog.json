@@ -1,6 +1,6 @@
 {
- "schema": "worklog.v1",
- "sampled_at": 1796187086,
+ "schema": "worklog.v2",
+ "sampled_at": 1796187221,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "model ?",
    "start": 1796182167,
    "duration_s": 0,
-   "last_activity_age_s": 4918,
+   "last_activity_age_s": 5054,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "model ?",
    "start": 1796182164,
    "duration_s": 0,
-   "last_activity_age_s": 4921,
+   "last_activity_age_s": 5056,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "model ?",
    "start": 1796181235,
    "duration_s": 0,
-   "last_activity_age_s": 5850,
+   "last_activity_age_s": 5986,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796181233,
    "duration_s": 0,
-   "last_activity_age_s": 5852,
+   "last_activity_age_s": 5988,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -56,19 +56,766 @@
    "child": "Orchestration",
    "at": 1796173798,
    "outcome": "missing_report",
-   "gist": "no summary text recorded"
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
   },
   {
    "child": "Patch Watch",
    "at": 1796176026,
    "outcome": "missing_report",
-   "gist": "no summary text recorded"
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
   },
   {
    "child": "WI Pace Tracker",
    "at": 1796164399,
    "outcome": "missing_report",
-   "gist": "no summary text recorded"
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
   }
- ]
+ ],
+ "runs": [
+  {
+   "id": "task:tick-2026-12-02T04:36",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T04:36",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796186365,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "missing",
+    "at": 1796173798,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Mechanically close out the HEPH BATCH 2 (D05+D06) backlog entry. STEP-0 stop condition is already met: HEAD is ca69648, well ahead of f1ff65c, so the item's own instruction says 'sibling already ran b",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T04:22",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T04:22",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796185872,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T04:07",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T04:07",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796185020,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirmed HEAD is ahead of f1ff65c (currently 5d12e38), satisfying the STEP-0 stop condition 'sibling alrea",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T03:51",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T03:51",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796183681,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD is a99caf8, which is ahead of f1ff65c, so the backlog item's own instruction says 'sibling already r",
+   "attempts": "0/3"
+  },
+  {
+   "id": "run-0",
+   "kind": "one_shot",
+   "name": "one-shot run 7d2e178e",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796182167,
+   "last_event_at": 1796182167,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run b101ca19",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796182164,
+   "last_event_at": 1796182165,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "task:HEPH BATCH 2 (D05+D06)",
+   "kind": "driver_task",
+   "name": "HEPH BATCH 2 (D05+D06)",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796181261,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Execute the canonical HEPH BATCH 2 D05+D06 backlog item exactly as directed by the PI board and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3), beginning with the backlog's HEAD an",
+   "attempts": "0/3"
+  },
+  {
+   "id": "run-2",
+   "kind": "one_shot",
+   "name": "one-shot run 9c42a187",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796181235,
+   "last_event_at": 1796181235,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-3",
+   "kind": "one_shot",
+   "name": "one-shot run 7e4bc590",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796181233,
+   "last_event_at": 1796181233,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "task:tick-2026-12-02T02:25",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T02:25",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796178466,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Verify HEPH BATCH 2 (D05+D06) completion and perform post-batch housekeeping. (1) Confirm D05 (gate2-design / gate2-instrument split per court heph-gate2-scope PASS 7-1, case_hash 984cb126935610f3) an",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T02:05",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T02:05",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796177223,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3). D05=C: split Gate-2 into two named passes — gate2-design (wirefram",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:patch-watch-agent-backlog-report-fix",
+   "kind": "driver_task",
+   "name": "patch-watch-agent-backlog-report-fix",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796176310,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "missing",
+    "at": 1796176026,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "attempts": "6/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T01:43",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T01:43",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796176010,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Post-remediation verification and [file] refresh. (1) Run the full test suite on current HEAD (ad45307): pytest (expect 15/15 green), tsc --noEmit, both vite builds. Confirm all [file]/",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:orchestration-backlog-api-drift-audit",
+   "kind": "driver_task",
+   "name": "orchestration-backlog-api-drift-audit",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796173979,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "attempts": "5/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T01:04",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T01:04",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796173679,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Triage and remediate the 27 non-HIGH findings from [file]. D-1 through D-4 (HIGH) are closed. Read the full drift report, list every remaining finding by ID/[file], then:",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T00:56",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T00:56",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796173195,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T00:43",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T00:43",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796172353,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Execute D-3 and D-4 remediation per [file] HIGH findings. D-3: replace the hardcoded sealed_test_count=5 in the [file] with a value derived at import time from the actual",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-02T00:18",
+   "kind": "driver_task",
+   "name": "tick-2026-12-02T00:18",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796170834,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Execute D-3 and D-4 remediation per drift report ([file]) HIGH findings. D-3: replace hardcoded sealed_test_count=5 with dynamic count derived from the actual test suite (current",
+   "attempts": "0/3"
+  }
+ ],
+ "deliverables": []
 }
