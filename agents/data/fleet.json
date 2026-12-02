@@ -1,11 +1,11 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796184685,
+ "sampled_at": 1796184869,
  "counts": {
-  "IDLE": 6,
-  "RUNNING": 1,
+  "RUNNING": 2,
   "WAITING": 2,
-  "STALLED": 2
+  "STALLED": 2,
+  "IDLE": 5
  },
  "agents": [
   {
@@ -13,12 +13,12 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "IDLE",
+   "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "Walk through Claude Code login",
-   "last_activity_at": 1796184568,
-   "last_activity_age_s": 117,
+   "gist": "starting new turn",
+   "last_activity_at": 1796184836,
+   "last_activity_age_s": 33,
    "calls": 16
   },
   {
@@ -30,8 +30,8 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796184672,
-   "last_activity_age_s": 14,
+   "last_activity_at": 1796184860,
+   "last_activity_age_s": 9,
    "last_tick_at": 1796184124,
    "children_supervised": 2
   },
@@ -45,10 +45,10 @@
    "stale": false,
    "waiting_on_pi": true,
    "substate": "no report received",
-   "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 21 more task(s) open; last report 3.0h ago: outcome missing_report (no summary text)",
+   "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 21 more task(s) open; last report 3.1h ago: outcome missing_report (no summary text)",
    "open_tasks": 22,
    "last_activity_at": 1796183681,
-   "last_activity_age_s": 1004
+   "last_activity_age_s": 1188
   },
   {
    "id": "child:patch-watch-agent",
@@ -60,10 +60,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 2.4h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 2.5h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 8375
+   "last_activity_age_s": 8559
   },
   {
    "id": "child:wi-pace-tracker",
@@ -75,10 +75,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 5.6h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 5.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 16627
+   "last_activity_age_s": 16811
   },
   {
    "id": "proj:cmp114",
@@ -114,7 +114,7 @@
    "waiting_on_pi": false,
    "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 4256
+   "last_activity_age_s": 4440
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 133406
+   "last_activity_age_s": 133590
   },
   {
    "id": "proj:research",
