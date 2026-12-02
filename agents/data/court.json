@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796222661,
+ "sampled_at": 1796222845,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "heph-push-integrity",
-  "title": "ProjectHephaestus push integrity: main is 22 commits ahead of [file] with none pushed and a pre-registered study instrument single-homed on one machine — choose the push direction among (A) push all…",
+  "id": "heph-triage-artifact-gap",
+  "title": "Drift-triage provenance: the state record logs a completed driver triage pass over the 27 open non-HIGH API-drift findings (11 MED + 16 LOW) while conceding no repo-side triage artifact exists and ga…",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796222351,
+  "started_at": 1796222715,
   "ended_at": null,
-  "eta_at": 1796222415,
+  "eta_at": 1796222914,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796222345
+  "at": 1796222710
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "heph-push-integrity",
-   "title": "ProjectHephaestus push integrity: main is 22 commits ahead of [file] with none pushed and a pre-registered study instrument single-homed on one machine — choose the push direction among (A) push all…",
+   "docket": "heph-triage-artifact-gap",
+   "title": "Drift-triage provenance: the state record logs a completed driver triage pass over the 27 open non-HIGH API-drift findings (11 MED + 16 LOW) while conceding no repo-side triage artifact exists and ga…",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796222351,
+   "date_at": 1796222715,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796222345
+   "at": 1796222710
   }
  }
 }
