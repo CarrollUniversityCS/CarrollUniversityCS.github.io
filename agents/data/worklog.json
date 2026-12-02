@@ -1,54 +1,54 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796219107,
+ "sampled_at": 1796219291,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run 7e06039e",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "opus",
    "start": 1796218980,
-   "duration_s": 127,
-   "last_activity_age_s": 0,
+   "duration_s": 37,
+   "last_activity_age_s": 273,
    "stale": false,
    "usage": "3.8k out · 11.0k in · $0.15",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
    "name": "one-shot run 26402862",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "haiku",
    "start": 1796218980,
-   "duration_s": 127,
-   "last_activity_age_s": 0,
+   "duration_s": 24,
+   "last_activity_age_s": 286,
    "stale": false,
    "usage": "5.2k out · 11.0k in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-2",
    "name": "one-shot run 3414d499",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "sonnet",
    "start": 1796218980,
-   "duration_s": 127,
-   "last_activity_age_s": 0,
+   "duration_s": 18,
+   "last_activity_age_s": 292,
    "stale": false,
    "usage": "2.4k out · 11.0k in · $0.06",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-3",
    "name": "one-shot run 909e5d21",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "opus",
    "start": 1796218816,
-   "duration_s": 290,
-   "last_activity_age_s": 0,
+   "duration_s": 114,
+   "last_activity_age_s": 360,
    "stale": false,
    "usage": "4.6k out · 211.4k in · $2.02",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   }
  ],
  "child_reports": [
@@ -86,11 +86,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796218980,
-   "last_event_at": 1796219107,
-   "duration_s": 127,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796219018,
+   "duration_s": 37,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -112,7 +112,7 @@
     "tokens_in": 11000,
     "tokens_out": 3800
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -123,11 +123,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796218980,
-   "last_event_at": 1796219107,
-   "duration_s": 127,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796219005,
+   "duration_s": 24,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -149,7 +149,7 @@
     "tokens_in": 11000,
     "tokens_out": 5200
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -160,11 +160,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796218980,
-   "last_event_at": 1796219107,
-   "duration_s": 127,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796218999,
+   "duration_s": 18,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -186,7 +186,7 @@
     "tokens_in": 11000,
     "tokens_out": 2400
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -197,11 +197,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796218816,
-   "last_event_at": 1796219107,
-   "duration_s": 290,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796218931,
+   "duration_s": 114,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -223,7 +223,7 @@
     "tokens_in": 211400,
     "tokens_out": 4600
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {

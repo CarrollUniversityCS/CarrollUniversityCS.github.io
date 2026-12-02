@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796219107,
+ "sampled_at": 1796219291,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -33,7 +33,7 @@
    "waiting_on_pi": true,
    "gist": "dispatcher-watchdog · Dec 02 07:27",
    "last_activity_at": 1796218035,
-   "last_activity_age_s": 1072,
+   "last_activity_age_s": 1256,
    "calls": 13,
    "agent_state": "idle",
    "freshness": "delayed",
@@ -56,8 +56,8 @@
    "waiting_on_pi": true,
    "gist": null,
    "last_activity_at": 1796187212,
-   "last_activity_age_s": 31895,
-   "last_tick_at": 1796218848,
+   "last_activity_age_s": 32079,
+   "last_tick_at": 1796219148,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -83,7 +83,7 @@
    "gist": "running now “File the HEP-2026-010 court precedent (Study-1 power threats; 7/7 PASS, case_hash 4c72b68d38652d9c, ” (attempt 0/3, accepted); 24 more task(s) open; last report 8.9h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796187355,
-   "last_activity_age_s": 31752,
+   "last_activity_age_s": 31936,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": false,
@@ -109,7 +109,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 12.0h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 42797,
+   "last_activity_age_s": 42981,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -135,7 +135,7 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 15.2h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 51049,
+   "last_activity_age_s": 51233,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -202,7 +202,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 38677,
+   "last_activity_age_s": 38861,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -224,7 +224,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 167828,
+   "last_activity_age_s": 168012,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -528,12 +528,36 @@
   }
  ],
  "court_branch": {
-  "status": "RUNNING",
+  "status": "IDLE",
   "case_id": "wipace-standby-demotion",
-  "chip": "CONVENING"
+  "chip": "OPINION"
  },
  "dispatch": [
   {
+   "at": 1796219148,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796219148,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
    "at": 1796218848,
    "target": "Orchestration",
    "state": "IDLE",
@@ -691,30 +715,6 @@
   },
   {
    "at": 1796217048,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796216748,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796216748,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
