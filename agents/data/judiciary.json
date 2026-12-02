@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:23:56Z",
+ "_generated": "2026-12-02T22:27:33Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -988,6 +988,12 @@
    "updated": "2026-12-02T19:06:51Z"
   },
   {
+   "id": "pw-atom-t0-source",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T22:26:08Z"
+  },
+  {
    "id": "pw-data-descriptor",
    "state": "staged",
    "evidence": true,
@@ -1023,9 +1029,9 @@
   "district_final": 0,
   "cert_pending": 0,
   "contested_or_appeal": 4,
-  "pending_total": 15,
+  "pending_total": 16,
   "pending_draft": 8,
-  "pending_staged": 6,
+  "pending_staged": 7,
   "cert_granted_waiting": 1
  }
 }
