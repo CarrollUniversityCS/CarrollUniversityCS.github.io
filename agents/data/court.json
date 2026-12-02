@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796227968,
+ "sampled_at": 1796228157,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "carroll-is-minor-sequencing",
-  "title": "Sullivan School sequencing gate: how the 16-credit Information Systems Minor catalog-amendment ask (filed Nov 30, 2026) should be sequenced and coupled against the standalone B.S. Cybersecurity major…",
+  "id": "oslit-stage1-repair-sequencing",
+  "title": "OS-LIT — Stage-1 Repair Sequencing vs. the IEEE G0.3 Export vs. Gate 1",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796227689,
+  "started_at": 1796228028,
   "ended_at": null,
-  "eta_at": 1796227773,
+  "eta_at": 1796228114,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796227684
+  "at": 1796228022
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "carroll-is-minor-sequencing",
-   "title": "Sullivan School sequencing gate: how the 16-credit Information Systems Minor catalog-amendment ask (filed Nov 30, 2026) should be sequenced and coupled against the standalone B.S. Cybersecurity major…",
+   "docket": "oslit-stage1-repair-sequencing",
+   "title": "OS-LIT — Stage-1 Repair Sequencing vs. the IEEE G0.3 Export vs. Gate 1",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796227689,
+   "date_at": 1796228028,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796227684
+   "at": 1796228022
   }
  }
 }
