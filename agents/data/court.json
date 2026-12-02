@@ -1,6 +1,6 @@
 {
  "schema": "court.v1",
- "sampled_at": 1796184131,
+ "sampled_at": 1796184315,
  "bench_size": 10,
  "quorum": 4,
  "decision_rule": "A ruling needs quorum (4 counted ballots) and a majority of counted votes. Abstained (degenerate) and failed ballots are not counted; a failed seat is recast once. PI standing rule: if both designated veto seats vote REWORK the hearing fails regardless of majority.",
