@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796186902,
+ "sampled_at": 1796187086,
  "counts": {
   "RUNNING": 2,
   "WAITING": 2,
@@ -16,10 +16,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "tool completed: terminal (9.8s)",
-   "last_activity_at": 1796186884,
-   "last_activity_age_s": 18,
-   "calls": 50
+   "gist": "tool completed: terminal (34.6s)",
+   "last_activity_at": 1796187066,
+   "last_activity_age_s": 19,
+   "calls": 56
   },
   {
    "id": "driver",
@@ -30,9 +30,9 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796186851,
-   "last_activity_age_s": 50,
-   "last_tick_at": 1796186719,
+   "last_activity_at": 1796187032,
+   "last_activity_age_s": 54,
+   "last_tick_at": 1796187055,
    "children_supervised": 2
   },
   {
@@ -45,10 +45,10 @@
    "stale": true,
    "waiting_on_pi": true,
    "substate": "no report received",
-   "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 24 more task(s) open; last report 3.6h ago: outcome missing_report (no summary text)",
+   "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 24 more task(s) open; last report 3.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796183681,
-   "last_activity_age_s": 3221
+   "last_activity_age_s": 3405
   },
   {
    "id": "child:patch-watch-agent",
@@ -60,10 +60,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 3.0h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 3.1h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 10592
+   "last_activity_age_s": 10776
   },
   {
    "id": "child:wi-pace-tracker",
@@ -78,7 +78,7 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 6.3h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 18844
+   "last_activity_age_s": 19028
   },
   {
    "id": "proj:cmp114",
@@ -114,7 +114,7 @@
    "waiting_on_pi": false,
    "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 6472
+   "last_activity_age_s": 6656
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 135623
+   "last_activity_age_s": 135807
   },
   {
    "id": "proj:research",
@@ -159,6 +159,22 @@
   "chip": "IDLE"
  },
  "dispatch": [
+  {
+   "at": 1796187019,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796187019,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
   {
    "at": 1796186665,
    "target": "Orchestration",
@@ -230,22 +246,6 @@
    "task": "tick-2026-12-02T04:07",
    "gist": "Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirmed HEAD is ahead of f1ff65c (currently 5d12e38), satisfying the STEP-0 stop condition 'sibling alrea",
    "attempts": "0/3"
-  },
-  {
-   "at": 1796184424,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796184424,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
   },
   {
    "at": 1796183681,
