@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796222294,
+ "sampled_at": 1796222478,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "wipace-v2v3-direction",
-  "title": "Certified Governor-county scorecard: how to complete Phase 3 verification (V2/V3) when the ledgered signed canvass PDF prints no county Governor totals — choose the direction among (A) new ledgered a…",
+  "id": "heph-push-integrity",
+  "title": "ProjectHephaestus push integrity: main is 22 commits ahead of [file] with none pushed and a pre-registered study instrument single-homed on one machine — choose the push direction among (A) push all…",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796222032,
+  "started_at": 1796222351,
   "ended_at": null,
-  "eta_at": 1796222096,
+  "eta_at": 1796222547,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796221446
+  "at": 1796222345
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "wipace-v2v3-direction",
-   "title": "Certified Governor-county scorecard: how to complete Phase 3 verification (V2/V3) when the ledgered signed canvass PDF prints no county Governor totals — choose the direction among (A) new ledgered a…",
+   "docket": "heph-push-integrity",
+   "title": "ProjectHephaestus push integrity: main is 22 commits ahead of [file] with none pushed and a pre-registered study instrument single-homed on one machine — choose the push direction among (A) push all…",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796222032,
+   "date_at": 1796222351,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796221446
+   "at": 1796222345
   }
  }
 }
