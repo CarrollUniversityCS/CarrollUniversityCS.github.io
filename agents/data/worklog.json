@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796229828,
+ "sampled_at": 1796230012,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,8 +9,8 @@
    "model_chip": "model ?",
    "start": 1796228065,
    "duration_s": 0,
-   "last_activity_age_s": 1762,
-   "stale": false,
+   "last_activity_age_s": 1946,
+   "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   },
@@ -21,8 +21,8 @@
    "model_chip": "model ?",
    "start": 1796228063,
    "duration_s": 0,
-   "last_activity_age_s": 1764,
-   "stale": false,
+   "last_activity_age_s": 1948,
+   "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   },
@@ -33,8 +33,8 @@
    "model_chip": "model ?",
    "start": 1796228061,
    "duration_s": 0,
-   "last_activity_age_s": 1766,
-   "stale": false,
+   "last_activity_age_s": 1951,
+   "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   },
@@ -45,8 +45,8 @@
    "model_chip": "model ?",
    "start": 1796228035,
    "duration_s": 1,
-   "last_activity_age_s": 1792,
-   "stale": false,
+   "last_activity_age_s": 1976,
+   "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
   }
@@ -92,7 +92,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -133,7 +133,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -168,13 +168,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796228061,
-   "last_event_at": 1796228062,
+   "last_event_at": 1796228061,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -215,7 +215,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
