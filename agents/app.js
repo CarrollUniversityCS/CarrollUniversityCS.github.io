@@ -502,17 +502,13 @@ const spSplitSum = (d, proj) => proj ? (d || {})[proj] || 0 : Object.values(d ||
  * so click-through to hourly works for any day with detail. */
 function spPrepare(u, su) {
   const s = u.series, win = SPEND_RANGES.find(r => r[0] === su.range) || SPEND_RANGES[1], days = s.day || [];
-  if (su.day) {
-    const hrs = (s.hour || {})[su.day] || [];
-    const bk = hrs.map(h => ({ ...h, key: "h" + h.h, bKey: su.day, label: (h.h % 12 || 12) + (h.h < 12 ? "a" : "p"), hour: true }));
-    return { unit: "hour", rangeLabel: win[1], dayLabel: spDateFull(su.day), bKey: su.day, bk, hourly: true };
+  if (su.day || su.range === "today") {
+    const dkey = su.day || spDayBack(0), hrs = (s.hour || {})[dkey] || [];
+    const bk = hrs.map(h => ({ ...h, key: "h" + h.h, bKey: dkey, label: (h.h % 12 || 12) + (h.h < 12 ? "a" : "p"), hour: true }));
+    if (bk.length) return { unit: "hour", rangeLabel: win[1], dayLabel: su.day ? spDateFull(su.day) : "Today", bKey: dkey, bk, hourly: true };
+    if (su.day) return { unit: "hour", rangeLabel: win[1], dayLabel: spDateFull(su.day), bKey: dkey, bk: [], hourly: true };
   }
   const store = new Map();
-  if (win[0] === "today") {
-    const t = days[days.length - 1];
-    if (t) store.set(t.d, { ...t, key: t.d, bKey: t.d, label: "Now", sub: t.d });
-    return { unit: "day", rangeLabel: win[1], bk: [...store.values()], lastLabel: "Today", lastRuns: t ? t.runs : 0 };
-  }
   const cut = spDayBack(win[2] - 1), recent = days.filter(b => b.d >= cut);
   const unit = win[2] >= 365 ? "month" : win[2] >= 90 ? "week" : "day";
   recent.forEach(b => spMerge(store, unit === "month" ? b.d.slice(0, 7) : unit === "week" ? spMonday(b.d) : b.d, { ...b, key: b.d }));
@@ -629,7 +625,7 @@ function spendPage() {
   const head = `<p class="bignum num">${su.metric === "cost" ? money(cost) : spTok(tok)} <span>${esc(su.proj || "all projects")} · ${esc(win[1])}</span></p>`
     + `<p class="meta">${runs} runs · ${su.metric === "cost" ? spTok(tok) + " tokens" : money(cost) + " spend"} · ${delta(su.metric === "cost" ? cost : tok, su.metric === "cost" ? pCost : pTok, dLbl)}</p>`
     + `<h3 class="d-s">Per ${prep.hourly ? "hour" : prep.unit}${prep.dayLabel ? " · " + esc(prep.dayLabel) : ""}</h3>`
-    + (prep.dayLabel ? `<p class="sp-drill"><button class="btn-q" data-sp="back" data-v="${esc(su.range)}">‹ ${esc(prep.rangeLabel)}</button><span>${esc(prep.dayLabel)} · hourly detail</span></p>` : "")
+    + (prep.dayLabel && su.day ? `<p class="sp-drill"><button class="btn-q" data-sp="back" data-v="${esc(su.range)}">‹ ${esc(prep.rangeLabel)}</button><span>${esc(prep.dayLabel)} · hourly detail</span></p>` : "")
     + rangeChips + metricChips
     + `<div class="sp-chartwrap">${spChart(prep, keys, color, su.metric, su.sel, su.proj)}<div class="ctip" hidden></div></div>`
     + spLegend(keys.length === allKeys.length ? [] : keys, sumOf, color, su.metric)
@@ -836,6 +832,21 @@ document.addEventListener("input", e => {
   const id = e.target.id || "";
   if (id === "q-agents") { S.ui.q = e.target.value; rerender(); }
   else if (id === "pal-input") { PAL.sel = 0; palRender(); }
+});
+/* chart hover tooltip — one floating node, positioned beside the cursor */
+document.addEventListener("mousemove", e => {
+  const wrap = e.target.closest && e.target.closest(".sp-chartwrap"); if (!wrap) return;
+  const seg = e.target.closest("[data-tip]"), tip = wrap.querySelector(".ctip");
+  if (!seg || !tip) { if (tip) tip.hidden = true; return; }
+  tip.textContent = seg.getAttribute("data-tip"); tip.hidden = false;
+  const r = wrap.getBoundingClientRect();
+  let x = e.clientX - r.left + 14, y = e.clientY - r.top - 34;
+  x = Math.max(4, Math.min(x, r.width - tip.offsetWidth - 4)); y = Math.max(2, y);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
+document.addEventListener("mouseout", e => {
+  const wrap = e.target.closest && e.target.closest(".sp-chartwrap"); if (!wrap) return;
+  if (!wrap.contains(e.relatedTarget)) { const tip = wrap.querySelector(".ctip"); if (tip) tip.hidden = true; }
 });
 document.addEventListener("keydown", e => {
   const pal = $("#palette").classList.contains("open");
