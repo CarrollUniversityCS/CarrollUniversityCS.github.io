@@ -7,7 +7,7 @@
 const COURT_PUBLIC_DETAIL = false;   // PI default. true = full bench detail.
 
 const REFRESH_MS = 60000;
-const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json" };
+const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json", judiciary: "data/judiciary.json" };
 const DEFAULT_TH = { current: 360, stale: 1800, stalled: 1800, not_advanced: 10800 };
 
 /* ------------------------------------------------------------------ utils */
@@ -64,7 +64,7 @@ const GLOSSARY = [
 
 /* ------------------------------------------------------------------ state */
 const S = {
-  raw: { fleet: null, court: null, worklog: null }, err: {}, loadedAt: null, M: null, paused: false,
+  raw: { fleet: null, court: null, worklog: null, judiciary: null }, err: {}, loadedAt: null, M: null, paused: false,
   route: { page: "overview", id: null },
   ui: {
     projSub: "progress", runsSub: "ledger", agentView: "list", q: { runs: "", agents: "", activity: "", court: "" },
@@ -693,10 +693,74 @@ function courtDetailHtml(id) {
   return `<h3 class="d-h">Docket not found</h3><p class="muted">${esc(id)}</p>`;
 }
 
+/* ------------------------------------------------------------------------ Judiciary */
+const jdyNum = v => (typeof v === "number" && isFinite(v)) ? v : null;
+const jdyShow = v => v == null || v === "" ? `<span class="muted">\u2014</span>` : esc(v);
+const jdyFree = s => /free/i.test(String(s?.provider ?? "")) || s?.tier === 1;
+function jdyStatus(c) {
+  if (c.settled === true) return PILL("done", "FINAL");
+  if (c.settled === false) return PILL("wait", "CONTESTED \u2192 APPEAL");
+  return PILL("idle", "LEGACY", "Ruled before the finality mechanism existed.");
+}
+function jdyVote(c) { return c.vote === "PASS" ? PILL("run", "PASS") : c.vote === "REWORK" ? PILL("wait", "REWORK") : PILL("unk", c.vote || "Unknown"); }
+function jdyTally(c) {
+  const t = c.tally || {};
+  if (jdyNum(t.pass) == null || jdyNum(t.rework) == null) return `<span class="muted">tally not recorded</span>`;
+  return `<span class="mono">${t.pass}\u2013${t.rework}</span> <span class="muted">/ ${jdyNum(t.cast) ?? "?"} cast</span>`;
+}
+function jdyMarks(c) { return (c.random_appel ? `<span class="jdy-mark" title="Random appel">\ud83c\udfb2</span>` : "") + (c.overturning_precedent ? `<span class="jdy-mark" title="Overturning precedent">\u26a1</span>` : ""); }
+function jdyFinalityChips(f) {
+  if (!f) return `<span class="muted">Finality rules not recorded.</span>`;
+  const chips = [
+    jdyNum(f.max_dissents) != null ? `${f.max_dissents} dissents allowed` : null,
+    jdyNum(f.confident_dissent_floor) != null ? `conf floor ${f.confident_dissent_floor}` : null,
+    jdyNum(f.max_criterion_spread) != null ? `spread \u2264 ${f.max_criterion_spread}` : null,
+    jdyNum(f.min_cast) != null ? `min ${f.min_cast} cast` : null,
+    f.flags_contest != null ? (f.flags_contest ? "flags contest" : "flags do not contest") : null,
+    jdyNum(f.random_appel_every) != null ? `1-in-${f.random_appel_every} random appel` : null,
+  ].filter(Boolean);
+  return chips.length ? `<ul class="chips-list">${chips.map(c => `<li class="chip-s">${esc(c)}</li>`).join("")}</ul>` : `<span class="muted">Finality rules not recorded.</span>`;
+}
+function renderJudiciary() {
+  const J = S.raw.judiciary;
+  if (!J) return card("Judiciary", emptyBox(S.err.judiciary ? `Judiciary data could not be loaded (${esc(S.err.judiciary)}).` : "Loading\u2026"));
+  const tiers = Array.isArray(J.tiers) ? J.tiers : [], seats = Array.isArray(J.seats) ? J.seats : [], cases = Array.isArray(J.cases) ? J.cases : [], st = J.stats || {};
+  const banner = `<div class="jdy-pi">Nothing becomes real without the PI \u2014 public acts, people-affecting decisions, irreversible writes are never delegated.</div>`;
+  const band = (t, cls) => !t ? "" : `<div class="jdy-band jdy-band-${cls}"><div class="jdy-band-h"><strong>${esc(t.name)}</strong>${Array.isArray(t.seats) && t.seats.length ? `<span class="chip-s">${t.seats.length} seats</span>` : ""}</div>
+    <div class="jdy-band-cost">${jdyShow(t.cost)}</div><div class="jdy-band-role muted">${jdyShow(t.role)}</div></div>`;
+  const ladder = card("Ladder", `<div class="jdy-ladder">${band(tiers[0], "d")}
+    <div class="jdy-arrows"><span class="jdy-arr">\u2193 finality test passes \u2192 FINAL</span><span class="jdy-arr">contested \u2192 appeal \u2191</span></div>
+    ${band(tiers[1], "s")}<div class="jdy-arrows"><span class="jdy-arr">\u2193 PI gate for public / irreversible acts</span></div>${band(tiers[2], "p")}</div>`);
+  const rules = card("Finality rules", jdyFinalityChips(J.finality) + (J.finality?.version ? `<p class="note"><span class="chip-s jdy-ver">${esc(J.finality.version)}</span></p>` : ""));
+  const bench = n => {
+    const list = seats.filter(s => s.tier === n);
+    return list.length ? `<div class="jdy-seats">${list.map(s => `<div class="jdy-seat"><div class="jdy-seat-t">${jdyShow(s.title || s.id)}</div><div class="mono jdy-seat-m">${jdyShow(s.model)}</div>
+      <div><span class="jdy-prov ${jdyFree(s) ? "jdy-free" : "jdy-paid"}">${jdyShow(s.provider)}</span> <span class="chip-s">${jdyShow(s.bench)}</span></div></div>`).join("")}</div>` : emptyBox("No seats recorded.");
+  };
+  const benches = card("Benches", `<h3 class="jdy-h">Tier 1 \u2014 District</h3>${bench(1)}<h3 class="jdy-h">Tier 2 \u2014 Supreme</h3>${bench(2)}`);
+  const rows = cases.slice().reverse().map(c => `<div class="jdy-case" data-href="#/judiciary/${enc(c.id ?? "")}">
+    <div class="jdy-case-top"><span class="mono">${jdyShow(c.id)}</span>${PILL(c.bench === "supreme" ? "wait" : "run", c.bench || "bench?")}${jdyVote(c)}${jdyStatus(c)}${jdyMarks(c)}</div>
+    <div class="jdy-case-sub">${jdyTally(c)}${Array.isArray(c.dissent_seats) && c.dissent_seats.length ? ` <span class="muted jdy-diss">dissent: ${esc(c.dissent_seats.join(", "))}</span>` : ""}</div></div>`).join("");
+  const docket = card(`Docket (${cases.length})`, cases.length ? `<div class="jdy-docket">${rows}</div><p class="note">\ud83c\udfb2 random appel \u00b7 \u26a1 overturning precedent</p>` : emptyBox("No cases ruled yet."));
+  const stat = (l, v) => `<div class="jdy-stat"><div class="jdy-stat-n">${jdyNum(v) ?? "\u2014"}</div><div class="muted">${l}</div></div>`;
+  const stats = card("Stats", `<div class="jdy-stats">${stat("cases ruled", st.cases_ruled)}${stat("district final", st.district_final)}${stat("contested / appeal", st.contested_or_appeal)}</div>
+    <p class="note">Last refresh: <span class="mono">${jdyShow(J._generated)}</span></p>`);
+  return banner + ladder + rules + benches + docket + stats;
+}
+function judiciaryDetailHtml(id) {
+  const c = (S.raw.judiciary?.cases || []).find(x => String(x.id) === id);
+  if (!c) return `<h3 class="d-h">Case not found</h3><p class="muted">${esc(id)}</p>`;
+  const t = c.tally || {};
+  return `<h3 class="d-h">Case</h3><p class="d-sub mono">${esc(c.id)}</p>` + kv([["Bench", jdyShow(c.bench)], ["Vote", jdyVote(c)], ["Status", jdyStatus(c)], ["Tally", jdyTally(c)],
+    ["Seated / threshold", `${jdyShow(t.seated)} / ${jdyShow(t.threshold)}`], ["Reasons", jdyShow(c.reasons_count)],
+    ["Dissent seats", Array.isArray(c.dissent_seats) && c.dissent_seats.length ? esc(c.dissent_seats.join(", ")) : `<span class="muted">none</span>`],
+    ["Markers", jdyMarks(c) || `<span class="muted">none</span>`], ["Appeal required", c.appeal_required == null ? jdyShow(null) : c.appeal_required ? "yes" : "no"], ["Ruled", jdyShow(c.ruled_at)]]);
+}
+
 /* ------------------------------------------------------------------------ Router / shell */
 const PAGES = {
   overview: ["Research operations", renderOverview], projects: ["Projects", renderProjects], runs: ["Runs", renderRuns],
-  agents: ["Agents", renderAgents], court: ["Court", renderCourt], activity: ["Activity", renderActivity],
+  agents: ["Agents", renderAgents], court: ["Court", renderCourt], judiciary: ["Judiciary", renderJudiciary], activity: ["Activity", renderActivity],
 };
 function parseRoute() {
   const h = (location.hash || "").replace(/^#\/?/, "").split("/");
@@ -711,6 +775,7 @@ function drawerHtml() {
   if (page === "runs") { const r = M.runById[id]; return r ? runDetailHtml(r) : null; }
   if (page === "agents") { const a = M.agentById[id]; return a ? agentDetailHtml(a) : null; }
   if (page === "court") return courtDetailHtml(id);
+  if (page === "judiciary") return judiciaryDetailHtml(id);
   if (page === "activity") { const f = M.disp.find(x => x.key === id); return f ? eventDetailHtml(f) : null; }
   return null;
 }
