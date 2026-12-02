@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:43:16Z",
+ "_generated": "2026-12-02T23:46:25Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -984,7 +984,7 @@
    "id": "heph-corpus-spine",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:39:56Z"
+   "updated": "2026-12-02T23:44:55Z"
   },
   {
    "id": "heph-disclosure-instrument",
