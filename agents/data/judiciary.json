@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:39:55Z",
+ "_generated": "2026-12-02T23:43:16Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -972,7 +972,7 @@
    "id": "heph-assignment-fidelity",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:35:19Z"
+   "updated": "2026-12-02T23:43:06Z"
   },
   {
    "id": "heph-blind-ops-ledger",
@@ -984,7 +984,7 @@
    "id": "heph-corpus-spine",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:39:22Z"
+   "updated": "2026-12-02T23:39:56Z"
   },
   {
    "id": "heph-disclosure-instrument",
@@ -1008,7 +1008,7 @@
    "id": "heph-fidelity-assurance",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:38:50Z"
+   "updated": "2026-12-02T23:40:22Z"
   },
   {
    "id": "heph-holdout-outcome",
@@ -1026,7 +1026,7 @@
    "id": "heph-time-on-task",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:39:41Z"
+   "updated": "2026-12-02T23:41:45Z"
   },
   {
    "id": "heph-voice-first-r6",
