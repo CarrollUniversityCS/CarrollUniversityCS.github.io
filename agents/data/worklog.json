@@ -1,54 +1,54 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796226650,
+ "sampled_at": 1796226836,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run 4b8e69c8",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796226619,
-   "duration_s": 31,
-   "last_activity_age_s": 0,
+   "duration_s": 0,
+   "last_activity_age_s": 216,
    "stale": false,
    "usage": "0 out · 0 in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
    "name": "one-shot run 9b90555a",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796226617,
-   "duration_s": 34,
-   "last_activity_age_s": 0,
+   "duration_s": 0,
+   "last_activity_age_s": 218,
    "stale": false,
    "usage": "0 out · 0 in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-2",
    "name": "one-shot run 72e21988",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796226614,
-   "duration_s": 36,
-   "last_activity_age_s": 0,
+   "duration_s": 0,
+   "last_activity_age_s": 221,
    "stale": false,
    "usage": "0 out · 0 in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-3",
    "name": "one-shot run f8d308e1",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796226590,
-   "duration_s": 60,
-   "last_activity_age_s": 0,
+   "duration_s": 0,
+   "last_activity_age_s": 245,
    "stale": false,
    "usage": "0 out · 0 in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   }
  ],
  "child_reports": [
@@ -86,11 +86,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796226619,
-   "last_event_at": 1796226650,
-   "duration_s": 31,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796226620,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -109,13 +109,14 @@
     "complete": false,
     "missing": [
      "model",
-     "tokens"
+     "tokens",
+     "duration"
     ],
     "model": null,
     "tokens_in": 0,
     "tokens_out": 0
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -126,11 +127,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796226617,
-   "last_event_at": 1796226650,
-   "duration_s": 34,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796226618,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -149,13 +150,14 @@
     "complete": false,
     "missing": [
      "model",
-     "tokens"
+     "tokens",
+     "duration"
     ],
     "model": null,
     "tokens_in": 0,
     "tokens_out": 0
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -166,11 +168,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796226614,
-   "last_event_at": 1796226650,
-   "duration_s": 36,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796226615,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -189,13 +191,14 @@
     "complete": false,
     "missing": [
      "model",
-     "tokens"
+     "tokens",
+     "duration"
     ],
     "model": null,
     "tokens_in": 0,
     "tokens_out": 0
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -206,11 +209,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796226590,
-   "last_event_at": 1796226650,
-   "duration_s": 60,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796226591,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -229,13 +232,14 @@
     "complete": false,
     "missing": [
      "model",
-     "tokens"
+     "tokens",
+     "duration"
     ],
     "model": null,
     "tokens_in": 0,
     "tokens_out": 0
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
