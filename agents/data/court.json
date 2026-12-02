@@ -1,25 +1,25 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796223033,
+ "sampled_at": 1796223218,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
  "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": true,
- "status_chip": "CONVENING",
+ "live": false,
+ "status_chip": "IDLE",
  "case": {
   "id": "heph-triage-artifact-gap",
   "title": "Drift-triage provenance: the state record logs a completed driver triage pass over the 27 open non-HIGH API-drift findings (11 MED + 16 LOW) while conceding no repo-side triage artifact exists and ga…",
-  "chip": "CONVENING",
+  "chip": "IDLE",
   "verdict": null,
-  "live": true,
+  "live": false,
   "started_at": 1796222715,
   "ended_at": null,
-  "eta_at": 1796222914,
+  "eta_at": null,
   "stages": [
    {
     "name": "convene",
-    "state": "current",
+    "state": "pending",
     "at": null
    },
    {
@@ -125,7 +125,7 @@
    "title": "Drift-triage provenance: the state record logs a completed driver triage pass over the 27 open non-HIGH API-drift findings (11 MED + 16 LOW) while conceding no repo-side triage artifact exists and ga…",
    "work_product": null,
    "disposition": "none",
-   "status": "CONVENING",
+   "status": "IDLE",
    "date_at": 1796222715,
    "required_revisions": null
   },
