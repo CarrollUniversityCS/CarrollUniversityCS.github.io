@@ -1,0 +1,833 @@
+{
+ "_generated": "2026-12-02T16:58:45Z",
+ "schema": "judiciary-v1",
+ "tiers": [
+  {
+   "name": "District",
+   "seats": [
+    "chief",
+    "evidentiary",
+    "functionalist",
+    "textualist",
+    "adversary",
+    "reader",
+    "nemo-ultra",
+    "ernie",
+    "gem-flash"
+   ],
+   "cost": "$0 (free-tier weights)",
+   "role": "Default venue for every research/design case."
+  },
+  {
+   "name": "Supreme",
+   "seats": [
+    "chief",
+    "evidentiary",
+    "functionalist",
+    "textualist",
+    "adversary",
+    "reader",
+    "risk",
+    "sonnet",
+    "haiku",
+    "copilot",
+    "nemo-ultra",
+    "ernie",
+    "gem-flash"
+   ],
+   "cost": "Claude 4h window + Copilot premium",
+   "role": "Contested appeals, direct cert, precedent overturns."
+  },
+  {
+   "name": "PI (constitution)",
+   "seats": [],
+   "cost": "human",
+   "role": "Public acts, population-touching decisions, irreversible writes. Never delegated."
+  }
+ ],
+ "finality": {
+  "version": "v0-pilot",
+  "max_dissents": 0,
+  "confident_dissent_floor": 0.7,
+  "max_criterion_spread": 2,
+  "min_cast": 4,
+  "flags_contest": true,
+  "random_appel_every": 5
+ },
+ "seats": [
+  {
+   "id": "chief",
+   "title": "Chief Justice",
+   "tier": 1,
+   "model": "qwen3",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "evidentiary",
+   "title": "Associate Justice (Evidentiary Gatekeeper)",
+   "tier": 1,
+   "model": "deepseek-v4-flash",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "functionalist",
+   "title": "Associate Justice (Functionalist)",
+   "tier": 1,
+   "model": "gpt-oss",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "textualist",
+   "title": "Associate Justice (Textualist)",
+   "tier": 1,
+   "model": "gemma",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "adversary",
+   "title": "Associate Justice (Adversary)",
+   "tier": 1,
+   "model": "qwen3-small",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "reader",
+   "title": "Associate Justice (Plain Reader)",
+   "tier": 1,
+   "model": "gemma4-12b",
+   "provider": "Nous Router",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "risk",
+   "title": "Associate Justice (Risk)",
+   "tier": 2,
+   "model": "claude-opus",
+   "provider": "Nous Router",
+   "bench": "supreme"
+  },
+  {
+   "id": "sonnet",
+   "title": "Associate Justice (Pragmatist)",
+   "tier": 2,
+   "model": "claude-sonnet",
+   "provider": "Nous Router",
+   "bench": "supreme"
+  },
+  {
+   "id": "haiku",
+   "title": "Associate Justice (Procedural Compliance)",
+   "tier": 2,
+   "model": "claude-haiku",
+   "provider": "Nous Router",
+   "bench": "supreme"
+  },
+  {
+   "id": "copilot",
+   "title": "Associate Justice (Outside View)",
+   "tier": 2,
+   "model": "mai-code-2",
+   "provider": "Nous Router",
+   "bench": "supreme"
+  },
+  {
+   "id": "nemo-ultra",
+   "title": "Associate Justice (Generalist)",
+   "tier": 1,
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "OpenRouter (free)",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "ernie",
+   "title": "Associate Justice (Comparativist)",
+   "tier": 1,
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "OpenRouter (free)",
+   "bench": "district+supreme"
+  },
+  {
+   "id": "gem-flash",
+   "title": "Associate Justice (Independent)",
+   "tier": 1,
+   "model": "gemini-3-flash-preview",
+   "provider": "Google AI Studio (free)",
+   "bench": "district+supreme"
+  }
+ ],
+ "cases": [
+  {
+   "id": "court-design-v1",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 2,
+    "rework": 2,
+    "cast": null,
+    "seated": 4,
+    "threshold": 3
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "reader",
+    "textualist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T02:32:18Z"
+  },
+  {
+   "id": "patch-route",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 1,
+    "cast": [
+     "adversary",
+     "chief",
+     "evidentiary",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "evidentiary"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T05:55:14Z"
+  },
+  {
+   "id": "pathway1-direction",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 6,
+    "rework": 0,
+    "cast": [
+     "adversary",
+     "chief",
+     "evidentiary",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T06:13:42Z"
+  },
+  {
+   "id": "pw-pathway1-decision-sheet",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 6,
+    "rework": 1,
+    "cast": [
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T07:51:24Z"
+  },
+  {
+   "id": "orchweb-v06-gate",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 2,
+    "cast": [
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "evidentiary",
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T07:52:07Z"
+  },
+  {
+   "id": "orchweb-study1-residuals",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 0,
+    "cast": [
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T07:52:38Z"
+  },
+  {
+   "id": "orchweb-study1-power-threats",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 0,
+    "cast": [
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T15:06:05Z"
+  },
+  {
+   "id": "driver-charter-v01",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 4,
+    "rework": 2,
+    "cast": [
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "haiku",
+    "sonnet"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T16:03:03Z"
+  },
+  {
+   "id": "wipace-certified-scorecard-01",
+   "bench": "supreme",
+   "vote": "REWORK",
+   "tally": {
+    "pass": 3,
+    "rework": 3,
+    "cast": [
+     "copilot",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "reader",
+    "risk",
+    "textualist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T20:47:16Z"
+  },
+  {
+   "id": "wipace-certified-scorecard-02",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 2,
+    "cast": [
+     "copilot",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "copilot",
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T20:53:47Z"
+  },
+  {
+   "id": "heph-qa-hygiene-bundle",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 2,
+    "cast": [
+     "copilot",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist",
+    "haiku"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T22:59:32Z"
+  },
+  {
+   "id": "pw-ops-dec5-bundle",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 8,
+    "rework": 0,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 8,
+    "threshold": 5
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T23:02:54Z"
+  },
+  {
+   "id": "heph-gate2-scope",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 1,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 8,
+    "threshold": 5
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-01T23:06:19Z"
+  },
+  {
+   "id": "wipace-standby-demotion",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 1,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 8,
+    "threshold": 5
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "haiku"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T14:24:06Z"
+  },
+  {
+   "id": "wipace-v2v3-direction",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 1,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 8,
+    "threshold": 5
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T14:39:05Z"
+  },
+  {
+   "id": "heph-push-integrity",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 8,
+    "rework": 0,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "haiku",
+     "reader",
+     "risk",
+     "sonnet",
+     "textualist"
+    ],
+    "seated": 8,
+    "threshold": 5
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T14:45:09Z"
+  },
+  {
+   "id": "heph-triage-artifact-gap",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 0,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 5,
+    "threshold": 3
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T15:43:58Z"
+  },
+  {
+   "id": "pw-paper2-csaf-figures",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 4,
+    "rework": 1,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 5,
+    "threshold": 3
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T15:49:39Z"
+  },
+  {
+   "id": "wipace-muni-house-rows",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 4,
+    "rework": 0,
+    "cast": [
+     "copilot",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 4,
+    "threshold": 3
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T15:56:46Z"
+  },
+  {
+   "id": "oslit-repair-wave",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 3,
+    "rework": 1,
+    "cast": [
+     "copilot",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 4,
+    "threshold": 3
+   },
+   "settled": null,
+   "appeal_required": false,
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T16:04:18Z"
+  },
+  {
+   "id": "carroll-standalone-rework",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 4,
+    "rework": 1,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 5,
+    "threshold": 3
+   },
+   "settled": false,
+   "appeal_required": false,
+   "reasons_count": 5,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T16:08:03Z"
+  },
+  {
+   "id": "carroll-is-minor-sequencing",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 4,
+    "rework": 0,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "reader",
+     "textualist"
+    ],
+    "seated": 4,
+    "threshold": 3
+   },
+   "settled": false,
+   "appeal_required": false,
+   "reasons_count": 1,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T16:13:42Z"
+  },
+  {
+   "id": "oslit-stage1-repair-sequencing",
+   "bench": "supreme",
+   "vote": "PASS",
+   "tally": {
+    "pass": 3,
+    "rework": 2,
+    "cast": [
+     "copilot",
+     "evidentiary",
+     "functionalist",
+     "reader",
+     "textualist"
+    ],
+    "seated": 5,
+    "threshold": 3
+   },
+   "settled": false,
+   "appeal_required": false,
+   "reasons_count": 10,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist",
+    "textualist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T16:20:11Z"
+  },
+  {
+   "id": "oslit-g03-ieee-scope",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 5,
+    "rework": 1,
+    "cast": [
+     "ernie",
+     "evidentiary",
+     "functionalist",
+     "nemo-ultra",
+     "reader",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": false,
+   "appeal_required": true,
+   "reasons_count": 8,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-02T16:56:07Z"
+  }
+ ],
+ "stats": {
+  "cases_ruled": 24,
+  "district_final": 0,
+  "contested_or_appeal": 4
+ }
+}
