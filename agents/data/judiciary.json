@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:31:28Z",
+ "_generated": "2026-12-02T22:34:39Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -934,6 +934,12 @@
    "updated": "2026-12-02T18:11:33Z"
   },
   {
+   "id": "court-queue-source-of-truth",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T22:33:29Z"
+  },
+  {
    "id": "oslit-am04-ratification",
    "state": "drafted",
    "evidence": true,
@@ -1029,8 +1035,8 @@
   "district_final": 0,
   "cert_pending": 0,
   "contested_or_appeal": 4,
-  "pending_total": 16,
-  "pending_draft": 8,
+  "pending_total": 17,
+  "pending_draft": 9,
   "pending_staged": 7,
   "cert_granted_waiting": 1
  }
