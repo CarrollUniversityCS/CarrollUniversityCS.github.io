@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v1",
- "sampled_at": 1796180815,
+ "sampled_at": 1796180999,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "model ?",
    "start": 1796180309,
    "duration_s": 0,
-   "last_activity_age_s": 507,
+   "last_activity_age_s": 690,
    "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "model ?",
    "start": 1796180306,
    "duration_s": 0,
-   "last_activity_age_s": 509,
+   "last_activity_age_s": 693,
    "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "model ?",
    "start": 1796179375,
    "duration_s": 0,
-   "last_activity_age_s": 1440,
+   "last_activity_age_s": 1624,
    "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796179371,
    "duration_s": 2,
-   "last_activity_age_s": 1443,
+   "last_activity_age_s": 1626,
    "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
