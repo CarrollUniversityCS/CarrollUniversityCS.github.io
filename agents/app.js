@@ -446,16 +446,16 @@ function pendingCard() {
 function usageCard() {
   const u = S.raw.usage;
   if (!u) return card("Tokens & cost", noData());
-  const t = u.today || {}, wk = u.week || {}, c = u.court || {};
+  const t = u.today || {}, c = u.court || {};
+  const dayCost = b => Object.values(b.cost || {}).reduce((s, v) => s + v, 0);
+  const spark = ((u.series || {}).day || []).slice(-14);
+  const mx = Math.max(...spark.map(dayCost), 0.01);
+  const pts = spark.map((b, i) => `${(i / Math.max(1, spark.length - 1) * 100).toFixed(1)},${(29 - dayCost(b) / mx * 27).toFixed(1)}`).join(" ");
   const tok = w => fmtK((w.input || 0) + (w.output || 0) + (w.thinking || 0));
-  const sum = w => `${w.sessions || 0} runs · ${tok(w)} tokens (in ${fmtK(w.input)} · out ${fmtK(w.output)} · think ${fmtK(w.thinking)} · cache reads ${fmtK(w.cache_read)}) · ${Math.round((w.api_s || 0) / 60)} min API · +${w.lines_added || 0}/−${w.lines_removed || 0} lines`;
-  const head = `<p class="bignum num">$${(t.cost_usd || 0).toFixed(2)} <span>today</span></p><p class="meta">${sum(t)}</p><p class="meta">7 days · $${(wk.cost_usd || 0).toFixed(2)} · ${sum(wk)}</p>`;
-  const proj = (u.by_project || []).slice(0, 6);
-  const pbody = proj.length ? `<ul class="rows">${proj.map(p => row({ name: p.label, sub: `${p.sessions} session${p.sessions === 1 ? "" : "s"} · ${tok(p)} tokens`, time: "$" + (p.cost_usd || 0).toFixed(2) })).join("")}</ul>` : empty("No sessions this week.");
-  const sess = (u.sessions || []).slice(0, 12);
-  const srows = sess.length ? `<ul class="rows">${sess.map(s => row({ name: s.label, sub: `${(s.models || []).join(", ") || "model n/r"} · out ${fmtK(s.tokens?.output)} · ${Math.round((s.dur_s || 0) / 60)} min`, time: "$" + (s.cost_usd || 0).toFixed(2) })).join("")}</ul>` : "";
-  const court = `<p class="meta">Court ballots ${c.ballots ?? "n/r"} · ${c.errors ?? 0} seat errors · median ${c.median_s ?? "?"}s · p95 ${c.p95_s ?? "?"}s</p>`;
-  return card("Tokens & cost", head + pbody + court + expander("usess", "Recent sessions", srows));
+  return card("Tokens & cost", `<p class="bignum num">$${(t.cost_usd || 0).toFixed(2)} <span>today</span></p>`
+    + (spark.length > 1 ? `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="daily spend, last ${spark.length} days"><polyline points="${pts}"/></svg>` : "")
+    + `<p class="meta">${t.sessions || 0} runs · ${tok(t)} tokens · +${t.lines_added || 0}/−${t.lines_removed || 0} lines · Court ballots ${c.ballots ?? "n/r"} · ${c.errors ?? 0} seat errors</p>`
+    + `<p class="note">Full click-through charts (today → year, by project) are on the <a class="lnk" href="#/spend">Spend</a> page.</p>`);
 }
 function activityPage() {
   if (unavail("fleet")) return usageCard() + card("Activity", noData());
@@ -662,6 +662,13 @@ function drawerHtml() {
       <dl class="facts">${fact("Agent", ag(a))}${fact("Open tasks", p.open_tasks)}${fact("Last progress", esc(p.last_progress_at ? absAgo(p.last_progress_at) : "No progress recorded"))}${fact("Report", esc(PS[p.deliverable_state] || "Not recorded"))}${p.evaluation?.court_ref ? fact("Court", dispoPill(p.evaluation.court_ref.disposition, p.evaluation.court_ref.docket)) : ""}</dl>
       ${p.deliverable ? expander("d:rep:" + p.id, "Latest report", `<p class="prose">${esc(fullText(p.deliverable.title))}</p>`) : ""}`;
   }
+  if (type === "sess") {
+    const s0 = ((S.raw.usage || {}).sessions || []).find(x => String(x.started_at) === id); if (!s0) return null;
+    const tk = s0.tokens || {};
+    return `<h3 class="d-h" id="d-title">${esc(s0.label)}</h3><p>${PILL("done", money(s0.cost_usd || 0))}</p>
+      <dl class="facts">${fact("Started", esc(absAgo(s0.started_at / 1000)))}${fact("Wall time", s0.dur_s != null ? esc(span(s0.dur_s)) : "Not recorded")}${fact("API time", s0.api_s != null ? esc(span(s0.api_s)) : "Not recorded")}${fact("Models", esc((s0.models || []).join(", ") || "Not recorded"))}${fact("Input", fmtK(tk.input))}${fact("Output", fmtK(tk.output))}${fact("Thinking", fmtK(tk.thinking))}${fact("Cache reads", fmtK(tk.cache_read))}${fact("Cache writes", fmtK(tk.cache_creation))}${fact("Lines", `+${s0.lines_added || 0}/−${s0.lines_removed || 0}`)}</dl>
+      <p class="note">Cost is attributed to the session's start hour and day.</p>`;
+  }
   if (type === "event") {
     const f = M.disp.find(x => x.key === id); if (!f) return null; const m = TASKST[f.state] || TASKST.IDLE;
     return `<h3 class="d-h" id="d-title">${esc(f.meaningful ? m[1] : "Idle check-in")}</h3><p>${PILL(m[0], m[1])}</p>
@@ -706,7 +713,7 @@ function restoreFocus() {
 }
 
 /* -------------------------------------------------------------------- shell */
-const PAGES = { overview: ["Overview", overview], agents: ["Agents", agentsPage], court: ["Court", courtPage], activity: ["Activity", activityPage] };
+const PAGES = { overview: ["Overview", overview], agents: ["Agents", agentsPage], court: ["Court", courtPage], spend: ["Spend", spendPage], activity: ["Activity", activityPage] };
 function parseRoute() {
   const h = (location.hash || "").replace(/^#\/?/, "").split("/");
   let page = h[0];
@@ -801,6 +808,25 @@ document.addEventListener("click", e => {
   const fs = t.closest("[data-filter-state],[data-agent-filter]");
   if (fs) { e.preventDefault(); S.ui.st = fs.dataset.filterState || fs.dataset.agentFilter; S.ui.view = "list"; if (S.route.page === "agents" && !S.route.type) return rerender(); return go("#/agents"); }
   const vw = t.closest("[data-view]"); if (vw) { S.ui.view = vw.dataset.view; return rerender(); }
+  const sp = t.closest("[data-sp]");
+  if (sp) {
+    const kind = sp.dataset.sp, v = sp.dataset.v, su = spUI();
+    if (kind === "range") { su.range = v; su.day = null; su.sel = null; }
+    else if (kind === "metric") { su.metric = v; }
+    else if (kind === "proj") { su.proj = (!v || su.proj === v) ? null : v; su.sel = null; }
+    else if (kind === "back") { su.day = null; su.sel = null; su.range = v || su.range; }
+    else if (kind === "col") {
+      const node = sp.closest("[data-i]"); if (!node) return;
+      const i = +node.dataset.i, day = node.dataset.day;
+      if (su.day) su.sel = su.sel === i ? null : i;
+      else if (day && (S.raw.usage?.series?.hour || {})[day]) { su._from = su.range; su.day = day; su.sel = null; }
+      else return;
+    }
+    else return;
+    e.preventDefault(); rerender();
+    const f = t.closest("button"); if (f && document.contains(f)) f.focus();
+    return;
+  }
   const a = t.closest("a[href]");
   if (a) { if (a.matches(".row a, tr a, .mk, .drawer a")) noteOpener(a); return; }
   if (t.closest("button, input, select, summary")) return;
