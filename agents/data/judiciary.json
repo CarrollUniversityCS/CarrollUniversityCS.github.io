@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T22:41:09Z",
+ "_generated": "2026-12-02T22:44:17Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -946,8 +946,8 @@
     "threshold": 5
    },
    "settled": false,
-   "appeal_required": true,
-   "cert_status": "pending",
+   "appeal_required": false,
+   "cert_status": "denied",
    "finality_test": "v1-cert",
    "tolerated_dissents": [],
    "reasons_count": 1,
@@ -958,7 +958,7 @@
     "minimax"
    ],
    "overturning_precedent": false,
-   "ruled_at": "2026-12-02T22:40:21Z"
+   "ruled_at": "2026-12-02T22:43:31Z"
   }
  ],
  "pending": [
@@ -967,6 +967,18 @@
    "state": "cert-granted",
    "evidence": true,
    "updated": "2026-12-02T18:11:33Z"
+  },
+  {
+   "id": "heph-disclosure-instrument",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T22:44:01Z"
+  },
+  {
+   "id": "heph-holdout-outcome",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T22:43:42Z"
   },
   {
    "id": "oslit-am04-ratification",
@@ -1017,16 +1029,10 @@
    "updated": "2026-12-02T14:26:29Z"
   },
   {
-   "id": "heph-disclosure-instrument",
-   "state": "staged",
+   "id": "pw-mirror-crosscheck",
+   "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:40:17Z"
-  },
-  {
-   "id": "heph-holdout-outcome",
-   "state": "staged",
-   "evidence": true,
-   "updated": "2026-12-02T22:39:23Z"
+   "updated": "2026-12-02T22:43:06Z"
   },
   {
    "id": "pw-archive-pathway",
@@ -1059,12 +1065,6 @@
    "updated": "2026-12-02T19:05:41Z"
   },
   {
-   "id": "pw-mirror-crosscheck",
-   "state": "staged",
-   "evidence": true,
-   "updated": "2026-12-02T19:07:54Z"
-  },
-  {
    "id": "pw-provenance-stack",
    "state": "staged",
    "evidence": true,
@@ -1074,11 +1074,11 @@
  "stats": {
   "cases_ruled": 25,
   "district_final": 0,
-  "cert_pending": 1,
+  "cert_pending": 0,
   "contested_or_appeal": 5,
   "pending_total": 18,
-  "pending_draft": 8,
-  "pending_staged": 9,
+  "pending_draft": 11,
+  "pending_staged": 6,
   "cert_granted_waiting": 1
  }
 }
