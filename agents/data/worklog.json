@@ -1,53 +1,53 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796221920,
+ "sampled_at": 1796222104,
  "delegated_runs": [
   {
    "id": "run-0",
+   "name": "one-shot run 1718b03f",
+   "state": "ACTIVE",
+   "model_chip": "model ?",
+   "start": 1796222095,
+   "duration_s": 10,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "no usage yet",
+   "gist": "starting…"
+  },
+  {
+   "id": "run-1",
+   "name": "one-shot run c57eac18",
+   "state": "ACTIVE",
+   "model_chip": "sonnet",
+   "start": 1796222072,
+   "duration_s": 32,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "2.6k out · 104.4k in · $0.04",
+   "gist": "writing a reply"
+  },
+  {
+   "id": "run-2",
+   "name": "one-shot run c0a9e075",
+   "state": "ACTIVE",
+   "model_chip": "opus",
+   "start": 1796222034,
+   "duration_s": 70,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "3.5k out · 340.8k in · $2.80",
+   "gist": "writing a reply"
+  },
+  {
+   "id": "run-3",
    "name": "one-shot run 400fd2c2",
    "state": "FINISHED",
    "model_chip": "haiku",
    "start": 1796221402,
    "duration_s": 22,
-   "last_activity_age_s": 495,
+   "last_activity_age_s": 680,
    "stale": false,
    "usage": "4.8k out · 11.1k in",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-1",
-   "name": "one-shot run 61715668",
-   "state": "FINISHED",
-   "model_chip": "sonnet",
-   "start": 1796221387,
-   "duration_s": 14,
-   "last_activity_age_s": 519,
-   "stale": false,
-   "usage": "1.9k out · 11.1k in · $0.06",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-2",
-   "name": "one-shot run 1d9f3831",
-   "state": "FINISHED",
-   "model_chip": "opus",
-   "start": 1796221353,
-   "duration_s": 33,
-   "last_activity_age_s": 534,
-   "stale": false,
-   "usage": "3.5k out · 11.1k in · $0.15",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-3",
-   "name": "one-shot run 71c50959",
-   "state": "FINISHED",
-   "model_chip": "haiku",
-   "start": 1796221336,
-   "duration_s": 16,
-   "last_activity_age_s": 568,
-   "stale": false,
-   "usage": "3.0k out · 11.0k in",
    "gist": "final reply sent"
   }
  ],
@@ -81,12 +81,126 @@
   {
    "id": "run-0",
    "kind": "one_shot",
+   "name": "one-shot run 1718b03f",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796222095,
+   "last_event_at": 1796222104,
+   "duration_s": 10,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "starting…",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run c57eac18",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796222072,
+   "last_event_at": 1796222104,
+   "duration_s": 32,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "sonnet",
+    "tokens_in": 104400,
+    "tokens_out": 2600
+   },
+   "summary": "writing a reply",
+   "attempts": null
+  },
+  {
+   "id": "run-2",
+   "kind": "one_shot",
+   "name": "one-shot run c0a9e075",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796222034,
+   "last_event_at": 1796222104,
+   "duration_s": 70,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "opus",
+    "tokens_in": 340800,
+    "tokens_out": 3500
+   },
+   "summary": "writing a reply",
+   "attempts": null
+  },
+  {
+   "id": "run-3",
+   "kind": "one_shot",
    "name": "one-shot run 400fd2c2",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796221402,
-   "last_event_at": 1796221425,
+   "last_event_at": 1796221424,
    "duration_s": 22,
    "in_progress": false,
    "outcome": "completed",
@@ -111,117 +225,6 @@
     "model": "haiku",
     "tokens_in": 11100,
     "tokens_out": 4800
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-1",
-   "kind": "one_shot",
-   "name": "one-shot run 61715668",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796221387,
-   "last_event_at": 1796221401,
-   "duration_s": 14,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "delayed",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "sonnet",
-    "tokens_in": 11100,
-    "tokens_out": 1900
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-2",
-   "kind": "one_shot",
-   "name": "one-shot run 1d9f3831",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796221353,
-   "last_event_at": 1796221386,
-   "duration_s": 33,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "delayed",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "opus",
-    "tokens_in": 11100,
-    "tokens_out": 3500
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-3",
-   "kind": "one_shot",
-   "name": "one-shot run 71c50959",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796221336,
-   "last_event_at": 1796221352,
-   "duration_s": 16,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "delayed",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 11000,
-    "tokens_out": 3000
    },
    "summary": "final reply sent",
    "attempts": null
