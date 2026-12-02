@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796235077,
+ "sampled_at": 1796235261,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -33,8 +33,8 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "delegate_task: subagent receiving stream response (iteration",
-   "last_activity_at": 1796235066,
-   "last_activity_age_s": 11,
+   "last_activity_at": 1796235246,
+   "last_activity_age_s": 15,
    "calls": 38,
    "agent_state": "running",
    "freshness": "current",
@@ -56,8 +56,8 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": null,
-   "last_activity_at": 1796235074,
-   "last_activity_age_s": 3,
+   "last_activity_at": 1796235235,
+   "last_activity_age_s": 26,
    "last_tick_at": 1796235044,
    "children_supervised": 2,
    "agent_state": "running",
@@ -84,7 +84,7 @@
    "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 24 more task(s) open; last report 13.3h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796187355,
-   "last_activity_age_s": 47722,
+   "last_activity_age_s": 47906,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": false,
@@ -110,7 +110,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 1.7h ago: Full read-only audit of 16 Windows tasks +…",
    "open_tasks": 3,
    "last_activity_at": 1796229350,
-   "last_activity_age_s": 5727,
+   "last_activity_age_s": 5911,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -133,10 +133,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 19.6h ago: outcome missing_report (no summary text)",
+   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 19.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796164474,
-   "last_activity_age_s": 70603,
+   "last_activity_age_s": 70787,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -203,7 +203,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 54647,
+   "last_activity_age_s": 54831,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -225,7 +225,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 183798,
+   "last_activity_age_s": 183982,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -530,9 +530,9 @@
   }
  ],
  "court_branch": {
-  "status": "IDLE",
+  "status": "RUNNING",
   "case_id": "oslit-g03-ieee-scope",
-  "chip": "IDLE"
+  "chip": "OPINION"
  },
  "dispatch": [
   {

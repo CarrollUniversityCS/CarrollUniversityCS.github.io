@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T18:06:29Z",
+ "_generated": "2026-12-02T18:11:34Z",
  "schema": "judiciary-v1",
  "tiers": [
   {
@@ -894,7 +894,7 @@
    },
    "settled": false,
    "appeal_required": true,
-   "cert_status": "pending",
+   "cert_status": "granted",
    "finality_test": "v1-cert",
    "tolerated_dissents": [
     "functionalist"
@@ -903,13 +903,13 @@
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
-   "ruled_at": "2026-12-02T18:03:35Z"
+   "ruled_at": "2026-12-02T18:11:33Z"
   }
  ],
  "stats": {
   "cases_ruled": 24,
   "district_final": 0,
-  "cert_pending": 1,
+  "cert_pending": 0,
   "contested_or_appeal": 4
  }
 }
