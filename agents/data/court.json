@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796218923,
+ "sampled_at": 1796219107,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "wipace-v2v3-direction",
-  "title": "Certified Governor-county scorecard: how to complete Phase 3 verification (V2/V3) when the ledgered signed canvass PDF prints no county Governor totals — choose the direction among (A) new ledgered a…",
+  "id": "wipace-standby-demotion",
+  "title": "Whether wi-pace-tracker should be demoted ACTIVE to STANDBY now: PI exit rule trigger vs one remaining daily WATCH backlog item, under a pending V2/V3 direction ruling",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796218815,
+  "started_at": 1796218979,
   "ended_at": null,
-  "eta_at": 1796219011,
+  "eta_at": 1796219050,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796166379
+  "at": 1796218974
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "wipace-v2v3-direction",
-   "title": "Certified Governor-county scorecard: how to complete Phase 3 verification (V2/V3) when the ledgered signed canvass PDF prints no county Governor totals — choose the direction among (A) new ledgered a…",
+   "docket": "wipace-standby-demotion",
+   "title": "Whether wi-pace-tracker should be demoted ACTIVE to STANDBY now: PI exit rule trigger vs one remaining daily WATCH backlog item, under a pending V2/V3 direction ruling",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796218815,
+   "date_at": 1796218979,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796166379
+   "at": 1796218974
   }
  }
 }
