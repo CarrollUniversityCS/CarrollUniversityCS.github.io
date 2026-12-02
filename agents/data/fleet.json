@@ -1,0 +1,339 @@
+{
+ "schema": "fleet.v1",
+ "sampled_at": 1796178173,
+ "counts": {
+  "RUNNING": 2,
+  "WAITING": 2,
+  "STALLED": 1,
+  "IDLE": 6
+ },
+ "agents": [
+  {
+   "id": "default",
+   "display": "Default Agent",
+   "kind": "default",
+   "role": "spawns one-shot delegated runs and the project swarm",
+   "status": "RUNNING",
+   "stale": false,
+   "waiting_on_pi": true,
+   "gist": "terminal command running (20s elapsed)",
+   "last_activity_at": 1796178137,
+   "last_activity_age_s": 36,
+   "calls": 54
+  },
+  {
+   "id": "driver",
+   "display": "Fleet Driver",
+   "kind": "driver",
+   "role": "assigns tasks, supervises active children, escalates to the PI",
+   "status": "RUNNING",
+   "stale": false,
+   "waiting_on_pi": true,
+   "gist": "latest tick decision: accept",
+   "last_activity_at": 1796178161,
+   "last_activity_age_s": 12,
+   "last_tick_at": 1796178020,
+   "children_supervised": 2
+  },
+  {
+   "id": "child:orchestration",
+   "display": "Orchestration",
+   "kind": "child",
+   "project": "hephaestus",
+   "role": "driver-managed active project",
+   "status": "WAITING",
+   "stale": false,
+   "waiting_on_pi": true,
+   "substate": "no report received",
+   "gist": "running now “Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS ” (attempt 0/3, accepted); 18 more task(s) open; last report 1.2h ago: outcome missing_report (no summary text)",
+   "open_tasks": 19,
+   "last_activity_at": 1796177223,
+   "last_activity_age_s": 950
+  },
+  {
+   "id": "child:patch-watch-agent",
+   "display": "Patch Watch",
+   "kind": "child",
+   "project": "patch-watch",
+   "role": "driver-managed active project",
+   "status": "STALLED",
+   "stale": true,
+   "waiting_on_pi": false,
+   "substate": "no report received",
+   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 35m ago: outcome missing_report (no summary text)",
+   "open_tasks": 3,
+   "last_activity_at": 1796176310,
+   "last_activity_age_s": 1863
+  },
+  {
+   "id": "child:wi-pace-tracker",
+   "display": "WI Pace Tracker",
+   "kind": "child",
+   "project": null,
+   "role": "driver-managed active project",
+   "status": "WAITING",
+   "stale": true,
+   "waiting_on_pi": false,
+   "substate": null,
+   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 3.8h ago: outcome missing_report (no summary text)",
+   "open_tasks": 6,
+   "last_activity_at": 1796168058,
+   "last_activity_age_s": 10115
+  },
+  {
+   "id": "proj:cmp114",
+   "display": "CMP114",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": false,
+   "waiting_on_pi": false,
+   "gist": "idle",
+   "last_activity_at": null,
+   "last_activity_age_s": null
+  },
+  {
+   "id": "proj:pioscholar",
+   "display": "PI Scholar",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": false,
+   "waiting_on_pi": false,
+   "gist": "idle",
+   "last_activity_at": null,
+   "last_activity_age_s": null
+  },
+  {
+   "id": "proj:os-lit",
+   "display": "OS Lit",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": true,
+   "waiting_on_pi": false,
+   "gist": "Catch up on all prior channel chats",
+   "last_activity_at": 1796051432,
+   "last_activity_age_s": 126741
+  },
+  {
+   "id": "proj:listing-audit",
+   "display": "Listing Audit",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": true,
+   "waiting_on_pi": false,
+   "gist": "Casual greeting",
+   "last_activity_at": 1796051279,
+   "last_activity_age_s": 126894
+  },
+  {
+   "id": "proj:research",
+   "display": "Research",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": false,
+   "waiting_on_pi": false,
+   "gist": "idle",
+   "last_activity_at": null,
+   "last_activity_age_s": null
+  },
+  {
+   "id": "proj:toce",
+   "display": "Toce",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": false,
+   "waiting_on_pi": false,
+   "gist": "idle",
+   "last_activity_at": null,
+   "last_activity_age_s": null
+  }
+ ],
+ "court_branch": {
+  "status": "IDLE",
+  "case_id": "wipace-v2v3-direction",
+  "chip": "IDLE"
+ },
+ "dispatch": [
+  {
+   "at": 1796177901,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796177901,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796177523,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796177523,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796177223,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T02:05",
+   "gist": "Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3). D05=C: split Gate-2 into two named passes — gate2-design (wirefram",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796177131,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796177131,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796176743,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796176743,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796176310,
+   "target": "Patch Watch",
+   "state": "WAITING",
+   "task": "patch-watch-agent-backlog-report-fix",
+   "gist": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "attempts": "6/3"
+  },
+  {
+   "at": 1796176010,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T01:43",
+   "gist": "Post-remediation verification and [file] refresh. (1) Run the full test suite on current HEAD (ad45307): pytest (expect 15/15 green), tsc --noEmit, both vite builds. Confirm all [file]/",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796173979,
+   "target": "Orchestration",
+   "state": "WAITING",
+   "task": "orchestration-backlog-api-drift-audit",
+   "gist": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "attempts": "5/3"
+  },
+  {
+   "at": 1796173679,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T01:04",
+   "gist": "Triage and remediate the 27 non-HIGH findings from [file]. D-1 through D-4 (HIGH) are closed. Read the full drift report, list every remaining finding by ID/[file], then:",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796173195,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T00:56",
+   "gist": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796172353,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T00:43",
+   "gist": "Execute D-3 and D-4 remediation per [file] HIGH findings. D-3: replace the hardcoded sealed_test_count=5 in the [file] with a value derived at import time from the actual",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796170834,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T00:18",
+   "gist": "Execute D-3 and D-4 remediation per drift report ([file]) HIGH findings. D-3: replace hardcoded sealed_test_count=5 with dynamic count derived from the actual test suite (current",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796170434,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T00:12",
+   "gist": "Execute D-1 and D-2 remediation per court-approved mechanics (r2-drift-remediation, PASS 7-0, 2026-12-01). D-1: reconcile arm-letter handling in contract and backend to match post-F0 state (drift repo",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796168058,
+   "target": "WI Pace Tracker",
+   "state": "DONE",
+   "task": "tick-2026-12-01T23:33",
+   "gist": "Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wipace-v2v3-direction (PASS, hash e7065c6464048f7f, 2026-12-01) adjudicates that V2/V3 are satisfied-i",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796167031,
+   "target": "WI Pace Tracker",
+   "state": "DONE",
+   "task": "tick-2026-12-01T23:16",
+   "gist": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796164474,
+   "target": "WI Pace Tracker",
+   "state": "WAITING",
+   "task": "tick-2026-12-01T20:51",
+   "gist": "Address court REWORK ruling on case wipace-certified-scorecard-01 (case_hash e378417df00c8ec4, vote REWORK, overturn false). Read the full court ruling packet (check logs/ and any case directory under",
+   "attempts": "3/3"
+  },
+  {
+   "at": 1796162249,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-01T21:56",
+   "gist": "Add a contract-pinning test per drift report rec 5 (closes triage finding F-3): a parametrized test that asserts (a) every undeclared method+path combination returns 404, and (b) the set of declared r",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796161890,
+   "target": "Patch Watch",
+   "state": "DONE",
+   "task": "tick-2026-12-01T21:49",
+   "gist": "Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the hardening worktree (patch-watch-hardening, branch hardening @ 1f73d30) and on main (HEAD aec0f79). Prod",
+   "attempts": "0/3"
+  }
+ ]
+}

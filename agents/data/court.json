@@ -1,0 +1,284 @@
+{
+ "schema": "court.v1",
+ "sampled_at": 1796178173,
+ "bench_size": 10,
+ "quorum": 4,
+ "decision_rule": "A ruling needs quorum (4 counted ballots) and a majority of counted votes. Abstained (degenerate) and failed ballots are not counted; a failed seat is recast once. PI standing rule: if both designated veto seats vote REWORK the hearing fails regardless of majority.",
+ "live": false,
+ "status_chip": "IDLE",
+ "case": {
+  "id": "wipace-v2v3-direction",
+  "title": "Certified Governor-county scorecard: how to complete Phase 3 verification (V2/V3) when the ledgered signed canvass PDF prints no county Governor totals — choose the direction among (A) new ledgered a…",
+  "chip": "IDLE",
+  "verdict": null,
+  "live": false,
+  "started_at": 1796167488,
+  "ended_at": 1796167788,
+  "duration_s": 300,
+  "eta_at": null,
+  "tally": {
+   "pass": 3,
+   "rework": 1,
+   "abstain": 0,
+   "failed": 4,
+   "counted": 4,
+   "agreement": "3–1"
+  },
+  "stages": [
+   {
+    "name": "convene",
+    "state": "done",
+    "at": 1796167788
+   },
+   {
+    "name": "tally",
+    "state": "pending",
+    "at": null
+   },
+   {
+    "name": "opinion",
+    "state": "pending",
+    "at": null
+   },
+   {
+    "name": "docket",
+    "state": "pending",
+    "at": null
+   }
+  ]
+ },
+ "bench": [
+  {
+   "seat": "chief",
+   "role": "Chief Justice",
+   "philosophy": "institutionalist",
+   "model": "qwen3",
+   "state": "recused",
+   "vote": null,
+   "confidence": null,
+   "duration_ms": null,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": "recused"
+  },
+  {
+   "seat": "evidentiary",
+   "role": "Associate Justice (Evidentiary Gatekeeper)",
+   "philosophy": "evidence gate",
+   "model": "deepseek-v4-flash",
+   "state": "cast",
+   "vote": "PASS",
+   "confidence": 0.84,
+   "duration_ms": 110549,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  },
+  {
+   "seat": "functionalist",
+   "role": "Associate Justice (Functionalist)",
+   "philosophy": "usability",
+   "model": "gpt-oss",
+   "state": "cast",
+   "vote": "REWORK",
+   "confidence": 0.92,
+   "duration_ms": 88006,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": true,
+   "note": null,
+   "rationale": "The certified PDF lacks any Governor county totals, so V2/V3 cannot be satisfied. No evidence shows a replacement artifact exists, and OCR cannot recover missing numbers. Without a viable source, the scorecard cannot be completed; the case must be REWORKed to locate a proper certified totals document."
+  },
+  {
+   "seat": "textualist",
+   "role": "Associate Justice (Textualist)",
+   "philosophy": "rubric letter",
+   "model": "gemma",
+   "state": "cast",
+   "vote": "PASS",
+   "confidence": 1.0,
+   "duration_ms": 195980,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  },
+  {
+   "seat": "adversary",
+   "role": "Associate Justice (Adversary)",
+   "philosophy": "failure hunter",
+   "model": "qwen3-small",
+   "state": "recused",
+   "vote": null,
+   "confidence": null,
+   "duration_ms": null,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": "recused"
+  },
+  {
+   "seat": "reader",
+   "role": "Associate Justice (Plain Reader)",
+   "philosophy": "first-time reader",
+   "model": "gemma4-12b",
+   "state": "failed",
+   "vote": null,
+   "confidence": null,
+   "duration_ms": 300389,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  },
+  {
+   "seat": "risk",
+   "role": "Associate Justice (Risk)",
+   "philosophy": "You are the risk jurist",
+   "model": "claude-opus",
+   "state": "failed",
+   "vote": null,
+   "confidence": null,
+   "duration_ms": 6108,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  },
+  {
+   "seat": "sonnet",
+   "role": "Associate Justice (Pragmatist)",
+   "philosophy": "You are the pragmatist jurist",
+   "model": "claude-sonnet",
+   "state": "failed",
+   "vote": null,
+   "confidence": null,
+   "duration_ms": 6027,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  },
+  {
+   "seat": "haiku",
+   "role": "Associate Justice (Procedural Compliance)",
+   "philosophy": "You are the procedural-compliance jurist",
+   "model": "claude-haiku",
+   "state": "failed",
+   "vote": null,
+   "confidence": null,
+   "duration_ms": 6279,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  },
+  {
+   "seat": "copilot",
+   "role": "Associate Justice (Outside View)",
+   "philosophy": "You are the outside-view jurist",
+   "model": "mai-code-2",
+   "state": "cast",
+   "vote": "PASS",
+   "confidence": 0.94,
+   "duration_ms": 29763,
+   "elapsed_s": null,
+   "recast": false,
+   "dissent": false,
+   "note": null
+  }
+ ],
+ "last_verdict": {
+  "value": "PASS",
+  "at": 1796166379
+ },
+ "precedents_total": 12,
+ "precedents": [
+  {
+   "cite": "HEP-2026-001",
+   "date": "2026-11-30",
+   "title": "Hephaestus Court design brief (self-review)",
+   "ruling": "REWORK",
+   "dissent": "2"
+  },
+  {
+   "cite": "HEP-2026-002",
+   "date": "2026-11-30",
+   "title": "Patch-watch program: next route selection and build-out",
+   "ruling": "NONE",
+   "dissent": "4"
+  },
+  {
+   "cite": "HEP-2026-003",
+   "date": "2026-11-30",
+   "title": "Patch-watch program: next route selection and build-out",
+   "ruling": "NONE",
+   "dissent": "6"
+  },
+  {
+   "cite": "HEP-2026-004",
+   "date": "2026-11-30",
+   "title": "Patch-watch program: next route selection and build-out",
+   "ruling": "PASS",
+   "dissent": "2"
+  },
+  {
+   "cite": "HEP-2026-005",
+   "date": "2026-11-30",
+   "title": "Patch-watch program: next route selection and build-out",
+   "ruling": "PASS",
+   "dissent": "1"
+  },
+  {
+   "cite": "HEP-2026-006",
+   "date": "2026-12-01",
+   "title": "Patch-watch research direction: adopt Pathway 1 (Drupal dual-clock expansion + nginx2root staging) and its implementati…",
+   "ruling": "PASS",
+   "dissent": "0"
+  },
+  {
+   "cite": "HEP-2026-007",
+   "date": "2026-12-01",
+   "title": "Patch-watch Pathway 1: decide the Phase-0 decision sheet (D-V2, D-V3, D-V4, D-E2, commit, nginx staging) and dispose th…",
+   "ruling": "PASS",
+   "dissent": "1"
+  },
+  {
+   "cite": "HEP-2026-008",
+   "date": "2026-12-01",
+   "title": "OrchWeb v0.6 AI-forward pass: pre-build gate — rule the four panel questions (F1 theater neutrality, F2 artifact_viewed…",
+   "ruling": "PASS",
+   "dissent": "2"
+  },
+  {
+   "cite": "HEP-2026-009",
+   "date": "2026-12-01",
+   "title": "Study-1 protocol residuals: primary outcome (holdout vs defense vs CT), instructor-blinding posture, crossover placemen…",
+   "ruling": "PASS",
+   "dissent": "0"
+  },
+  {
+   "cite": "HEP-2026-010",
+   "date": "2026-12-01",
+   "title": "Study-1 feasibility and integrity: [file] vs n≈60, out-of-band LLM exposure, grading [file] dropout, and the §10.3 iden…",
+   "ruling": "PASS",
+   "dissent": "0"
+  },
+  {
+   "cite": "HEP-2026-011",
+   "date": "2026-12-01",
+   "title": "DRIVER charter v0.1: adopt the always-on root coordinator (Sonnet-brained, tree root over ACTIVE children) with default…",
+   "ruling": "PASS",
+   "dissent": "2"
+  },
+  {
+   "cite": "HEP-2026-012",
+   "date": "2026-12-01",
+   "title": "R2 drift remediation: D-1 arm-letter flip sequencing, pre-F0 arm-row data disposition, D-2 nonce enforcement posture, r…",
+   "ruling": "PASS",
+   "dissent": "0"
+  }
+ ]
+}
