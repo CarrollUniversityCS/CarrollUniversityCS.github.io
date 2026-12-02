@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:23:32Z",
+ "_generated": "2026-12-02T23:26:49Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1077,10 +1077,28 @@
    "updated": "2026-12-02T22:56:47Z"
   },
   {
+   "id": "heph-assignment-fidelity",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T23:26:01Z"
+  },
+  {
+   "id": "heph-corpus-spine",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T23:23:32Z"
+  },
+  {
    "id": "heph-envelope-verdicts",
    "state": "staged",
    "evidence": true,
    "updated": "2026-12-02T23:22:48Z"
+  },
+  {
+   "id": "heph-voice-first-r6",
+   "state": "staged",
+   "evidence": true,
+   "updated": "2026-12-02T23:26:36Z"
   },
   {
    "id": "pw-data-descriptor",
@@ -1094,9 +1112,9 @@
   "district_final": 0,
   "cert_pending": 0,
   "contested_or_appeal": 5,
-  "pending_total": 21,
+  "pending_total": 24,
   "pending_draft": 18,
-  "pending_staged": 2,
+  "pending_staged": 5,
   "cert_granted_waiting": 1
  }
 }
