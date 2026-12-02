@@ -451,6 +451,417 @@ function courtPage() {
   return liveBenchCard() + hero + ladder + pendCard + latest + recent + precs;
 }
 
+/* ------------------------------------------------------- court · live bench */
+/* Curved-bench hero for the Court page. Live state comes from the court.v2
+   feed (S.raw.court: `live`, `case`, per-seat `bench[]`, `quorum`,
+   `last_verdict`); seat identities from the judiciary roster (S.raw.judiciary
+   tiers/seats/finality). The docket is flat, not per-bench: District queue =
+   pending rows whose state isn't "cert-granted", Cert gate = stats.cert_pending,
+   Supreme queue = "cert-granted" rows (stats.cert_granted_waiting). "Bench" is
+   an attribute of the hearing in session; if the feed has no in-session record
+   the honest render is idle. DOM updates in place, diffed by seat id — only
+   changed seats animate. ?demo=1 (either ?demo=1#/court or #/court?demo=1)
+   drives a scripted loop over synthetic seats behind a DEMO DATA badge; demo
+   data never renders without the flag. SVG + CSS only, no libraries. */
+const LB = {
+  root: null, head: null, arcs: null, docketBox: null, ring: null, quorumLbl: null,
+  caseIdEl: null, benchEl: null, clockEl: null, gavel: null, ticker: null, announce: null,
+  track: null, banner: null, seatEls: {}, sigs: {}, demo: false, lastLive: null,
+  t0: Date.now() / 1000, fired: new Set(), interval: null, errLogged: 0,
+  sigHead: "", sigDocket: "", sigTicker: "", sigTrack: "", sigRing: "", sigAnnounce: "",
+};
+const LB_STATE_WORD = { wait: "waiting", del: "deliberating", sealed: "sealed", fail: "failed", rec: "recused", abst: "abstained", off: "" };
+const LB_FALLBACK_IDS = ["chief", "evidentiary", "functionalist", "textualist", "adversary", "reader", "nemo-ultra", "ernie", "gem-flash", "minimax", "glm5"];
+const lbDemo = () => /[?&]demo=1(?:&|$)/.test(location.search) || /[?&]demo=1(?:&|$)/.test(location.hash);
+const lbPad = n => String(n).padStart(2, "0");
+function lbClockText(s) { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), h = Math.floor(m / 60); return h ? h + ":" + lbPad(m % 60) + ":" + lbPad(s % 60) : m + ":" + lbPad(s % 60); }
+function lbSpanText(s) { s = Math.max(0, Math.round(s)); if (s < 60) return s + "s"; const m = Math.floor(s / 60); return m < 60 ? m + "m " + lbPad(s % 60) + "s" : Math.floor(m / 60) + "h " + lbPad(m % 60) + "m"; }
+const lbPersona = s => { if (/chief/i.test(String(s.id) + " " + String(s.title || ""))) return "Chief"; const m = /\(([^)]+)\)/.exec(s.title || ""); return (m && m[1]) || String(s.id || "").replace(/[-_]+/g, " "); };
+function lbMono(id) { const w = String(id).split(/[^a-z0-9]+/i).filter(Boolean); return (w.length > 1 ? w.map(x => x[0]).join("") : String(id).slice(0, 2)).toUpperCase(); }
+const lbChipId = id => String(id).replace(/^(oslit|hep|patch[-_]?watch|pw)[-_]/i, "").slice(0, 16);
+const lbReduced = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+const LB_STATE = { waiting: "wait", pending: "wait", idle: "wait", convened: "wait", queued: "wait", seated: "wait",
+  deliberating: "del", deliberation: "del", thinking: "del", running: "del", active: "del", in_session: "del", voting: "del",
+  sealed: "sealed", submitted: "sealed", voted: "sealed", filed: "sealed", done: "sealed", complete: "sealed", completed: "sealed",
+  failed: "fail", error: "fail", timeout: "fail", timed_out: "fail",
+  recused: "rec", recuse: "rec",
+  abstained: "abst", abstain: "abst" };
+function lbNormState(b) {
+  const k = String(b.state ?? b.status ?? "").toLowerCase().trim().replace(/[^a-z_]/g, "_");
+  if (LB_STATE[k]) return LB_STATE[k];
+  if (b.failed || b.error) return "fail";
+  if (b.recused) return "rec";
+  if (b.abstained) return "abst";
+  if (b.sealed_at != null || b.sealed === true) return "sealed";
+  if (b.deliberating === true) return "del";
+  return "wait";
+}
+function lbSeatElapsed(b) {
+  if (!b) return null;
+  const e = b.elapsed_s ?? b.duration_s ?? b.took_s ?? null;
+  if (Number.isFinite(+e)) return +e;
+  const st = +b.started_at || null, en = +b.sealed_at || null;
+  if (st && en) return Math.max(0, en - st);
+  return null;
+}
+function lbRoster(bench) {
+  const J = S.raw.judiciary || {}, seats = J.seats || [];
+  const tier = (J.tiers || []).find(t => String(t.name || "").toLowerCase().startsWith(bench));
+  let roster = (tier && tier.seats && tier.seats.length)
+    ? tier.seats.map(id => seats.find(s => s.id === id) || { id })
+    : seats.filter(s => String(s.bench || "").includes(bench));
+  if (!roster.length) {
+    roster = bench === "supreme"
+      ? LB_FALLBACK_IDS.slice(0, 6).concat(["risk", "sonnet", "haiku", "copilot"], LB_FALLBACK_IDS.slice(6)).slice(0, 15)
+      : LB_FALLBACK_IDS.map(id => ({ id }));
+    roster = roster.map(r => typeof r === "string" ? { id: r } : r);
+  }
+  return roster;
+}
+function lbSeat(r, b, live, now) {
+  const state = live ? (b ? lbNormState(b) : "wait") : "off";
+  const voteRaw = b ? String(b.vote ?? b.disposition ?? b.ruling ?? "").toUpperCase() : "";
+  const vote = state === "sealed" && (voteRaw === "PASS" || voteRaw === "REWORK") ? voteRaw : "";
+  let final = lbSeatElapsed(b);
+  if ((state === "sealed" || state === "fail" || state === "abst") && final == null) final = 0;
+  const start = state === "del" && b && Number.isFinite(+b.started_at) && +b.started_at > 0 ? +b.started_at : null;
+  return { id: String(r.id), persona: lbPersona(r), model: r.model || "", provider: r.provider || "", title: r.title || "",
+    mono: lbMono(r.id), state, vote, final, start, dissent: false, lift: 0, ph: 0, pop: "" };
+}
+function lbFinishSeats(seats) {
+  const pass = seats.filter(s => s.vote === "PASS").length, rework = seats.filter(s => s.vote === "REWORK").length;
+  if (pass + rework > 0 && pass !== rework) { const minor = pass < rework ? "PASS" : "REWORK"; seats.forEach(s => { if (s.vote === minor) s.dissent = true; }); }
+  seats.forEach(s => {
+    s.pop = [s.title || s.persona, [s.model, s.provider].filter(Boolean).join(" · "),
+      (LB_STATE_WORD[s.state] || "not seated") + (s.final != null && s.state !== "del" ? " · " + lbSpanText(s.final) : "")].filter(Boolean).join(" — ");
+  });
+}
+function lbLayout(seats) {
+  const n = seats.length;
+  const ci = seats.findIndex(s => /chief/i.test(s.id + " " + s.title));
+  const chief = ci >= 0 ? seats[ci] : null;
+  const rest = seats.filter((_, i) => i !== ci);
+  let rows;
+  if (n >= 13) {
+    rows = [[...rest.slice(0, 3)].reverse().concat(chief ? [chief] : [], rest.slice(3, 6)),
+            [...rest.slice(6, 10)].reverse().concat(rest.slice(10, 14))];
+  } else {
+    const half = Math.floor(rest.length / 2);
+    rows = [[...rest.slice(0, half)].reverse().concat(chief ? [chief] : [], rest.slice(half))];
+  }
+  rows = rows.map(r => r.filter(Boolean));
+  rows.flat().forEach((s, i) => { s.ph = ((i * 7) % 11) / 11; });
+  rows.forEach((row, ri) => {
+    const mid = (row.length - 1) / 2, two = rows.length === 2, maxL = two ? (ri === 0 ? 15 : 9) : 21;
+    row.forEach((s, i) => { const p = (i - mid) / Math.max(1, mid); s.lift = Math.round(maxL * p * p) + (two && ri === 1 ? 10 : 0); });
+  });
+  return rows;
+}
+function lbRuling(c, now) {
+  const cs = c.case || {};
+  if (c.live || cs.live) return null;
+  const lv = c.last_verdict || (c.public && c.public.last_disposition);
+  const at = lv ? +lv.at || Date.parse(lv.at) / 1000 : null;
+  if (!at || !(now - at < 75)) return null;
+  const raw = Array.isArray(c.bench) ? c.bench : Object.values(c.bench || {});
+  let pass = 0, rework = 0;
+  raw.forEach(b => { if (!b || typeof b !== "object") return; const v = String(b.vote ?? b.disposition ?? "").toUpperCase(); if (v === "PASS") pass++; else if (v === "REWORK") rework++; });
+  let verdict = String(lv.value || cs.verdict || "").toUpperCase();
+  if (!verdict && lv.v) verdict = String(lv.v).toUpperCase();
+  const contested = verdict === "REWORK" || (cs.chip && /cert|contest/i.test(String(cs.chip))) || cs.contested === true;
+  const tally = (pass || rework) ? ` ${pass}\u2013${rework}` : "";
+  return { at, verdict, text: contested ? "Contested \u2192 Cert pending" : `Ruled: ${verdict || "\u2014"}${tally}` };
+}
+function lbTrack(live, bench) {
+  const J = S.raw.judiciary || {}, st = J.stats || {}, ps = J.pending || [];
+  const sup = ps.filter(p => p.state === "cert-granted"), dist = ps.filter(p => p.state !== "cert-granted");
+  let cert = +st.cert_pending;
+  if (!Number.isFinite(cert)) cert = null;
+  if (!ps.length && cert == null) return null;
+  return { dist: { n: dist.length, items: dist.slice(0, 3), more: Math.max(0, dist.length - 3) },
+    cert, supreme: { n: sup.length, items: sup.slice(0, 3), more: Math.max(0, sup.length - 3) },
+    dot: live ? bench : null };
+}
+function lbFrameReal() {
+  const c = S.raw.court || {}, J = S.raw.judiciary || {}, cs = c.case || {}, now = nowS();
+  const live = !!(c.live ?? cs.live);
+  const rawBench = Array.isArray(c.bench) ? c.bench
+    : Object.entries((c.bench && typeof c.bench === "object") ? c.bench : {}).map(([id, v]) => ({ seat: id, ...(v && typeof v === "object" ? v : { state: v }) }));
+  const byId = {};
+  rawBench.forEach(b => { if (!b || typeof b !== "object") return; const id = String(b.seat ?? b.id ?? b.seat_id ?? "").toLowerCase().replace(/^seat[-_]?/, ""); if (id) byId[id] = b; });
+  let bench = String(c.bench_in_session ?? c.bench_name ?? cs.bench ?? "").toLowerCase();
+  if (bench !== "district" && bench !== "supreme") {
+    const supOnly = ["risk", "sonnet", "haiku", "copilot"];
+    bench = (+c.bench_size === 15 || Object.keys(byId).some(id => supOnly.includes(id))) ? "supreme" : "district";
+  }
+  const seats = lbRoster(bench).map(r => lbSeat(r, byId[String(r.id).toLowerCase()], live, now));
+  lbFinishSeats(seats);
+  const quorum = live ? +(c.quorum ?? cs.quorum ?? (J.finality || {}).min_cast) || null : null;
+  const stalled = live && Number.isFinite(+c.sampled_at) && now - +c.sampled_at > ((S.M && S.M.th.stalled) || 1800);
+  const expected = live ? Math.max(1, seats.filter(s => s.state !== "rec").length) : Math.max(1, seats.length);
+  const sealed = seats.filter(s => s.state === "sealed").length;
+  const resolved = seats.filter(s => ["sealed", "fail", "abst"].includes(s.state)).length;
+  const failN = seats.filter(s => s.state === "fail").length;
+  const waiting = seats.filter(s => s.state === "wait" || s.state === "del").map(s => s.persona);
+  const ruling = lbRuling(c, now);
+  let ticker, clockAt = null;
+  if (live) {
+    ticker = `${sealed} of ${expected} sealed`;
+    const extra = [];
+    if (waiting.length) extra.push("waiting on " + waiting.slice(0, 3).join(", ") + (waiting.length > 3 ? ` +${waiting.length - 3}` : ""));
+    if (failN) extra.push(`${failN} failed`);
+    if (extra.length) ticker += " · " + extra.join(" · ");
+    if (Number.isFinite(+cs.started_at)) clockAt = +cs.started_at;
+  } else if (ruling) {
+    ticker = ruling.text;
+  } else {
+    const lv = c.last_verdict || (c.public && c.public.last_disposition);
+    const v = lv ? String(lv.value || lv.v || "").toUpperCase() : "";
+    ticker = "No hearing in session" + (v && lv && +lv.at ? ` · last ruling ${v} ${ago(+lv.at)}` : "");
+  }
+  return { live, demo: false, stalled, bench, benchName: bench === "supreme" ? "Supreme bench" : "District bench",
+    caseId: cs.id || (live ? "hearing in session" : "\u2014"), quorum, seats, rows: lbLayout(seats),
+    ring: live ? { n: expected, filled: resolved, expected, sealed } : null,
+    ticker, clockAt, clockText: live ? null : "hearing idle", ruling, track: lbTrack(live, bench) };
+}
+/* scripted demo loop (~78 s): wait → deliberate (staggered) → seal, one
+   recused, one failed, one abstained, one dissent, quorum tick lights,
+   ruling banner + gavel tap, hold, ease back to idle, repeat. */
+function lbFrameDemo() {
+  const CYCLE = 78, t = ((nowS() - LB.t0) % CYCLE + CYCLE) % CYCLE, cStart = nowS() - t;
+  const roster = lbRoster("district"), N = roster.length;
+  const RECS = Math.min(10, N - 1), FAILI = Math.min(9, N - 2), ABSTI = Math.min(7, N - 3), DISSENT = 4;
+  const sealAt = i => 20 + i * 2.5, delAt = i => 6.5 + i * 1.15;
+  const live = t >= 5 && t < 66;
+  const seats = roster.map((r, i) => {
+    let state = "off", final = null, vote = "", start = null;
+    if (live) {
+      if (i === RECS) state = t >= 6 ? "rec" : "wait";
+      else if (t < delAt(i)) state = "wait";
+      else if (i === FAILI && t >= sealAt(FAILI)) state = "fail";
+      else if (i === ABSTI && t >= sealAt(ABSTI)) state = "abst";
+      else if (t >= sealAt(i)) state = "sealed";
+      else state = "del";
+      if (state === "del") start = cStart + delAt(i);
+      if (state === "sealed" || state === "fail" || state === "abst") final = Math.round(sealAt(i) - delAt(i));
+      if (state === "sealed") vote = i === DISSENT ? "REWORK" : "PASS";
+    }
+    return { id: String(r.id), persona: lbPersona(r), model: r.model || "model", provider: r.provider || "", title: r.title || "",
+      mono: lbMono(r.id), state, vote, final, start, dissent: false, lift: 0, ph: 0, pop: "" };
+  });
+  lbFinishSeats(seats);
+  const expected = Math.max(1, seats.filter(s => s.state !== "rec").length);
+  const sealed = seats.filter(s => s.state === "sealed").length;
+  const resolved = seats.filter(s => ["sealed", "fail", "abst"].includes(s.state)).length;
+  const waiting = seats.filter(s => s.state === "wait" || s.state === "del").map(s => s.persona);
+  let ticker, ruling = null;
+  if (live) {
+    ticker = `${sealed} of ${expected} sealed` + (waiting.length ? ` · waiting on ${waiting.slice(0, 3).join(", ")}${waiting.length > 3 ? " +" + (waiting.length - 3) : ""}` : "") + (seats.some(s => s.state === "fail") ? " · 1 failed" : "");
+    if (t >= sealAt(Math.max(DISSENT, ABSTI, FAILI)) + 0.6) ruling = { at: cStart + sealAt(Math.max(DISSENT, ABSTI, FAILI)) + 0.6, key: "demo-" + Math.round(cStart), text: "Ruled: PASS 7\u20131" };
+  } else if (t >= 66 && t < 71) {
+    ruling = { at: cStart + 66, key: "demo-idle-" + Math.round(cStart), text: "Ruled: PASS 7\u20131" };
+    ticker = "Ruled: PASS 7\u20131";
+  } else {
+    ticker = "No hearing in session · last ruling PASS 7\u20131 (demo)";
+  }
+  return { live, demo: true, stalled: false, bench: "district", benchName: "District bench · demo",
+    caseId: "demo-hep-2026-099", quorum: +(((S.raw.judiciary || {}).finality || {}).min_cast) || 4, seats, rows: lbLayout(seats),
+    ring: live || ruling ? { n: expected, filled: live ? resolved : expected, expected, sealed: live ? sealed : expected - 2 } : null,
+    ticker, clockAt: live ? cStart + 5 : null, clockText: live ? null : "hearing idle",
+    ruling, key: ruling ? ruling.key : null,
+    track: { dist: { n: 14, items: [{ id: "am04-ratification" }, { id: "comparator-sequencing" }, { id: "coverage-stack" }], more: 11 },
+      cert: 2, supreme: { n: 1, items: [{ id: "demo-appeal-07" }], more: 0 }, dot: live ? "district" : null } };
+}
+function lbFireOnce(key, fn) {
+  if (LB.fired.has(key)) return;
+  LB.fired.add(key);
+  if (LB.fired.size > 64) { const it = LB.fired.values(); for (let i = 0; i < 24 && it.next().value !== undefined; i++) LB.fired.delete(it.value); }
+  fn();
+}
+function liveBenchCard() {
+  return `<section class="card lb-card" id="lb-root" aria-label="Live bench">
+  <div class="card-h"><h2>Live bench</h2><span class="lb-head-r" id="lb-head-r"></span></div>
+  <div class="lb-stage" id="lb-stage">
+    <div class="lb-arcs" id="lb-arcs"></div>
+    <div class="lb-docket" id="lb-docket">
+      <svg class="lb-ring" viewBox="0 0 184 184" aria-hidden="true" id="lb-ring"></svg>
+      <div class="lb-docket-in">
+        <span class="lb-gavel" id="lb-gavel" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g class="lb-gavel-head"><rect x="4.6" y="4.8" width="8.4" height="4.6" rx="1.6"/><line x1="11.4" y1="8.6" x2="17.8" y2="15"/></g><line x1="5.5" y1="20" x2="13.5" y2="20"/></svg></span>
+        <div class="lb-bench" id="lb-bench">\u2014</div>
+        <div class="lb-docket-id mono ln" id="lb-caseid" title="">\u2014</div>
+        <div class="lb-clock" id="lb-clock">\u2014</div>
+        <div class="lb-quorum mono" id="lb-quorum"></div>
+      </div>
+    </div>
+  </div>
+  <p class="lb-ticker" id="lb-ticker"></p>
+  <p class="lb-sr" role="status" id="lb-announcer"></p>
+  <div class="lb-track" id="lb-track"></div>
+  <div class="lb-banner" id="lb-banner" aria-hidden="true"></div>
+</section>`;
+}
+function lbMount(card) {
+  LB.root = card; LB.seatEls = {};
+  LB.head = $("#lb-head-r", card); LB.arcs = $("#lb-arcs", card); LB.docketBox = $("#lb-docket", card);
+  LB.ring = $("#lb-ring", card); LB.quorumLbl = $("#lb-quorum", card);
+  LB.caseIdEl = $("#lb-caseid", card); LB.benchEl = $("#lb-bench", card); LB.clockEl = $("#lb-clock", card); LB.gavel = $("#lb-gavel", card);
+  LB.ticker = $("#lb-ticker", card); LB.announce = $("#lb-announcer", card); LB.track = $("#lb-track", card); LB.banner = $("#lb-banner", card);
+  LB.sigHead = LB.sigDocket = LB.sigTicker = LB.sigTrack = LB.sigRing = LB.sigAnnounce = "";
+  LB.arcs.dataset.sig = ""; LB.lastLive = null;
+  lbRender(lbDemo() ? lbFrameDemo() : lbFrameReal(), true);
+}
+function lbRenderSeats(frame) {
+  const sig = frame.rows.map(r => r.map(s => s.id).join(",")).join(";");
+  const rebuilt = LB.arcs.dataset.sig !== sig;
+  if (rebuilt) {
+    LB.arcs.dataset.sig = sig; LB.seatEls = {}; LB.arcs.innerHTML = "";
+    frame.rows.forEach((row, ri) => {
+      const rd = document.createElement("div");
+      rd.className = "lb-arc" + (frame.rows.length === 2 && ri === 0 ? " lb-arc-upper" : "");
+      rd.setAttribute("role", "list");
+      rd.setAttribute("aria-label", frame.rows.length === 2 ? (ri === 0 ? "Upper bench" : "Lower bench") : "Bench");
+      row.forEach(s => {
+        const el = document.createElement("div");
+        el.className = "lb-seat st-off"; el.tabIndex = 0; el.dataset.seat = s.id; el.setAttribute("role", "listitem");
+        el.innerHTML = `<span class="lb-orbit" aria-hidden="true"><i></i></span><span class="lb-token"><b class="lb-mono">${esc(s.mono)}</b><span class="lb-vote mono"></span></span><span class="lb-pname"></span><span class="lb-pmodel mono"></span><span class="lb-pstate mono"></span><span class="lb-pop"></span>`;
+        rd.appendChild(el); LB.seatEls[s.id] = el;
+      });
+      LB.arcs.appendChild(rd);
+    });
+  }
+  frame.seats.forEach(s => {
+    const el = LB.seatEls[s.id]; if (!el) return;
+    const sg = [s.state, s.vote, s.dissent ? 1 : 0, s.final == null ? "" : Math.round(s.final)].join("|");
+    if (!rebuilt && LB.sigs[s.id] === sg) return;
+    const prevState = LB.sigs[s.id] ? String(LB.sigs[s.id]).split("|")[0] : null;
+    el.style.setProperty("--lift", s.lift + "px"); el.style.setProperty("--ph", s.ph);
+    el.className = "lb-seat st-" + s.state + (s.dissent ? " lb-dissent" : "");
+    $(".lb-vote", el).textContent = s.vote;
+    $(".lb-pname", el).textContent = s.persona;
+    $(".lb-pmodel", el).textContent = s.model;
+    const st = $(".lb-pstate", el);
+    st.textContent = (LB_STATE_WORD[s.state] || "") + (s.final != null && s.state !== "del" ? " " + lbSpanText(s.final) : "");
+    if (s.state === "del" && s.start) { st.dataset.lbAt = s.start; st.dataset.lbFmt = "long"; st.textContent = "deliberating " + lbClockText(nowS() - s.start); }
+    else delete st.dataset.lbAt;
+    $(".lb-pop", el).textContent = s.pop;
+    el.setAttribute("aria-label", `${s.persona}${s.model ? " (" + s.model + ")" : ""}: ${LB_STATE_WORD[s.state] || "not seated"}${s.final != null ? ", " + lbSpanText(s.final) : ""}. ${s.pop}`);
+    if (s.state === "sealed" && prevState && prevState !== "sealed" && !lbReduced()) {
+      el.classList.add("lb-stamp"); setTimeout(() => el.classList.remove("lb-stamp"), 750);
+    }
+    LB.sigs[s.id] = sg;
+  });
+}
+function lbRingSvg(svg, ring, quorum) {
+  const n = Math.max(1, ring.n), r = 82, cx = 92;
+  const seg = 360 / n, gap = Math.min(4, seg * 0.3);
+  const pt = (deg, rr) => { const a = (deg - 90) * Math.PI / 180; return [cx + rr * Math.cos(a), cx + rr * Math.sin(a)]; };
+  const arc = (a0, a1) => { const [x0, y0] = pt(a0, r), [x1, y1] = pt(a1, r); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  let h = "";
+  for (let i = 0; i < n; i++) h += `<path d="${arc(i * seg + gap / 2, (i + 1) * seg - gap / 2)}" class="lb-seg${i < ring.filled ? " on" : ""}"/>`;
+  let lit = false;
+  if (quorum != null && quorum <= n) {
+    const qa = (quorum / n) * 360, [x0, y0] = pt(qa, r - 8), [x1, y1] = pt(qa, r + 8);
+    lit = ring.filled >= quorum;
+    h += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" class="lb-qtick${lit ? " lit" : ""}"/>`;
+  }
+  svg.innerHTML = h;
+  return { lit };
+}
+function lbRenderDocket(frame) {
+  const sg = [frame.benchName, frame.caseId, frame.ring ? frame.ring.filled + "/" + frame.ring.n : "", frame.quorum ?? "", frame.ruling ? 1 : 0, frame.clockAt ? Math.round(frame.clockAt) : "", frame.clockText || "", frame.stalled ? 1 : 0].join("|");
+  if (sg === LB.sigDocket) return; LB.sigDocket = sg;
+  LB.caseIdEl.textContent = frame.caseId; LB.caseIdEl.title = frame.caseId;
+  LB.benchEl.textContent = frame.benchName;
+  LB.clockEl.classList.toggle("muted", frame.clockAt == null);
+  if (frame.clockAt != null) {
+    LB.clockEl.dataset.lbAt = frame.clockAt; LB.clockEl.dataset.lbFmt = "long";
+    LB.clockEl.textContent = lbClockText(nowS() - frame.clockAt);
+  } else { delete LB.clockEl.dataset.lbAt; LB.clockEl.textContent = frame.clockText || "\u2014"; }
+  const rsig = frame.ring ? frame.ring.filled + "/" + frame.ring.n + "/" + (frame.quorum ?? "") : "off" + (frame.ruling ? 1 : 0);
+  if (rsig !== LB.sigRing) {
+    LB.sigRing = rsig;
+    if (frame.ring) { lbRingSvg(LB.ring, frame.ring, frame.quorum); LB.quorumLbl.textContent = frame.quorum != null ? `quorum ${frame.quorum}` : ""; LB.quorumLbl.classList.toggle("lit", frame.quorum != null && frame.ring.filled >= frame.quorum); }
+    else { LB.ring.innerHTML = ""; LB.quorumLbl.textContent = ""; LB.quorumLbl.classList.remove("lit"); }
+  }
+}
+function lbRenderTicker(frame) {
+  const sg = frame.ticker + "|" + (frame.clockAt ? Math.round(frame.clockAt) : "");
+  if (sg === LB.sigTicker) return; LB.sigTicker = sg;
+  LB.ticker.innerHTML = esc(frame.ticker) + (frame.clockAt != null ? ` · <span class="mono lb-elapsed" data-lb-at="${frame.clockAt}" data-lb-fmt="span" aria-hidden="true"></span>` : "");
+  const aSig = frame.live ? (frame.ring ? frame.ring.sealed + "/" + frame.ring.expected : "") : "idle";
+  if (aSig !== LB.sigAnnounce) { LB.sigAnnounce = aSig; LB.announce.textContent = frame.live && frame.ring ? `${frame.ring.sealed} of ${frame.ring.expected} ballots sealed` : "No hearing in session"; }
+}
+function lbRenderTrack(frame) {
+  const tk = frame.track;
+  const sg = tk ? JSON.stringify([tk.dist.n, tk.supreme.n, tk.cert, tk.dot]) : "none";
+  if (sg === LB.sigTrack) return; LB.sigTrack = sg;
+  if (!tk) { LB.track.innerHTML = `<p class="lb-lane-note">Docket queue not recorded.</p>`; return; }
+  const lane = (label, n, items, o) => `<div class="lb-lane${o && o.cls ? " " + o.cls : ""}"><div class="lb-lane-top"><span class="lb-lane-lbl">${label}</span><b class="lb-lane-n num">${n}</b>${o && o.dot ? '<span class="lb-session-dot" title="bench in session"></span>' : ""}</div><div class="lb-chips">${(items || []).map(it => `<span class="lb-chip mono${o && o.hotId === it.id ? " lb-hot" : ""}" title="${esc(it.id)}">${esc(lbChipId(it.id))}</span>`).join("")}${o && o.more ? `<span class="lb-chip lb-more">+${o.more}</span>` : ""}${o && o.note ? `<span class="lb-lane-note">${o.note}</span>` : ""}</div></div>`;
+  LB.track.innerHTML =
+    lane("District pending", tk.dist.n, tk.dist.items, { dot: tk.dot === "district", more: tk.dist.more })
+    + '<span class="lb-arr" aria-hidden="true">\u2192</span>'
+    + lane("Cert gate", tk.cert == null ? "\u2014" : tk.cert, [], { note: "human gate" + (tk.supreme.n ? ` · ${tk.supreme.n} granted` : "") })
+    + '<span class="lb-arr" aria-hidden="true">\u2192</span>'
+    + lane("Supreme queue", tk.supreme.n, tk.supreme.items, { dot: tk.dot === "supreme", more: tk.supreme.more });
+}
+function lbRenderHead(frame) {
+  const sg = (frame.live ? "1" : "0") + (frame.demo ? "d" : "") + (frame.stalled ? "s" : "") + (frame.ruling ? "r" : "");
+  if (sg === LB.sigHead) return; LB.sigHead = sg;
+  LB.head.innerHTML = (frame.demo ? `<span class="lb-demo-badge" title="Scripted loop — not the real court feed.">DEMO DATA</span>` : "")
+    + (frame.stalled ? `<span class="lb-stall-badge">stalled</span>` : "")
+    + (frame.live ? PILL("run", "In session") : frame.ruling ? PILL("done", "Ruled") : PILL("idle", "Idle"));
+}
+function lbRender(frame, force) {
+  const card = LB.root;
+  card.classList.toggle("lb-idle", !frame.live && !frame.ruling);
+  card.classList.toggle("lb-stalled", !!frame.stalled);
+  if (LB.lastLive !== null && LB.lastLive && !frame.live && frame.ruling && frame.ruling.key == null) frame.ruling.key = "r" + frame.ruling.at;
+  LB.lastLive = frame.live;
+  lbRenderHead(frame); lbRenderSeats(frame); lbRenderDocket(frame); lbRenderTicker(frame); lbRenderTrack(frame);
+  if (frame.ruling) {
+    lbFireOnce(frame.ruling.key || "r" + frame.ruling.at, () => {
+      LB.banner.textContent = frame.ruling.text;
+      LB.banner.classList.add("show"); LB.banner.setAttribute("aria-hidden", "false");
+      if (frame.ring && frame.ring.filled >= frame.ring.expected) LB.docketBox.classList.add("lb-flash");
+      LB.gavel.classList.add("lb-tap");
+      setTimeout(() => LB.gavel.classList.remove("lb-tap"), 700);
+      setTimeout(() => LB.docketBox.classList.remove("lb-flash"), 1700);
+    });
+  } else if (LB.banner.classList.contains("show")) {
+    LB.banner.classList.remove("show"); LB.banner.setAttribute("aria-hidden", "true");
+  }
+}
+function lbTickClocks() {
+  if (!LB.root) return;
+  const now = nowS();
+  $$("[data-lb-at]", LB.root).forEach(el => {
+    const txt = el.dataset.lbFmt === "span" ? lbSpanText(now - +el.dataset.lbAt) : lbClockText(now - +el.dataset.lbAt);
+    if (el.textContent !== txt) el.textContent = txt;
+  });
+}
+function lbStart() {
+  if (LB.interval) return;
+  document.addEventListener("visibilitychange", () => { if (LB.root) LB.root.classList.toggle("lb-paused", document.hidden); });
+  LB.interval = setInterval(() => {
+    try {
+      const card = document.getElementById("lb-root");
+      if (card && card !== LB.root) lbMount(card);
+      else if (!card) LB.root = null;
+      if (!LB.root || !document.contains(LB.root)) return;
+      if (document.hidden) return;
+      const demo = lbDemo();
+      if (demo !== LB.demo) {
+        LB.demo = demo; LB.sigs = {}; LB.arcs.dataset.sig = "";
+        LB.sigHead = LB.sigDocket = LB.sigTicker = LB.sigTrack = LB.sigRing = LB.sigAnnounce = "";
+      }
+      lbRender(demo ? lbFrameDemo() : lbFrameReal());
+      lbTickClocks();
+    } catch (e) { if (window.console && !LB.errLogged) { LB.errLogged = 1; console.error("court live-bench:", e); } }
+  }, 1000);
+}
+document.addEventListener("DOMContentLoaded", lbStart);
+
 /* ------------------------------------------------------------------ activity */
 const PENDST = { drafted: ["wait", "Drafted"], staged: ["idle", "Staged"], ready: ["run", "Ready"], queued: ["wait", "Queued"], held: ["stall", "Held"], blocked: ["stall", "Blocked"], "cert-granted": ["run", "Cert granted"] };
 function pendingCard() {
