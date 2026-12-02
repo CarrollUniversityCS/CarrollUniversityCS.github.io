@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796223402,
+ "sampled_at": 1796223585,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "model ?",
    "start": 1796222716,
    "duration_s": 0,
-   "last_activity_age_s": 685,
+   "last_activity_age_s": 869,
    "stale": false,
    "usage": "no usage yet",
    "gist": "starting…"
@@ -21,7 +21,7 @@
    "model_chip": "haiku",
    "start": 1796222653,
    "duration_s": 18,
-   "last_activity_age_s": 730,
+   "last_activity_age_s": 914,
    "stale": false,
    "usage": "3.7k out · 38.1k in · $0.01",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796222637,
    "duration_s": 16,
-   "last_activity_age_s": 749,
+   "last_activity_age_s": 933,
    "stale": false,
    "usage": "2.4k out · 38.1k in · $0.17",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "opus",
    "start": 1796222602,
    "duration_s": 34,
-   "last_activity_age_s": 766,
+   "last_activity_age_s": 950,
    "stale": false,
    "usage": "3.5k out · 38.1k in · $0.37",
    "gist": "final reply sent"
@@ -86,7 +86,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796222716,
-   "last_event_at": 1796222717,
+   "last_event_at": 1796222716,
    "duration_s": null,
    "in_progress": false,
    "outcome": "unknown",
@@ -127,7 +127,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796222653,
-   "last_event_at": 1796222672,
+   "last_event_at": 1796222671,
    "duration_s": 18,
    "in_progress": false,
    "outcome": "completed",
@@ -164,7 +164,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796222637,
-   "last_event_at": 1796222653,
+   "last_event_at": 1796222652,
    "duration_s": 16,
    "in_progress": false,
    "outcome": "completed",
@@ -201,7 +201,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796222602,
-   "last_event_at": 1796222636,
+   "last_event_at": 1796222635,
    "duration_s": 34,
    "in_progress": false,
    "outcome": "completed",
