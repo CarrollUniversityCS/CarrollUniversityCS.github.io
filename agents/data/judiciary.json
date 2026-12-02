@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:26:49Z",
+ "_generated": "2026-12-02T23:29:56Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -969,16 +969,34 @@
    "updated": "2026-12-02T18:11:33Z"
   },
   {
+   "id": "heph-corpus-spine",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T23:29:33Z"
+  },
+  {
    "id": "heph-disclosure-instrument",
    "state": "drafted",
    "evidence": true,
    "updated": "2026-12-02T22:47:21Z"
   },
   {
+   "id": "heph-envelope-verdicts",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T23:28:44Z"
+  },
+  {
    "id": "heph-holdout-outcome",
    "state": "drafted",
    "evidence": true,
    "updated": "2026-12-02T22:51:40Z"
+  },
+  {
+   "id": "heph-voice-first-r6",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-02T23:28:48Z"
   },
   {
    "id": "oslit-am04-ratification",
@@ -1083,22 +1101,22 @@
    "updated": "2026-12-02T23:26:01Z"
   },
   {
-   "id": "heph-corpus-spine",
+   "id": "heph-blind-ops-ledger",
    "state": "staged",
    "evidence": true,
-   "updated": "2026-12-02T23:23:32Z"
+   "updated": "2026-12-02T23:27:00Z"
   },
   {
-   "id": "heph-envelope-verdicts",
+   "id": "heph-fidelity-assurance",
    "state": "staged",
    "evidence": true,
-   "updated": "2026-12-02T23:22:48Z"
+   "updated": "2026-12-02T23:27:02Z"
   },
   {
-   "id": "heph-voice-first-r6",
+   "id": "heph-silent-mutation-grammar",
    "state": "staged",
    "evidence": true,
-   "updated": "2026-12-02T23:26:36Z"
+   "updated": "2026-12-02T23:28:54Z"
   },
   {
    "id": "pw-data-descriptor",
@@ -1112,8 +1130,8 @@
   "district_final": 0,
   "cert_pending": 0,
   "contested_or_appeal": 5,
-  "pending_total": 24,
-  "pending_draft": 18,
+  "pending_total": 27,
+  "pending_draft": 21,
   "pending_staged": 5,
   "cert_granted_waiting": 1
  }
