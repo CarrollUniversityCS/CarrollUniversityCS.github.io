@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796226836,
+ "sampled_at": 1796227021,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "wipace-muni-house-rows",
-  "title": "Certified scorecard scope: disposition of the house ([file]) and municipality actuals rows the certified 2026 artifacts cannot supply — (A) permanently amend the plan to county-level-only actuals via…",
+  "id": "oslit-repair-wave",
+  "title": "Stage-1 repair wave under the frozen v1.4 protocol: which repair-scope is admissible — (A) G0.3-A IEEE scope matching ACM's executed semantics (c1+c2 same-field only), (B) G0.3-B the 4-way c1..c4 uni…",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796226585,
+  "started_at": 1796227012,
   "ended_at": null,
-  "eta_at": 1796226669,
+  "eta_at": 1796227211,
   "stages": [
    {
     "name": "convene",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796226580
+  "at": 1796227007
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "wipace-muni-house-rows",
-   "title": "Certified scorecard scope: disposition of the house ([file]) and municipality actuals rows the certified 2026 artifacts cannot supply — (A) permanently amend the plan to county-level-only actuals via…",
+   "docket": "oslit-repair-wave",
+   "title": "Stage-1 repair wave under the frozen v1.4 protocol: which repair-scope is admissible — (A) G0.3-A IEEE scope matching ACM's executed semantics (c1+c2 same-field only), (B) G0.3-B the 4-way c1..c4 uni…",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796226585,
+   "date_at": 1796227012,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796226580
+   "at": 1796227007
   }
  }
 }
