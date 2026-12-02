@@ -1,21 +1,21 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796251843,
+ "sampled_at": 1796252042,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796251842,
+ "last_activity_at": 1796252037,
  "interactive_running": 12,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 70,
+   "sessions": 67,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796251842,
+   "last_activity_at": 1796252037,
    "active_sessions": 12,
-   "msgs": 3111,
-   "tools": 1647,
+   "msgs": 3082,
+   "tools": 1620,
    "active": true
   },
   {
@@ -58,12 +58,12 @@
    "src": "hermes",
    "profile": "patch-watch-agent",
    "label": "patch-watch-agent",
-   "sessions": 5,
+   "sessions": 4,
    "first_started_at": 1796050519,
    "last_activity_at": 1796235401,
    "active_sessions": 0,
-   "msgs": 312,
-   "tools": 166,
+   "msgs": 289,
+   "tools": 154,
    "active": false
   },
   {
