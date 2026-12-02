@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-02T23:52:36Z",
+ "_generated": "2026-12-02T23:55:46Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -978,7 +978,7 @@
    "id": "heph-blind-ops-ledger",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:37:41Z"
+   "updated": "2026-12-02T23:54:31Z"
   },
   {
    "id": "heph-corpus-spine",
@@ -1014,7 +1014,7 @@
    "id": "heph-holdout-outcome",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T22:51:40Z"
+   "updated": "2026-12-02T23:54:20Z"
   },
   {
    "id": "heph-silent-mutation-grammar",
@@ -1032,7 +1032,7 @@
    "id": "heph-voice-first-r6",
    "state": "drafted",
    "evidence": true,
-   "updated": "2026-12-02T23:31:28Z"
+   "updated": "2026-12-02T23:54:42Z"
   },
   {
    "id": "oslit-am04-ratification",

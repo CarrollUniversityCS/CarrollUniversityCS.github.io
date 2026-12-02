@@ -340,14 +340,14 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
 .lb-lane{display:flex;flex-direction:column;gap:3px;flex:1 1 210px;min-width:0;padding:6px 10px;border-radius:10px;border:1px solid transparent;cursor:default}
 .lb-lane.lb-clickable{cursor:pointer}
 .lb-lane.lb-clickable:hover{background:var(--lb-chip-bg);border-color:var(--lb-line)}
-.lb-lane-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.lb-lane-top{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
 .lb-lane-lbl{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--lb-ink3);white-space:nowrap}
 .lb-lane-n{font-family:var(--mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:var(--lb-ink);line-height:1.1}
 .lb-lane-sub{font-family:var(--mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:8.5px;color:var(--lb-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-lane.lb-cert{flex:0 1 150px}
 .lb-session-dot{width:8px;height:8px;border-radius:50%;background:#4f46e5;margin-left:2px;animation:lb-blink 1.2s ease-in-out infinite}
 .lb-arr{align-self:center;color:var(--lb-ink3);font-size:14px}
-.lb-chips{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;min-width:0}
+.lb-chips{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;min-width:0;flex:1 1 0}
 .lb-chip{flex:0 1 auto;min-width:0;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;border:1px solid var(--lb-line);
   border-radius:6px;padding:1px 6px;background:var(--lb-chip-bg);color:var(--lb-ink2)}
 button.lb-chip{font:inherit;cursor:pointer;text-decoration:underline dotted}
