@@ -1,30 +1,30 @@
 {
  "schema": "worklog.v1",
- "sampled_at": 1796180448,
+ "sampled_at": 1796180632,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run c0cf9220",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796180309,
-   "duration_s": 139,
-   "last_activity_age_s": 0,
+   "duration_s": 0,
+   "last_activity_age_s": 323,
    "stale": false,
    "usage": "0 out · 0 in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
    "name": "one-shot run 13c1b3e0",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796180306,
-   "duration_s": 141,
-   "last_activity_age_s": 0,
+   "duration_s": 0,
+   "last_activity_age_s": 325,
    "stale": false,
    "usage": "0 out · 0 in",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-2",
@@ -33,7 +33,7 @@
    "model_chip": "model ?",
    "start": 1796179375,
    "duration_s": 0,
-   "last_activity_age_s": 1072,
+   "last_activity_age_s": 1256,
    "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796179371,
    "duration_s": 2,
-   "last_activity_age_s": 1075,
+   "last_activity_age_s": 1259,
    "stale": false,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
