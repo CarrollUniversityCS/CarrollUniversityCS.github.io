@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796184869,
+ "sampled_at": 1796185054,
  "counts": {
   "RUNNING": 2,
   "WAITING": 2,
@@ -16,10 +16,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "starting new turn",
-   "last_activity_at": 1796184836,
-   "last_activity_age_s": 33,
-   "calls": 16
+   "gist": "receiving stream response",
+   "last_activity_at": 1796185025,
+   "last_activity_age_s": 29,
+   "calls": 22
   },
   {
    "id": "driver",
@@ -30,9 +30,9 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796184860,
-   "last_activity_age_s": 9,
-   "last_tick_at": 1796184124,
+   "last_activity_at": 1796185051,
+   "last_activity_age_s": 2,
+   "last_tick_at": 1796185020,
    "children_supervised": 2
   },
   {
@@ -45,10 +45,10 @@
    "stale": false,
    "waiting_on_pi": true,
    "substate": "no report received",
-   "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 21 more task(s) open; last report 3.1h ago: outcome missing_report (no summary text)",
-   "open_tasks": 22,
+   "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 22 more task(s) open; last report 3.1h ago: outcome missing_report (no summary text)",
+   "open_tasks": 23,
    "last_activity_at": 1796183681,
-   "last_activity_age_s": 1188
+   "last_activity_age_s": 1373
   },
   {
    "id": "child:patch-watch-agent",
@@ -63,7 +63,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 2.5h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 8559
+   "last_activity_age_s": 8744
   },
   {
    "id": "child:wi-pace-tracker",
@@ -78,7 +78,7 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 5.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 16811
+   "last_activity_age_s": 16996
   },
   {
    "id": "proj:cmp114",
@@ -114,7 +114,7 @@
    "waiting_on_pi": false,
    "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 4440
+   "last_activity_age_s": 4624
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 133590
+   "last_activity_age_s": 133775
   },
   {
    "id": "proj:research",
@@ -159,6 +159,30 @@
   "chip": "IDLE"
  },
  "dispatch": [
+  {
+   "at": 1796185020,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-02T04:07",
+   "gist": "Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirmed HEAD is ahead of f1ff65c (currently 5d12e38), satisfying the STEP-0 stop condition 'sibling alrea",
+   "attempts": "0/3"
+  },
+  {
+   "at": 1796184424,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
+  {
+   "at": 1796184424,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null
+  },
   {
    "at": 1796183981,
    "target": "Orchestration",
@@ -238,22 +262,6 @@
    "task": "HEPH BATCH 2 (D05+D06)",
    "gist": "Execute the canonical HEPH BATCH 2 D05+D06 backlog item exactly as directed by the PI board and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3), beginning with the backlog's HEAD an",
    "attempts": "0/3"
-  },
-  {
-   "at": 1796180630,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
-  },
-  {
-   "at": 1796180630,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null
   },
   {
    "at": 1796178466,
@@ -341,14 +349,6 @@
    "state": "DONE",
    "task": "tick-2026-12-01T23:33",
    "gist": "Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wipace-v2v3-direction (PASS, hash e7065c6464048f7f, 2026-12-01) adjudicates that V2/V3 are satisfied-i",
-   "attempts": "0/3"
-  },
-  {
-   "at": 1796167031,
-   "target": "WI Pace Tracker",
-   "state": "DONE",
-   "task": "tick-2026-12-01T23:16",
-   "gist": "[withheld]",
    "attempts": "0/3"
   }
  ]
