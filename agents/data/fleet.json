@@ -1,11 +1,11 @@
 {
  "schema": "fleet.v1",
- "sampled_at": 1796184501,
+ "sampled_at": 1796184685,
  "counts": {
-  "RUNNING": 2,
+  "IDLE": 6,
+  "RUNNING": 1,
   "WAITING": 2,
-  "STALLED": 2,
-  "IDLE": 5
+  "STALLED": 2
  },
  "agents": [
   {
@@ -13,13 +13,13 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "RUNNING",
+   "status": "IDLE",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "receiving stream response",
-   "last_activity_at": 1796184466,
-   "last_activity_age_s": 35,
-   "calls": 26
+   "gist": "Walk through Claude Code login",
+   "last_activity_at": 1796184568,
+   "last_activity_age_s": 117,
+   "calls": 16
   },
   {
    "id": "driver",
@@ -30,8 +30,8 @@
    "stale": false,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796184483,
-   "last_activity_age_s": 18,
+   "last_activity_at": 1796184672,
+   "last_activity_age_s": 14,
    "last_tick_at": 1796184124,
    "children_supervised": 2
   },
@@ -48,7 +48,7 @@
    "gist": "running now “Close out the remaining HEPH BATCH 2 backlog item (D05+D06) per its own STEP-0 stop condition. HEAD ” (attempt 0/3, accepted); 21 more task(s) open; last report 3.0h ago: outcome missing_report (no summary text)",
    "open_tasks": 22,
    "last_activity_at": 1796183681,
-   "last_activity_age_s": 820
+   "last_activity_age_s": 1004
   },
   {
    "id": "child:patch-watch-agent",
@@ -63,7 +63,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 2.4h ago: outcome missing_report (no summary text)",
    "open_tasks": 3,
    "last_activity_at": 1796176310,
-   "last_activity_age_s": 8191
+   "last_activity_age_s": 8375
   },
   {
    "id": "child:wi-pace-tracker",
@@ -78,7 +78,7 @@
    "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 5.6h ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 16443
+   "last_activity_age_s": 16627
   },
   {
    "id": "proj:cmp114",
@@ -114,7 +114,7 @@
    "waiting_on_pi": false,
    "gist": "stalled? · session open",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 4071
+   "last_activity_age_s": 4256
   },
   {
    "id": "proj:listing-audit",
@@ -126,7 +126,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 133222
+   "last_activity_age_s": 133406
   },
   {
    "id": "proj:research",
