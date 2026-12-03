@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796304116,
+ "sampled_at": 1796304302,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1796278711,
