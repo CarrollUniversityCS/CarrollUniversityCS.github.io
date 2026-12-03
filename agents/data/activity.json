@@ -1,22 +1,46 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796330786,
+ "sampled_at": 1796341592,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796330755,
+ "last_activity_at": 1796341590,
  "interactive_running": 1,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 44,
+   "sessions": 24,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796330755,
+   "last_activity_at": 1796341590,
    "active_sessions": 1,
-   "msgs": 2290,
-   "tools": 1167,
+   "msgs": 1222,
+   "tools": 580,
    "active": true
+  },
+  {
+   "src": "hermes",
+   "profile": "hermes",
+   "label": "home",
+   "sessions": 2,
+   "first_started_at": 1796310017,
+   "last_activity_at": 1796340271,
+   "active_sessions": 0,
+   "msgs": 143,
+   "tools": 72,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "workspace",
+   "sessions": 5,
+   "first_started_at": null,
+   "last_activity_at": 1796337374,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
   },
   {
    "src": "hermes",
@@ -28,18 +52,6 @@
    "active_sessions": 0,
    "msgs": 251,
    "tools": 122,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "workspace",
-   "sessions": 2,
-   "first_started_at": null,
-   "last_activity_at": 1796319995,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
    "active": false
   },
   {
@@ -79,22 +91,10 @@
    "active": false
   },
   {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "home",
-   "sessions": 2,
-   "first_started_at": 1796252415,
-   "last_activity_at": 1796311248,
-   "active_sessions": 0,
-   "msgs": 94,
-   "tools": 49,
-   "active": false
-  },
-  {
    "src": "claude",
    "profile": null,
    "label": "scripts-fleet-dash",
-   "sessions": 2,
+   "sessions": 1,
    "first_started_at": null,
    "last_activity_at": 1796308123,
    "active_sessions": 0,

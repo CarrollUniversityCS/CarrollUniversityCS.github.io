@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796330787,
+ "sampled_at": 1796341592,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,18 +10,18 @@
   }
  },
  "counts": {
-  "RUNNING": 2,
+  "RUNNING": 1,
+  "STALLED": 2,
   "WAITING": 2,
-  "STALLED": 1,
   "IDLE": 6
  },
  "summary": {
-  "running": 2,
+  "running": 1,
   "waiting": 1,
   "idle": 6,
   "stalled": 2,
   "missing_report": 3,
-  "unknown": 0
+  "unknown": 1
  },
  "agents": [
   {
@@ -32,10 +32,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "starting new turn",
-   "last_activity_at": 1796330756,
-   "last_activity_age_s": 31,
-   "calls": 25,
+   "gist": "receiving stream response",
+   "last_activity_at": 1796341590,
+   "last_activity_age_s": 2,
+   "calls": 20,
    "agent_state": "running",
    "freshness": "current",
    "stalled": false,
@@ -52,16 +52,16 @@
    "display": "Fleet Driver",
    "kind": "driver",
    "role": "assigns tasks, supervises active children, escalates to the PI",
-   "status": "RUNNING",
-   "stale": false,
+   "status": "STALLED",
+   "stale": true,
    "waiting_on_pi": true,
    "gist": "latest tick decision: accept",
    "last_activity_at": 1796330208,
-   "last_activity_age_s": 579,
-   "last_tick_at": 1796330736,
+   "last_activity_age_s": 11384,
+   "last_tick_at": 1796341473,
    "children_supervised": 2,
-   "agent_state": "running",
-   "freshness": "delayed",
+   "agent_state": "unknown",
+   "freshness": "stale",
    "stalled": false,
    "parent": "default",
    "report": {
@@ -78,15 +78,15 @@
    "project": "hephaestus",
    "role": "driver-managed active project",
    "status": "WAITING",
-   "stale": false,
+   "stale": true,
    "waiting_on_pi": true,
    "substate": "no report received",
-   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 26 more task(s) open; last report 9m ago: outcome missing_report (no summary text)",
+   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 26 more task(s) open; last report 3.2h ago: outcome missing_report (no summary text)",
    "open_tasks": 27,
    "last_activity_at": 1796330317,
-   "last_activity_age_s": 470,
+   "last_activity_age_s": 11275,
    "agent_state": "waiting",
-   "freshness": "delayed",
+   "freshness": "stale",
    "stalled": false,
    "parent": "driver",
    "project_id": "hephaestus",
@@ -107,10 +107,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Verify the four D09-A court preconditions for the Dec-5 landing window (case pw-dec5-landing-window,” (attempt 0/3, accepted); 4 more task(s) open; last report 5.2h ago: outcome missing_report (no summary text)",
-   "open_tasks": 5,
-   "last_activity_at": 1796312223,
-   "last_activity_age_s": 18564,
+   "gist": "[withheld]",
+   "open_tasks": 6,
+   "last_activity_at": 1796332105,
+   "last_activity_age_s": 9487,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -118,7 +118,7 @@
    "project_id": "patch-watch",
    "report": {
     "state": "missing",
-    "at": 1796311933,
+    "at": 1796331979,
     "summary_present": false,
     "outcome": "missing_report"
    }
@@ -133,10 +133,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 1.9d ago: outcome missing_report (no summary text)",
+   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 2.1d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796164474,
-   "last_activity_age_s": 166313,
+   "last_activity_age_s": 177118,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -203,7 +203,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 150357,
+   "last_activity_age_s": 161163,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -225,7 +225,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 279508,
+   "last_activity_age_s": 290313,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -284,6 +284,43 @@
  ],
  "projects": [
   {
+   "id": "patch-watch",
+   "name": "Patch Watch",
+   "kind": "active",
+   "workstream": "Patch Watch",
+   "agent_id": "child:patch-watch-agent",
+   "objective": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "latest_update": {
+    "at": 1796332105,
+    "state": "WAITING",
+    "text": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+    "run_id": "task:patch-watch-agent-backlog-report-fix"
+   },
+   "deliverable": null,
+   "deliverable_state": "not_produced",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [
+    {
+     "kind": "stalled",
+     "text": "Stalled: no progress event in over 30 min"
+    },
+    {
+     "kind": "report_missing",
+     "text": "Expected report not received"
+    }
+   ],
+   "last_progress_at": 1796331805,
+   "open_tasks": 6,
+   "report_state": "missing",
+   "agent_state": "unknown",
+   "stalled": true,
+   "freshness": "stale",
+   "last_event_at": 1796332105
+  },
+  {
    "id": "hephaestus",
    "name": "Hephaestus",
    "kind": "active",
@@ -317,45 +354,8 @@
    "report_state": "missing",
    "agent_state": "waiting",
    "stalled": false,
-   "freshness": "delayed",
-   "last_event_at": 1796330317
-  },
-  {
-   "id": "patch-watch",
-   "name": "Patch Watch",
-   "kind": "active",
-   "workstream": "Patch Watch",
-   "agent_id": "child:patch-watch-agent",
-   "objective": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "latest_update": {
-    "at": 1796312223,
-    "state": "WAITING",
-    "text": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-    "run_id": "task:patch-watch-agent-backlog-report-fix"
-   },
-   "deliverable": null,
-   "deliverable_state": "not_produced",
-   "evaluation": {
-    "state": "not_evaluated",
-    "court_ref": null
-   },
-   "blockers": [
-    {
-     "kind": "stalled",
-     "text": "Stalled: no progress event in over 30 min"
-    },
-    {
-     "kind": "report_missing",
-     "text": "Expected report not received"
-    }
-   ],
-   "last_progress_at": 1796310208,
-   "open_tasks": 5,
-   "report_state": "missing",
-   "agent_state": "unknown",
-   "stalled": true,
    "freshness": "stale",
-   "last_event_at": 1796312223
+   "last_event_at": 1796330317
   },
   {
    "id": "wi-pace-tracker",
@@ -530,16 +530,16 @@
  ],
  "court_branch": {
   "status": "IDLE",
-  "case_id": "oslit-cutoff-rule-20261203",
+  "case_id": "oslit-ieee-c6-interface",
   "chip": "OPINION"
  },
  "dispatch": [
   {
-   "at": 1796330755,
+   "at": 1796341590,
    "target": "Hermes · hermes",
    "state": "RUNNING",
    "task": null,
-   "gist": "interactive hermes session · 44 in last 24 h · 2290 msgs · 1167 tool calls",
+   "gist": "interactive hermes session · 24 in last 24 h · 1222 msgs · 580 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -547,7 +547,7 @@
    "run_id": null
   },
   {
-   "at": 1796330711,
+   "at": 1796341410,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -559,7 +559,7 @@
    "run_id": null
   },
   {
-   "at": 1796330711,
+   "at": 1796341410,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -569,6 +569,150 @@
    "meaningful": false,
    "project_id": "patch-watch",
    "run_id": null
+  },
+  {
+   "at": 1796341086,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796341086,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
+   "at": 1796340733,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796340733,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
+   "at": 1796340322,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796340322,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
+   "at": 1796340271,
+   "target": "Hermes · home",
+   "state": "DONE",
+   "task": null,
+   "gist": "interactive hermes session · 2 in last 24 h · 143 msgs · 72 tool calls",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796339933,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796339933,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
+   "at": 1796337374,
+   "target": "Claude · workspace",
+   "state": "DONE",
+   "task": null,
+   "gist": "interactive claude session · 5 in last 24 h",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796332105,
+   "target": "Patch Watch",
+   "state": "WAITING",
+   "task": "patch-watch-agent-backlog-report-fix",
+   "gist": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "attempts": "8/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "patch-watch",
+   "run_id": "task:patch-watch-agent-backlog-report-fix"
+  },
+  {
+   "at": 1796331805,
+   "target": "Patch Watch",
+   "state": "DONE",
+   "task": "tick-2026-12-03T21:01",
+   "gist": "[withheld]",
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "patch-watch",
+   "run_id": "task:tick-2026-12-03T21:01"
   },
   {
    "at": 1796330317,
@@ -583,30 +727,6 @@
    "run_id": "task:orchestration-backlog-api-drift-audit"
   },
   {
-   "at": 1796330317,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796330317,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
    "at": 1796330017,
    "target": "Orchestration",
    "state": "DONE",
@@ -619,95 +739,11 @@
    "run_id": "task:tick-2026-12-03T20:32"
   },
   {
-   "at": 1796329940,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796329940,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796329618,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796329618,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
    "at": 1796329493,
    "target": "Hermes · os-lit-review",
    "state": "DONE",
    "task": null,
    "gist": "interactive hermes session · 3 in last 24 h · 251 msgs · 122 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796329292,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796329292,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796319995,
-   "target": "Claude · workspace",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive claude session · 2 in last 24 h",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -744,30 +780,6 @@
    "state": "DONE",
    "task": null,
    "gist": "interactive claude session · 13 in last 24 h",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796312223,
-   "target": "Patch Watch",
-   "state": "WAITING",
-   "task": "patch-watch-agent-backlog-report-fix",
-   "gist": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "attempts": "7/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "patch-watch",
-   "run_id": "task:patch-watch-agent-backlog-report-fix"
-  },
-  {
-   "at": 1796311248,
-   "target": "Hermes · home",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 2 in last 24 h · 94 msgs · 49 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -815,7 +827,7 @@
    "target": "Claude · scripts-fleet-dash",
    "state": "DONE",
    "task": null,
-   "gist": "interactive claude session · 2 in last 24 h",
+   "gist": "interactive claude session",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -917,37 +929,49 @@
    "meaningful": true,
    "project_id": "hephaestus",
    "run_id": "task:tick-2026-12-02T02:05"
-  },
-  {
-   "at": 1796176010,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-02T01:43",
-   "gist": "Post-remediation verification and [file] refresh. (1) Run the full test suite on current HEAD (ad45307): pytest (expect 15/15 green), tsc --noEmit, both vite builds. Confirm all [file]/",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-02T01:43"
   }
  ],
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796330755,
+  "last_activity_at": 1796341590,
   "interactive_running": 1,
   "sessions": [
    {
     "src": "hermes",
     "profile": "hermes",
     "label": "hermes",
-    "sessions": 44,
+    "sessions": 24,
     "first_started_at": 1796057769,
-    "last_activity_at": 1796330755,
+    "last_activity_at": 1796341590,
     "active_sessions": 1,
-    "msgs": 2290,
-    "tools": 1167,
+    "msgs": 1222,
+    "tools": 580,
     "active": true
+   },
+   {
+    "src": "hermes",
+    "profile": "hermes",
+    "label": "home",
+    "sessions": 2,
+    "first_started_at": 1796310017,
+    "last_activity_at": 1796340271,
+    "active_sessions": 0,
+    "msgs": 143,
+    "tools": 72,
+    "active": false
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "workspace",
+    "sessions": 5,
+    "first_started_at": null,
+    "last_activity_at": 1796337374,
+    "active_sessions": 0,
+    "msgs": 0,
+    "tools": 0,
+    "active": false
    },
    {
     "src": "hermes",
@@ -959,18 +983,6 @@
     "active_sessions": 0,
     "msgs": 251,
     "tools": 122,
-    "active": false
-   },
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "workspace",
-    "sessions": 2,
-    "first_started_at": null,
-    "last_activity_at": 1796319995,
-    "active_sessions": 0,
-    "msgs": 0,
-    "tools": 0,
     "active": false
    },
    {
@@ -1010,22 +1022,10 @@
     "active": false
    },
    {
-    "src": "hermes",
-    "profile": "hermes",
-    "label": "home",
-    "sessions": 2,
-    "first_started_at": 1796252415,
-    "last_activity_at": 1796311248,
-    "active_sessions": 0,
-    "msgs": 94,
-    "tools": 49,
-    "active": false
-   },
-   {
     "src": "claude",
     "profile": null,
     "label": "scripts-fleet-dash",
-    "sessions": 2,
+    "sessions": 1,
     "first_started_at": null,
     "last_activity_at": 1796308123,
     "active_sessions": 0,
@@ -1046,6 +1046,6 @@
     "active": false
    }
   ],
-  "last_real_work_at": 1796330755
+  "last_real_work_at": 1796341590
  }
 }
