@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796306667,
+ "sampled_at": 1796306851,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -8,11 +8,11 @@
    "state": "ACTIVE",
    "model_chip": "opus",
    "start": 1796306497,
-   "duration_s": 170,
+   "duration_s": 354,
    "last_activity_age_s": 0,
    "stale": false,
-   "usage": "12.3k out · 2.3M in",
-   "gist": "reading"
+   "usage": "18.2k out · 3.0M in",
+   "gist": "globbing"
   },
   {
    "id": "run-1",
@@ -21,7 +21,7 @@
    "model_chip": "opus",
    "start": 1796276410,
    "duration_s": 1734,
-   "last_activity_age_s": 28522,
+   "last_activity_age_s": 28707,
    "stale": true,
    "usage": "123.5k out · 15.3M in · $13.24",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796268472,
    "duration_s": 931,
-   "last_activity_age_s": 37264,
+   "last_activity_age_s": 37448,
    "stale": true,
    "usage": "85.9k out · 9.2M in · $6.55",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "sonnet",
    "start": 1796268300,
    "duration_s": 34,
-   "last_activity_age_s": 38333,
+   "last_activity_age_s": 38517,
    "stale": true,
    "usage": "2.3k out · 161.7k in · $0.16",
    "gist": "final reply sent"
@@ -86,8 +86,8 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796306497,
-   "last_event_at": 1796306667,
-   "duration_s": 170,
+   "last_event_at": 1796306851,
+   "duration_s": 354,
    "in_progress": true,
    "outcome": "unknown",
    "agent_state": "running",
@@ -109,10 +109,10 @@
     "complete": true,
     "missing": [],
     "model": "opus",
-    "tokens_in": 2300000,
-    "tokens_out": 12300
+    "tokens_in": 3000000,
+    "tokens_out": 18200
    },
-   "summary": "reading",
+   "summary": "globbing",
    "attempts": null
   },
   {
@@ -123,7 +123,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796276410,
-   "last_event_at": 1796278145,
+   "last_event_at": 1796278144,
    "duration_s": 1734,
    "in_progress": false,
    "outcome": "completed",

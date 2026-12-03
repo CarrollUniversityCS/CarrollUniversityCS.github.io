@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796306667,
+ "sampled_at": 1796306851,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,14 +10,15 @@
   }
  },
  "counts": {
-  "IDLE": 7,
+  "RUNNING": 1,
   "STALLED": 2,
-  "WAITING": 2
+  "WAITING": 2,
+  "IDLE": 6
  },
  "summary": {
-  "running": 0,
+  "running": 1,
   "waiting": 1,
-  "idle": 7,
+  "idle": 6,
   "stalled": 2,
   "missing_report": 2,
   "unknown": 1
@@ -28,14 +29,14 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "IDLE",
+   "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "Walk through Claude Code login",
-   "last_activity_at": 1796306442,
-   "last_activity_age_s": 225,
-   "calls": 48,
-   "agent_state": "idle",
+   "gist": "starting new turn",
+   "last_activity_at": 1796306848,
+   "last_activity_age_s": 3,
+   "calls": 38,
+   "agent_state": "running",
    "freshness": "current",
    "stalled": false,
    "parent": null,
@@ -56,8 +57,8 @@
    "waiting_on_pi": true,
    "gist": null,
    "last_activity_at": 1796237023,
-   "last_activity_age_s": 69644,
-   "last_tick_at": 1796306460,
+   "last_activity_age_s": 69828,
+   "last_tick_at": 1796306760,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -80,10 +81,10 @@
    "stale": true,
    "waiting_on_pi": true,
    "substate": "no report received",
-   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 24 more task(s) open; last report 19.3h ago: outcome missing_report (no summary text)",
+   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 24 more task(s) open; last report 19.4h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796237144,
-   "last_activity_age_s": 69523,
+   "last_activity_age_s": 69707,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": false,
@@ -109,7 +110,7 @@
    "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 19.8h ago: Audited 2026-11-28..12-02 (18 commits; pr…",
    "open_tasks": 3,
    "last_activity_at": 1796235644,
-   "last_activity_age_s": 71023,
+   "last_activity_age_s": 71207,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -135,7 +136,7 @@
    "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 1.6d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796164474,
-   "last_activity_age_s": 142193,
+   "last_activity_age_s": 142377,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -202,7 +203,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 126237,
+   "last_activity_age_s": 126421,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -224,7 +225,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 255388,
+   "last_activity_age_s": 255572,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -535,7 +536,19 @@
  },
  "dispatch": [
   {
-   "at": 1796306642,
+   "at": 1796306847,
+   "target": "Hermes · hermes",
+   "state": "RUNNING",
+   "task": null,
+   "gist": "interactive hermes session · 62 in last 24 h · 3166 msgs · 1668 tool calls",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796306815,
    "target": "Claude · scripts-fleet-dash",
    "state": "RUNNING",
    "task": null,
@@ -547,6 +560,30 @@
    "run_id": null
   },
   {
+   "at": 1796306760,
+   "target": "Orchestration",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "hephaestus",
+   "run_id": null
+  },
+  {
+   "at": 1796306760,
+   "target": "Patch Watch",
+   "state": "IDLE",
+   "task": null,
+   "gist": "reported idle at the driver's last tick",
+   "attempts": null,
+   "kind": "heartbeat",
+   "meaningful": false,
+   "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
    "at": 1796306460,
    "target": "Orchestration",
    "state": "IDLE",
@@ -568,18 +605,6 @@
    "kind": "heartbeat",
    "meaningful": false,
    "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796306442,
-   "target": "Hermes · hermes",
-   "state": "RUNNING",
-   "task": null,
-   "gist": "interactive hermes session · 62 in last 24 h · 3157 msgs · 1664 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
    "run_id": null
   },
   {
@@ -716,30 +741,6 @@
   },
   {
    "at": 1796304659,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796304359,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796304359,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -767,7 +768,7 @@
    "target": "Claude · scripts-supreme-court",
    "state": "DONE",
    "task": null,
-   "gist": "interactive claude session · 85 in last 24 h",
+   "gist": "interactive claude session · 82 in last 24 h",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -1006,31 +1007,31 @@
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796306642,
-  "interactive_running": 2,
+  "last_activity_at": 1796306847,
+  "interactive_running": 3,
   "sessions": [
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "scripts-fleet-dash",
-    "sessions": 2,
-    "first_started_at": null,
-    "last_activity_at": 1796306642,
-    "active_sessions": 1,
-    "msgs": 0,
-    "tools": 0,
-    "active": true
-   },
    {
     "src": "hermes",
     "profile": "hermes",
     "label": "hermes",
     "sessions": 62,
     "first_started_at": 1796057769,
-    "last_activity_at": 1796306442,
+    "last_activity_at": 1796306847,
+    "active_sessions": 2,
+    "msgs": 3166,
+    "tools": 1668,
+    "active": true
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "scripts-fleet-dash",
+    "sessions": 2,
+    "first_started_at": null,
+    "last_activity_at": 1796306815,
     "active_sessions": 1,
-    "msgs": 3157,
-    "tools": 1664,
+    "msgs": 0,
+    "tools": 0,
     "active": true
    },
    {
@@ -1049,7 +1050,7 @@
     "src": "claude",
     "profile": null,
     "label": "scripts-supreme-court",
-    "sessions": 85,
+    "sessions": 82,
     "first_started_at": null,
     "last_activity_at": 1796269402,
     "active_sessions": 0,
@@ -1118,6 +1119,6 @@
     "active": false
    }
   ],
-  "last_real_work_at": 1796306642
+  "last_real_work_at": 1796306847
  }
 }
