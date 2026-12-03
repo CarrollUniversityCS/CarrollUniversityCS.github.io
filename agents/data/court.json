@@ -1,36 +1,36 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796262049,
+ "sampled_at": 1796262234,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
  "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": false,
- "status_chip": "OPINION",
+ "live": true,
+ "status_chip": "CONVENING",
  "case": {
-  "id": "pathway1-direction",
-  "title": "Patch-watch research direction: adopt Pathway 1 (Drupal dual-clock expansion + nginx2root staging) and its implementation plan?",
-  "chip": "OPINION",
-  "verdict": "REWORK",
-  "live": false,
-  "started_at": 1796261646,
-  "ended_at": 1796261828,
-  "eta_at": null,
+  "id": "heph-assignment-fidelity",
+  "title": "Assignment-fidelity package (Part C item 8): the shipped server alternates arms A,B by join order with the declared arm_block_seed never consulted ([file]:47-53 vs its own :49 docstring; [file]:80; N…",
+  "chip": "CONVENING",
+  "verdict": null,
+  "live": true,
+  "started_at": 1796262163,
+  "ended_at": null,
+  "eta_at": 1796262257,
   "stages": [
    {
     "name": "convene",
-    "state": "done",
-    "at": 1796261783
+    "state": "current",
+    "at": null
    },
    {
     "name": "tally",
-    "state": "done",
-    "at": 1796261783
+    "state": "pending",
+    "at": null
    },
    {
     "name": "opinion",
-    "state": "done",
-    "at": 1796261828
+    "state": "pending",
+    "at": null
    },
    {
     "name": "docket",
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "pathway1-direction",
-   "title": "Patch-watch research direction: adopt Pathway 1 (Drupal dual-clock expansion + nginx2root staging) and its implementation plan?",
+   "docket": "heph-assignment-fidelity",
+   "title": "Assignment-fidelity package (Part C item 8): the shipped server alternates arms A,B by join order with the declared arm_block_seed never consulted ([file]:47-53 vs its own :49 docstring; [file]:80; N…",
    "work_product": null,
-   "disposition": "rework",
-   "status": "OPINION",
-   "date_at": 1796261828,
+   "disposition": "none",
+   "status": "CONVENING",
+   "date_at": 1796262163,
    "required_revisions": null
   },
   "dimensions": [
