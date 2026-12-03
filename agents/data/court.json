@@ -1,36 +1,36 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796262420,
+ "sampled_at": 1796262605,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
  "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": true,
- "status_chip": "CONVENING",
+ "live": false,
+ "status_chip": "OPINION",
  "case": {
   "id": "heph-blind-ops-ledger",
   "title": "",
-  "chip": "CONVENING",
-  "verdict": null,
-  "live": true,
+  "chip": "OPINION",
+  "verdict": "PASS",
+  "live": false,
   "started_at": 1796262363,
-  "ended_at": null,
-  "eta_at": 1796262454,
+  "ended_at": 1796262601,
+  "eta_at": null,
   "stages": [
    {
     "name": "convene",
-    "state": "current",
-    "at": null
+    "state": "done",
+    "at": 1796262571
    },
    {
     "name": "tally",
-    "state": "pending",
-    "at": null
+    "state": "done",
+    "at": 1796262571
    },
    {
     "name": "opinion",
-    "state": "pending",
-    "at": null
+    "state": "done",
+    "at": 1796262601
    },
    {
     "name": "docket",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796262358
+  "at": 1796262601
  },
  "precedents_total": 12,
  "precedents": [
@@ -124,9 +124,9 @@
    "docket": "heph-blind-ops-ledger",
    "title": "",
    "work_product": null,
-   "disposition": "none",
-   "status": "CONVENING",
-   "date_at": 1796262363,
+   "disposition": "pass",
+   "status": "OPINION",
+   "date_at": 1796262601,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796262358
+   "at": 1796262601
   }
  }
 }
