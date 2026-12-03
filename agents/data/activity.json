@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796284472,
+ "sampled_at": 1796284657,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1796278711,
@@ -10,12 +10,12 @@
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 66,
+   "sessions": 65,
    "first_started_at": 1796057769,
    "last_activity_at": 1796278711,
    "active_sessions": 0,
-   "msgs": 3251,
-   "tools": 1708,
+   "msgs": 3228,
+   "tools": 1697,
    "active": false
   },
   {
