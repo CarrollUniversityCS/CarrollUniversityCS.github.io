@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T03:32:04Z",
+ "_generated": "2026-12-03T03:35:10Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -9,12 +9,8 @@
     "evidentiary",
     "functionalist",
     "textualist",
-    "adversary",
-    "reader",
     "nemo-ultra",
     "ernie",
-    "gem-flash",
-    "minimax",
     "glm5"
    ],
    "cost": "$0 (free-tier weights)",
@@ -33,16 +29,12 @@
     "evidentiary",
     "functionalist",
     "textualist",
-    "adversary",
-    "reader",
     "risk",
     "sonnet",
     "haiku",
     "copilot",
     "nemo-ultra",
     "ernie",
-    "gem-flash",
-    "minimax",
     "glm5"
    ],
    "cost": "Claude 4h window + Copilot premium",
@@ -56,16 +48,37 @@
   }
  ],
  "finality": {
-  "version": "v1-cert",
+  "version": "v2-tiered",
   "max_dissents": 1,
   "confident_dissent_floor": 0.7,
-  "max_criterion_spread": 4,
+  "max_criterion_spread": 3,
+  "spread_inclusive": true,
   "min_cast": 4,
-  "flags_contest": true,
+  "flags_contest": false,
+  "blocking_flags": [
+   "bad_evidence"
+  ],
+  "flag_corroboration_min": 2,
+  "lint_corroboration": false,
   "incomplete_contests": false,
+  "supermajority": [
+   2,
+   3
+  ],
   "random_appel_every": 5,
   "cert_required": true,
-  "_note": "v1-cert (PI 2026-12-02): only confident dissents (>=0.7) contest, max 1; spread contests only at >=4/5 (1-vs-5 clash); seat failures don't contest above min_cast (quorum voids below it); flags and 1-in-5 lottery unchanged; contested rulings STAY PENDING CERT \u2014 PI grants/denies; denial = district final."
+  "supreme": {
+   "version": "v1-cert",
+   "flags_contest": true,
+   "max_dissents": 1,
+   "confident_dissent_floor": 0.7,
+   "max_criterion_spread": 4,
+   "spread_inclusive": false,
+   "min_cast": 4,
+   "supermajority": null,
+   "random_appel_every": 5
+  },
+  "_note": "v2-tiered (PI 2026-12-02), DISTRICT rulings: CONTEST only on (a) >1 confident dissent (>=0.7), (b) a criterion spread >= max_criterion_spread (3 with spread_inclusive=true: a 1-vs-4 or 2-vs-5 clash contests; the v1 value 4 with a strict '>' could never fire on a 1-5 scale, i.e. the term was DEAD), (c) a corroborated bad_evidence flag (>= flag_corroboration_min=2 seats; lint_corroboration hook exists but is off - no deterministic lint signal), (d) affirmative votes < ceil(2n/3) = (2n+2)//3 of cast, (e) cast < min_cast, or (f) the 1-in-5 random-appel lottery. Single-seat flags are ADVISORY: recorded in ruling.json advisory_flags and shown on the cert row, never contesting. Seat failures contest only below min_cast (quorum voids below it). Contested rulings STAY PENDING CERT - PI grants/denies; denial = district final. The supreme sub-block is the UNCHANGED v1-cert diagnostic for supreme-ruled cases (lone flags contest, spread strict '>' 4, lottery on); a supreme ruling is never appealable, so it only labels the ruling."
  },
  "seats": [
   {
@@ -97,22 +110,6 @@
    "title": "Associate Justice (Textualist)",
    "tier": 1,
    "model": "gemma",
-   "provider": "Nous Router",
-   "bench": "district+supreme"
-  },
-  {
-   "id": "adversary",
-   "title": "Associate Justice (Adversary)",
-   "tier": 1,
-   "model": "qwen3-small",
-   "provider": "Nous Router",
-   "bench": "district+supreme"
-  },
-  {
-   "id": "reader",
-   "title": "Associate Justice (Plain Reader)",
-   "tier": 1,
-   "model": "gemma4-12b",
    "provider": "Nous Router",
    "bench": "district+supreme"
   },
@@ -162,22 +159,6 @@
    "tier": 1,
    "model": "baidu/ernie-5.5-flash-preview:free",
    "provider": "OpenRouter (free)",
-   "bench": "district+supreme"
-  },
-  {
-   "id": "gem-flash",
-   "title": "Associate Justice (Independent)",
-   "tier": 1,
-   "model": "gemini-3-flash-preview",
-   "provider": "Google AI Studio (free)",
-   "bench": "district+supreme"
-  },
-  {
-   "id": "minimax",
-   "title": "Associate Justice (Systematist)",
-   "tier": 1,
-   "model": "minimax",
-   "provider": "Nous Router",
    "bench": "district+supreme"
   },
   {

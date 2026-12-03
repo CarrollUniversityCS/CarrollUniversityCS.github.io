@@ -461,7 +461,7 @@ function courtPage() {
    pending rows whose state isn't "cert-granted", Cert gate = stats.cert_pending,
    Supreme queue = "cert-granted" rows. "Bench" is an attribute of the hearing in
    session; with no in-session record the honest render is idle. Bench selector:
-   District (11) / Supreme (15) — an in-session bench claims the view by default;
+   District (7) / Supreme (11) — an in-session bench claims the view by default;
    both in session stacks both benches; neither in session falls back to the
    remembered pick (localStorage) or District. DOM updates in place, diffed by
    seat id — only changed seats animate.
@@ -480,8 +480,8 @@ const LB = {
 };
 const LB_STATE_WORD = { wait: "waiting", del: "deliberating", sealed: "sealed", fail: "failed", rec: "recused", abst: "abstained", off: "" };
 const LB_FALLBACK_IDS = {
-  district: ["chief", "evidentiary", "functionalist", "textualist", "adversary", "reader", "nemo-ultra", "ernie", "gem-flash", "minimax", "glm5"],
-  supreme: ["chief", "evidentiary", "functionalist", "textualist", "adversary", "reader", "risk", "sonnet", "haiku", "copilot", "nemo-ultra", "ernie", "gem-flash", "minimax", "glm5"],
+  district: ["chief", "evidentiary", "functionalist", "textualist", "nemo-ultra", "ernie", "glm5"],
+  supreme: ["chief", "evidentiary", "functionalist", "textualist", "risk", "sonnet", "haiku", "copilot", "nemo-ultra", "ernie", "glm5"],
 };
 const LB_PICK_KEY = "nagen.livebench.pick";
 function lbParams() {
@@ -666,7 +666,7 @@ function lbFramesReal() {
   let active = String(c.bench_in_session ?? c.bench_name ?? cs.bench ?? "").toLowerCase();
   if (active !== "district" && active !== "supreme") {
     const supOnly = ["risk", "sonnet", "haiku", "copilot"];
-    active = (+c.bench_size === 15 || Object.keys(byId).some(id => supOnly.includes(id))) ? "supreme" : "district";
+    active = (+c.bench_size === 11 || Object.keys(byId).some(id => supOnly.includes(id))) ? "supreme" : "district";
   }
   active = live ? active : null;               // the feed records at most one hearing; honest idle otherwise
   const sessions = active ? new Set([active]) : new Set();
@@ -689,8 +689,8 @@ function lbFramesReal() {
   return { district: mk("district"), supreme: mk("supreme"), sessions };
 }
 /* Scripted demo loops (~78 s cycle), rosters still from data:
-   ?demo=1 District 11 seats -> PASS 7-1 · ?demo=supreme 15 seats (2 recused,
-   1 failed, dissent, Risk+Pragmatist double-REWORK veto) · ?demo=both = two
+   ?demo=1 District 7 seats (1 recused, 1 failed) -> PASS 4-1 · ?demo=supreme 11 seats (2 recused,
+   1 failed, 1 abstained, Risk+Pragmatist double-REWORK veto) · ?demo=both = two
    live hearings stacked, phase-offset. &votes=0 -> neutral "sealed" stamps. */
 function lbFrameDemoBench(bench, mode) {
   const { votes: votesShown } = lbParams(), sup = bench === "supreme";
@@ -699,14 +699,15 @@ function lbFrameDemoBench(bench, mode) {
   if (!active) {
     return lbBenchFrame(bench, { live: false, demo: true,
       seats: roster.map(r => lbSeat(r, null, false, nowS(), true)),
-      idleNote: "No hearing in session \u00b7 last ruling " + (sup ? "AFFIRM (demo)" : "PASS 7\u20131 (demo)") });
+      idleNote: "No hearing in session \u00b7 last ruling " + (sup ? "AFFIRM (demo)" : "PASS 4\u20131 (demo)") });
   }
   const CYCLE = 78, off = mode === "both" && bench === "district" ? 30 : 0;
   const t = (((nowS() - LB.t0) + off) % CYCLE + CYCLE) % CYCLE, cStart = nowS() - t;
   const rate = sup ? 2.2 : 4.5, delStep = sup ? 0.9 : 1.15;
-  const recs = sup ? [10, 14] : [10], faili = sup ? 8 : 9, absti = sup ? 12 : 7, diss = sup ? 6 : 4;
+  /* indices into the live roster order (district 7 / supreme 11); -1 = none */
+  const recs = sup ? [0, 9] : [0], faili = sup ? 8 : 5, absti = sup ? 10 : -1, diss = sup ? -1 : 3;
   const vetoIds = sup ? ["risk", "sonnet"] : [];
-  const doneAt = 20 + (sup ? 13 : 9) * rate + 1.5;
+  const doneAt = 20 + (sup ? 10 : 6) * rate + 1.5;
   const live = t >= 5 && t < (mode === "both" ? 71 : 66);
   const sealAt = i => 20 + i * rate, delAt = i => 6.5 + i * delStep;
   const seats = roster.map((r, i) => {
@@ -726,11 +727,11 @@ function lbFrameDemoBench(bench, mode) {
   });
   let ruling = null;
   if ((live && t >= doneAt) || (t >= 66 && t < 71))
-    ruling = { at: cStart + Math.min(Math.max(doneAt, 0), 66), key: "demo-" + bench + "-" + Math.round(cStart), text: sup ? "Ruled: 9\u20132" : "Ruled: PASS 7\u20131" };
+    ruling = { at: cStart + Math.min(Math.max(doneAt, 0), 66), key: "demo-" + bench + "-" + Math.round(cStart), text: sup ? "Ruled: 5\u20132" : "Ruled: PASS 4\u20131" };
   return lbBenchFrame(bench, { live, demo: true, votesShown, seats,
     caseId: sup ? "demo-cert-appeal-12" : "demo-hep-2026-099", quorum: 4,
     clockAt: live ? cStart + 5 : null, ruling,
-    idleNote: "No hearing in session \u00b7 last ruling " + (sup ? "9\u20132 (demo)" : "PASS 7\u20131 (demo)") });
+    idleNote: "No hearing in session \u00b7 last ruling " + (sup ? "5\u20132 (demo)" : "PASS 4\u20131 (demo)") });
 }
 function lbFramesDemo() {
   const district = lbFrameDemoBench("district", lbDemo()), supreme = lbFrameDemoBench("supreme", lbDemo());
