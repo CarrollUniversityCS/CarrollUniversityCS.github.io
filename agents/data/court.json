@@ -1,358 +1,255 @@
 {
- "schema": "court.v2",
- "sampled_at": 1796306987,
- "detail_in_json": false,
- "bench_size": 7,
- "quorum": 4,
- "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": false,
- "status_chip": "OPINION",
- "session": {
-  "case_id": "heph-disclosure-instrument",
-  "bench": "district",
-  "live": false,
-  "stage": "opinion",
-  "started_at": 1796306216,
-  "ended_at": 1796306426,
-  "seats_total": 7,
-  "seated": 6,
-  "sealed": 6,
-  "awaiting": 0,
-  "quorum": 4,
-  "quorum_met": true,
-  "votes_published": true,
-  "votes_note": null,
-  "tally": {
-   "pass": 6,
-   "rework": 0
-  },
-  "verdict": "PASS",
-  "seat_states": [
-   "abstained",
-   "failed",
-   "no_ballot",
-   "not_counted",
-   "not_seated",
-   "recused",
-   "sealed",
-   "waiting"
-  ],
-  "seats": [
-   {
-    "seat": "chief",
-    "state": "recused",
-    "elapsed_s": null,
-    "vote": null,
-    "dissent": null
-   },
-   {
-    "seat": "evidentiary",
-    "state": "sealed",
-    "elapsed_s": 133,
-    "vote": "PASS",
-    "dissent": false
-   },
-   {
-    "seat": "functionalist",
-    "state": "sealed",
-    "elapsed_s": 25,
-    "vote": "PASS",
-    "dissent": false
-   },
-   {
-    "seat": "textualist",
-    "state": "sealed",
-    "elapsed_s": 182,
-    "vote": "PASS",
-    "dissent": false
-   },
-   {
-    "seat": "nemo-ultra",
-    "state": "sealed",
-    "elapsed_s": 59,
-    "vote": "PASS",
-    "dissent": false
-   },
-   {
-    "seat": "ernie",
-    "state": "sealed",
-    "elapsed_s": 39,
-    "vote": "PASS",
-    "dissent": false
-   },
-   {
-    "seat": "glm5",
-    "state": "sealed",
-    "elapsed_s": 141,
-    "vote": "PASS",
-    "dissent": false
-   }
-  ]
+ "generated_at": 1796309187,
+ "counts": {
+  "district_pending": 22,
+  "cert_gate": 3,
+  "supreme_queue": 1,
+  "ruled_total": 31
  },
- "case": {
-  "id": "heph-disclosure-instrument",
-  "title": "External-AI disclosure instrument: how to honor holding 2A's once-per-task logged disclosure-event promise to the pre-registration when the code surface is zero today (grep disclosure = 0 hits; the B…",
-  "chip": "OPINION",
-  "verdict": "PASS",
-  "live": false,
-  "started_at": 1796306216,
-  "ended_at": 1796306426,
-  "eta_at": null,
-  "stages": [
-   {
-    "name": "convene",
-    "state": "done",
-    "at": 1796306397
-   },
-   {
-    "name": "tally",
-    "state": "done",
-    "at": 1796306397
-   },
-   {
-    "name": "opinion",
-    "state": "done",
-    "at": 1796306426
-   },
-   {
-    "name": "docket",
-    "state": "pending",
-    "at": null
-   }
-  ]
- },
- "bench": [
+ "district_pending": [
+  "heph-envelope-verdicts",
+  "heph-fidelity-assurance",
+  "heph-holdout-outcome",
+  "heph-silent-mutation-grammar",
+  "heph-time-on-task",
+  "heph-voice-first-r6",
+  "oslit-am04-ratification",
+  "oslit-comparator-sequencing",
+  "oslit-coverage-stack",
+  "oslit-fulltext-tier",
+  "oslit-seed-lock-drift",
+  "oslit-sensitivity-owed",
+  "oslit-venue-series-cap",
+  "oslit-window-tail",
+  "pw-archive-pathway",
+  "pw-atom-t0-source",
+  "pw-comparison-arm-hold",
+  "pw-data-descriptor",
+  "pw-due-date-burst-rule",
+  "pw-mirror-crosscheck",
+  "pw-provenance-stack",
+  "pw-vendor-advisory-family"
+ ],
+ "cert_gate": [
+  "heph-assignment-fidelity",
+  "heph-blind-ops-ledger",
+  "heph-corpus-spine"
+ ],
+ "supreme_queue": [
   {
-   "seat": "chief",
-   "state": "recused",
-   "elapsed_s": null,
-   "vote": null,
-   "dissent": null,
-   "role": "Chief Justice"
-  },
-  {
-   "seat": "evidentiary",
-   "state": "sealed",
-   "elapsed_s": 133,
-   "vote": "PASS",
-   "dissent": false,
-   "role": "Associate Justice (Evidentiary Gatekeeper)"
-  },
-  {
-   "seat": "functionalist",
-   "state": "sealed",
-   "elapsed_s": 25,
-   "vote": "PASS",
-   "dissent": false,
-   "role": "Associate Justice (Functionalist)"
-  },
-  {
-   "seat": "textualist",
-   "state": "sealed",
-   "elapsed_s": 182,
-   "vote": "PASS",
-   "dissent": false,
-   "role": "Associate Justice (Textualist)"
-  },
-  {
-   "seat": "nemo-ultra",
-   "state": "sealed",
-   "elapsed_s": 59,
-   "vote": "PASS",
-   "dissent": false,
-   "role": "Associate Justice (Generalist)"
-  },
-  {
-   "seat": "ernie",
-   "state": "sealed",
-   "elapsed_s": 39,
-   "vote": "PASS",
-   "dissent": false,
-   "role": "Associate Justice (Comparativist)"
-  },
-  {
-   "seat": "glm5",
-   "state": "sealed",
-   "elapsed_s": 141,
-   "vote": "PASS",
-   "dissent": false,
-   "role": "Associate Justice (Pragmatist)"
+   "id": "oslit-g03-ieee-scope",
+   "state": "waiting"
   }
  ],
- "last_verdict": {
-  "value": "PASS",
-  "at": 1796306426
- },
- "precedents_total": 12,
- "precedents": [
+ "ruled_recent": [
   {
-   "cite": "HEP-2026-001",
-   "date": "2026-11-30",
-   "title": "Hephaestus Court design brief (self-review)",
-   "ruling": "REWORK"
+   "id": "heph-e3-episode-unit",
+   "vote": "PASS",
+   "date": "2026-12-03T14:23:58Z",
+   "dissents": 0
   },
   {
-   "cite": "HEP-2026-002",
-   "date": "2026-11-30",
-   "title": "Patch-watch program: next route selection and build-out",
-   "ruling": "NONE"
+   "id": "heph-disclosure-instrument",
+   "vote": "PASS",
+   "date": "2026-12-03T14:00:25Z",
+   "dissents": 0
   },
   {
-   "cite": "HEP-2026-003",
-   "date": "2026-11-30",
-   "title": "Patch-watch program: next route selection and build-out",
-   "ruling": "NONE"
+   "id": "pw-dec5-landing-window",
+   "vote": "PASS",
+   "date": "2026-12-03T13:50:12Z",
+   "dissents": 0
   },
   {
-   "cite": "HEP-2026-004",
-   "date": "2026-11-30",
-   "title": "Patch-watch program: next route selection and build-out",
-   "ruling": "PASS"
+   "id": "heph-blind-ops-ledger",
+   "vote": "PASS",
+   "date": "2026-12-03T02:48:00Z",
+   "dissents": 1
   },
   {
-   "cite": "HEP-2026-005",
-   "date": "2026-11-30",
-   "title": "Patch-watch program: next route selection and build-out",
-   "ruling": "PASS"
+   "id": "heph-corpus-spine",
+   "vote": "PASS",
+   "date": "2026-12-03T01:57:41Z",
+   "dissents": 1
   },
   {
-   "cite": "HEP-2026-006",
-   "date": "2026-12-01",
-   "title": "Patch-watch research direction: adopt Pathway 1 (Drupal dual-clock expansion + nginx2root staging) and its implementati…",
-   "ruling": "PASS"
+   "id": "heph-assignment-fidelity",
+   "vote": "PASS",
+   "date": "2026-12-03T01:45:57Z",
+   "dissents": 1
   },
   {
-   "cite": "HEP-2026-007",
-   "date": "2026-12-01",
-   "title": "Patch-watch Pathway 1: decide the Phase-0 decision sheet (D-V2, D-V3, D-V4, D-E2, commit, nginx staging) and dispose th…",
-   "ruling": "PASS"
+   "id": "court-queue-source-of-truth",
+   "vote": "PASS",
+   "date": "2026-12-02T22:43:31Z",
+   "dissents": 3
   },
   {
-   "cite": "HEP-2026-008",
-   "date": "2026-12-01",
-   "title": "OrchWeb v0.6 AI-forward pass: pre-build gate — rule the four panel questions (F1 theater neutrality, F2 artifact_viewed…",
-   "ruling": "PASS"
+   "id": "oslit-g03-ieee-scope",
+   "vote": "PASS",
+   "date": "2026-12-02T18:11:33Z",
+   "dissents": null
   },
   {
-   "cite": "HEP-2026-009",
-   "date": "2026-12-01",
-   "title": "Study-1 protocol residuals: primary outcome (holdout vs defense vs CT), instructor-blinding posture, crossover placemen…",
-   "ruling": "PASS"
+   "id": "oslit-stage1-repair-sequencing",
+   "vote": "PASS",
+   "date": "2026-12-02T16:20:11Z",
+   "dissents": 2
   },
   {
-   "cite": "HEP-2026-010",
-   "date": "2026-12-01",
-   "title": "Study-1 feasibility and integrity: [file] vs n≈60, out-of-band LLM exposure, grading [file] dropout, and the §10.3 iden…",
-   "ruling": "PASS"
+   "id": "carroll-is-minor-sequencing",
+   "vote": "PASS",
+   "date": "2026-12-02T16:13:42Z",
+   "dissents": 0
   },
   {
-   "cite": "HEP-2026-011",
-   "date": "2026-12-01",
-   "title": "DRIVER charter v0.1: adopt the always-on root coordinator (Sonnet-brained, tree root over ACTIVE children) with default…",
-   "ruling": "PASS"
+   "id": "carroll-standalone-rework",
+   "vote": "PASS",
+   "date": "2026-12-02T16:08:03Z",
+   "dissents": 1
   },
   {
-   "cite": "HEP-2026-012",
-   "date": "2026-12-01",
-   "title": "R2 drift remediation: D-1 arm-letter flip sequencing, pre-F0 arm-row data disposition, D-2 nonce enforcement posture, r…",
-   "ruling": "PASS"
+   "id": "oslit-repair-wave",
+   "vote": "PASS",
+   "date": "2026-12-02T16:04:18Z",
+   "dissents": 1
+  },
+  {
+   "id": "wipace-muni-house-rows",
+   "vote": "PASS",
+   "date": "2026-12-02T15:56:46Z",
+   "dissents": 0
+  },
+  {
+   "id": "pw-paper2-csaf-figures",
+   "vote": "PASS",
+   "date": "2026-12-02T15:49:39Z",
+   "dissents": 1
+  },
+  {
+   "id": "heph-triage-artifact-gap",
+   "vote": "PASS",
+   "date": "2026-12-02T15:43:58Z",
+   "dissents": 0
+  },
+  {
+   "id": "heph-push-integrity",
+   "vote": "PASS",
+   "date": "2026-12-02T14:45:09Z",
+   "dissents": 0
+  },
+  {
+   "id": "wipace-v2v3-direction",
+   "vote": "PASS",
+   "date": "2026-12-02T14:39:05Z",
+   "dissents": 1
+  },
+  {
+   "id": "wipace-standby-demotion",
+   "vote": "PASS",
+   "date": "2026-12-02T14:24:06Z",
+   "dissents": 1
+  },
+  {
+   "id": "heph-gate2-scope",
+   "vote": "PASS",
+   "date": "2026-12-01T23:06:19Z",
+   "dissents": 1
+  },
+  {
+   "id": "pw-ops-dec5-bundle",
+   "vote": "PASS",
+   "date": "2026-12-01T23:02:54Z",
+   "dissents": 0
+  },
+  {
+   "id": "heph-qa-hygiene-bundle",
+   "vote": "PASS",
+   "date": "2026-12-01T22:59:32Z",
+   "dissents": 2
+  },
+  {
+   "id": "wipace-certified-scorecard-02",
+   "vote": "PASS",
+   "date": "2026-12-01T20:53:47Z",
+   "dissents": 2
+  },
+  {
+   "id": "wipace-certified-scorecard-01",
+   "vote": "REWORK",
+   "date": "2026-12-01T20:47:16Z",
+   "dissents": 3
+  },
+  {
+   "id": "driver-charter-v01",
+   "vote": "PASS",
+   "date": "2026-12-01T16:03:03Z",
+   "dissents": 2
+  },
+  {
+   "id": "orchweb-study1-power-threats",
+   "vote": "PASS",
+   "date": "2026-12-01T15:06:05Z",
+   "dissents": 0
+  },
+  {
+   "id": "orchweb-study1-residuals",
+   "vote": "PASS",
+   "date": "2026-12-01T07:52:38Z",
+   "dissents": 0
+  },
+  {
+   "id": "orchweb-v06-gate",
+   "vote": "PASS",
+   "date": "2026-12-01T07:52:07Z",
+   "dissents": 2
+  },
+  {
+   "id": "pw-pathway1-decision-sheet",
+   "vote": "PASS",
+   "date": "2026-12-01T07:51:24Z",
+   "dissents": 1
+  },
+  {
+   "id": "pathway1-direction",
+   "vote": "PASS",
+   "date": "2026-12-01T06:13:42Z",
+   "dissents": 0
+  },
+  {
+   "id": "patch-route",
+   "vote": "PASS",
+   "date": "2026-12-01T05:55:14Z",
+   "dissents": 1
   }
  ],
- "public": {
-  "case": {
-   "docket": "heph-disclosure-instrument",
-   "title": "External-AI disclosure instrument: how to honor holding 2A's once-per-task logged disclosure-event promise to the pre-registration when the code surface is zero today (grep disclosure = 0 hits; the B…",
-   "work_product": null,
-   "disposition": "pass",
-   "status": "OPINION",
-   "date_at": 1796306426,
-   "required_revisions": null
-  },
-  "dimensions": [
-   "Institutional fit",
-   "Evidence sufficiency",
-   "Usability",
-   "Rubric compliance",
-   "Failure modes",
-   "First-time readability"
+ "flags": {
+  "granted_not_queued": [],
+  "queued_not_granted": [],
+  "supreme_void_held": [],
+  "ruled_no_opinion": [],
+  "opinion_no_holding": [],
+  "status_txt_stale": [
+   "carroll-is-minor-sequencing",
+   "carroll-standalone-rework",
+   "heph-assignment-fidelity",
+   "heph-blind-ops-ledger",
+   "heph-corpus-spine",
+   "heph-disclosure-instrument",
+   "heph-e3-episode-unit",
+   "heph-push-integrity",
+   "heph-triage-artifact-gap",
+   "oslit-g03-ieee-scope",
+   "oslit-stage1-repair-sequencing",
+   "pw-dec5-landing-window",
+   "pw-paper2-csaf-figures",
+   "wipace-muni-house-rows",
+   "wipace-v2v3-direction"
   ],
-  "dispositions": [
-   {
-    "docket": "HEP-2026-001",
-    "date": "2026-11-30",
-    "title": "Hephaestus Court design brief (self-review)",
-    "disposition": "rework"
-   },
-   {
-    "docket": "HEP-2026-002",
-    "date": "2026-11-30",
-    "title": "Patch-watch program: next route selection and build-out",
-    "disposition": "none"
-   },
-   {
-    "docket": "HEP-2026-003",
-    "date": "2026-11-30",
-    "title": "Patch-watch program: next route selection and build-out",
-    "disposition": "none"
-   },
-   {
-    "docket": "HEP-2026-004",
-    "date": "2026-11-30",
-    "title": "Patch-watch program: next route selection and build-out",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-005",
-    "date": "2026-11-30",
-    "title": "Patch-watch program: next route selection and build-out",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-006",
-    "date": "2026-12-01",
-    "title": "Patch-watch research direction: adopt Pathway 1 (Drupal dual-clock expansion + nginx2root staging) and its implementati…",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-007",
-    "date": "2026-12-01",
-    "title": "Patch-watch Pathway 1: decide the Phase-0 decision sheet (D-V2, D-V3, D-V4, D-E2, commit, nginx staging) and dispose th…",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-008",
-    "date": "2026-12-01",
-    "title": "OrchWeb v0.6 AI-forward pass: pre-build gate — rule the four panel questions (F1 theater neutrality, F2 artifact_viewed…",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-009",
-    "date": "2026-12-01",
-    "title": "Study-1 protocol residuals: primary outcome (holdout vs defense vs CT), instructor-blinding posture, crossover placemen…",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-010",
-    "date": "2026-12-01",
-    "title": "Study-1 feasibility and integrity: [file] vs n≈60, out-of-band LLM exposure, grading [file] dropout, and the §10.3 iden…",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-011",
-    "date": "2026-12-01",
-    "title": "DRIVER charter v0.1: adopt the always-on root coordinator (Sonnet-brained, tree root over ACTIVE children) with default…",
-    "disposition": "pass"
-   },
-   {
-    "docket": "HEP-2026-012",
-    "date": "2026-12-01",
-    "title": "R2 drift remediation: D-1 arm-letter flip sequencing, pre-F0 arm-row data disposition, D-2 nonce enforcement posture, r…",
-    "disposition": "pass"
-   }
-  ],
-  "last_disposition": {
-   "value": "pass",
-   "at": 1796306426
-  }
+  "case_id_mismatch": [],
+  "ruling_unreadable": [],
+  "supreme_lane_known": true,
+  "supreme_queue_file_error": false,
+  "skipped_nonpublic_ids": 0
  }
 }
