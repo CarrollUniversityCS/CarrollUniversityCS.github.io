@@ -1,30 +1,30 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796319979,
+ "sampled_at": 1796330787,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run 66d38320",
-   "state": "ACTIVE",
-   "model_chip": "model ?",
+   "state": "FINISHED",
+   "model_chip": "haiku",
    "start": 1796319974,
-   "duration_s": 5,
-   "last_activity_age_s": 0,
-   "stale": false,
-   "usage": "no usage yet",
-   "gist": "starting…"
+   "duration_s": 21,
+   "last_activity_age_s": 10791,
+   "stale": true,
+   "usage": "4.8k out · 20.7k in · $0.01",
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
    "name": "one-shot run 57b28e6b",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "haiku",
    "start": 1796319951,
-   "duration_s": 28,
-   "last_activity_age_s": 0,
-   "stale": false,
+   "duration_s": 22,
+   "last_activity_age_s": 10814,
+   "stale": true,
    "usage": "4.5k out · 20.7k in · $0.01",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-2",
@@ -33,8 +33,8 @@
    "model_chip": "sonnet",
    "start": 1796319103,
    "duration_s": 38,
-   "last_activity_age_s": 839,
-   "stale": false,
+   "last_activity_age_s": 11646,
+   "stale": true,
    "usage": "2.0k out · 257.3k in · $0.17",
    "gist": "final reply sent"
   },
@@ -45,7 +45,7 @@
    "model_chip": "haiku",
    "start": 1796314054,
    "duration_s": 21,
-   "last_activity_age_s": 5904,
+   "last_activity_age_s": 16712,
    "stale": true,
    "usage": "4.6k out · 48.3k in",
    "gist": "final reply sent"
@@ -54,7 +54,7 @@
  "child_reports": [
   {
    "child": "Orchestration",
-   "at": 1796311565,
+   "at": 1796330234,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -79,20 +79,61 @@
  ],
  "runs": [
   {
-   "id": "run-0",
-   "kind": "one_shot",
-   "name": "one-shot run 66d38320",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796319974,
-   "last_event_at": 1796319979,
-   "duration_s": 5,
+   "id": "task:orchestration-backlog-api-drift-audit",
+   "kind": "driver_task",
+   "name": "orchestration-backlog-api-drift-audit",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796330317,
+   "duration_s": null,
    "in_progress": true,
    "outcome": "unknown",
-   "agent_state": "running",
+   "agent_state": "waiting",
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
+   "report": {
+    "state": "missing",
+    "at": 1796330234,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "attempts": "8/3"
+  },
+  {
+   "id": "task:tick-2026-12-03T20:32",
+   "kind": "driver_task",
+   "name": "tick-2026-12-03T20:32",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796330017,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
@@ -109,13 +150,51 @@
     "complete": false,
     "missing": [
      "model",
-     "tokens"
+     "tokens",
+     "duration"
     ],
     "model": null,
     "tokens_in": null,
     "tokens_out": null
    },
-   "summary": "starting…",
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "id": "run-0",
+   "kind": "one_shot",
+   "name": "one-shot run 66d38320",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796319974,
+   "last_event_at": 1796319996,
+   "duration_s": 21,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 20700,
+    "tokens_out": 4800
+   },
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -126,13 +205,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796319951,
-   "last_event_at": 1796319979,
-   "duration_s": 28,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796319973,
+   "duration_s": 22,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -152,7 +231,7 @@
     "tokens_in": 20700,
     "tokens_out": 4500
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -163,13 +242,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796319103,
-   "last_event_at": 1796319140,
+   "last_event_at": 1796319141,
    "duration_s": 38,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -268,47 +347,6 @@
     "tokens_out": null
    },
    "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "attempts": "7/3"
-  },
-  {
-   "id": "task:orchestration-backlog-api-drift-audit",
-   "kind": "driver_task",
-   "name": "orchestration-backlog-api-drift-audit",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796311870,
-   "duration_s": null,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "missing",
-    "at": 1796311565,
-    "summary_present": false
-   },
-   "artifact": {
-    "state": "not_produced",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
    "attempts": "7/3"
   },
   {
@@ -760,47 +798,6 @@
     "tokens_out": null
    },
    "summary": "Post-remediation verification and [file] refresh. (1) Run the full test suite on current HEAD (ad45307): pytest (expect 15/15 green), tsc --noEmit, both vite builds. Confirm all [file]/",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-02T01:04",
-   "kind": "driver_task",
-   "name": "tick-2026-12-02T01:04",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796173679,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Triage and remediate the 27 non-HIGH findings from [file]. D-1 through D-4 (HIGH) are closed. Read the full drift report, list every remaining finding by ID/[file], then:",
    "attempts": "0/3"
   }
  ],
