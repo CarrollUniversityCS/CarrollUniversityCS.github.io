@@ -1,34 +1,34 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796306987,
+ "sampled_at": 1796309165,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796306987,
- "interactive_running": 3,
+ "last_activity_at": 1796309159,
+ "interactive_running": 2,
  "sessions": [
+  {
+   "src": "hermes",
+   "profile": "hermes",
+   "label": "hermes",
+   "sessions": 55,
+   "first_started_at": 1796057769,
+   "last_activity_at": 1796309159,
+   "active_sessions": 2,
+   "msgs": 2842,
+   "tools": 1478,
+   "active": true
+  },
   {
    "src": "claude",
    "profile": null,
    "label": "scripts-fleet-dash",
    "sessions": 2,
    "first_started_at": null,
-   "last_activity_at": 1796306987,
-   "active_sessions": 1,
+   "last_activity_at": 1796308123,
+   "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
-   "active": true
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "hermes",
-   "sessions": 62,
-   "first_started_at": 1796057769,
-   "last_activity_at": 1796306968,
-   "active_sessions": 2,
-   "msgs": 3110,
-   "tools": 1642,
-   "active": true
+   "active": false
   },
   {
    "src": "claude",
@@ -46,7 +46,7 @@
    "src": "claude",
    "profile": null,
    "label": "scripts-supreme-court",
-   "sessions": 82,
+   "sessions": 48,
    "first_started_at": null,
    "last_activity_at": 1796269402,
    "active_sessions": 0,
@@ -100,18 +100,6 @@
    "active_sessions": 0,
    "msgs": 97,
    "tools": 55,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "workspace",
-   "sessions": 4,
-   "first_started_at": null,
-   "last_activity_at": 1796220758,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
    "active": false
   }
  ]

@@ -1,18 +1,18 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796306987,
+ "sampled_at": 1796309165,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run efa44a62",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "opus",
    "start": 1796306497,
-   "duration_s": 490,
-   "last_activity_age_s": 0,
+   "duration_s": 1626,
+   "last_activity_age_s": 1042,
    "stale": false,
-   "usage": "36.8k out · 4.8M in",
-   "gist": "running"
+   "usage": "141.5k out · 21.3M in · $15.17",
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
@@ -21,7 +21,7 @@
    "model_chip": "opus",
    "start": 1796276410,
    "duration_s": 1734,
-   "last_activity_age_s": 28843,
+   "last_activity_age_s": 31021,
    "stale": true,
    "usage": "123.5k out · 15.3M in · $13.24",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796268472,
    "duration_s": 931,
-   "last_activity_age_s": 37584,
+   "last_activity_age_s": 39762,
    "stale": true,
    "usage": "85.9k out · 9.2M in · $6.55",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "sonnet",
    "start": 1796268300,
    "duration_s": 34,
-   "last_activity_age_s": 38653,
+   "last_activity_age_s": 40831,
    "stale": true,
    "usage": "2.3k out · 161.7k in · $0.16",
    "gist": "final reply sent"
@@ -86,13 +86,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796306497,
-   "last_event_at": 1796306987,
-   "duration_s": 490,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796308123,
+   "duration_s": 1626,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
@@ -109,10 +109,10 @@
     "complete": true,
     "missing": [],
     "model": "opus",
-    "tokens_in": 4800000,
-    "tokens_out": 36800
+    "tokens_in": 21300000,
+    "tokens_out": 141500
    },
-   "summary": "running",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
