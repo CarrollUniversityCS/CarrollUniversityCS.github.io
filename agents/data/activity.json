@@ -1,9 +1,9 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796258341,
+ "sampled_at": 1796258526,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796258330,
+ "last_activity_at": 1796258467,
  "interactive_running": 2,
  "sessions": [
   {
@@ -12,10 +12,10 @@
    "label": "hermes",
    "sessions": 79,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796258330,
+   "last_activity_at": 1796258467,
    "active_sessions": 2,
-   "msgs": 3817,
-   "tools": 2014,
+   "msgs": 3827,
+   "tools": 2021,
    "active": true
   },
   {

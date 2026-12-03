@@ -579,23 +579,25 @@ function lbHemicycle(seats) {
   const two = n >= 12;
   let k = 0;
   const put = (s, x, y) => { s.x = x; s.y = y; s.ph = ((++k * 7) % 11) / 11; };
+  if (chief) put(chief, 50, two ? 4 : 6);
   if (two) {
-    const OUT = [[12.7, 63], [24.4, 78], [34.2, 100]];
-    const INN = [[8.6, 132], [16.8, 141], [25, 151], [33, 163]];
-    if (chief) put(chief, 50, 20);
+    /* outer 7-seat arc (chief + 3/side, bowl rising to the edges) + inner tier
+       below it; inner x offsets sit 2-10% from outer ones, so inner starts
+       only after the outer seat blocks end (clearance math in the CSS notes). */
+    const OUT = [[10, 70], [20, 62], [30, 52]];
+    const INN = [[12, 176], [22, 168], [31, 158], [40, 148]];
     seats.slice(0, 6).forEach((s, i) => { const g = OUT[Math.floor(i / 2)], sgn = i % 2 ? -1 : 1; put(s, 50 + g[0] * sgn, g[1]); });
     seats.slice(6).forEach((s, i) => {
       const r = Math.floor(i / 2), sgn = i % 2 ? -1 : 1, g = INN[Math.min(3, r)];
-      put(s, 50 + (r > 3 ? 32.5 + 8 * (r - 3) : g[0]) * sgn, r > 3 ? 168 + 10 * (r - 3) : g[1]);
+      put(s, 50 + g[0] * sgn, r > 3 ? g[1] + 14 * (r - 3) : g[1]);
     });
-    return finish(342, true);
+    return finish(300, true);
   }
-  const step = n <= 7 ? 16 : 12.5;
-  if (chief) put(chief, 50, 52);
-  const rad = d => d * Math.PI / 180;
+  const m = Math.ceil(seats.length / 2);           // seats per side
+  const s0 = m <= 3 ? 13 : m === 4 ? 11 : 9;       // uniform column pitch ≥ content width + gap
   seats.forEach((s, i) => {
-    const th = step * (Math.floor(i / 2) + 1) * (i % 2 ? -1 : 1);
-    put(s, 50 + 45 * Math.sin(rad(th)), 206 - 150 * Math.cos(rad(th)));
+    const sgn = i % 2 ? -1 : 1, t = Math.floor(i / 2) + 1;
+    put(s, 50 + s0 * t * sgn, 58 + 70 * (t / m) * (t / m));
   });
   return finish(300, false);
   function finish(h, tw) {
@@ -833,7 +835,8 @@ function lbRenderBlockSeats(blk, frame) {
     const prevState = blk.sigs[s.id] ? String(blk.sigs[s.id]).split("|")[0] : null;
     el.style.setProperty("--x", s.x.toFixed(2) + "%"); el.style.setProperty("--y", s.y.toFixed(1) + "px");
     el.style.setProperty("--ph", s.ph); el.style.setProperty("--stag", s.stag);
-    el.className = "lb-seat st-" + s.state + (s.dissent ? " lb-dissent" : "") + (chief ? " lb-chief" : "");
+    el.className = "lb-seat st-" + s.state + (s.dissent ? " lb-dissent" : "") + (chief ? " lb-chief" : "") +
+      (s.x < 30 ? " lb-pop-l" : s.x > 70 ? " lb-pop-r" : "");
     $(".lb-vote", el).textContent = s.vote;
     el.classList.toggle("has-vote", !!s.vote);
     $(".lb-paid", el).classList.toggle("show", !!s.paid && frame.live);

@@ -286,8 +286,8 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
 .lb-block.lb-live .lb-gavel{color:var(--lb-del)}
 .lb-block.lb-stalled .lb-docket{border-color:var(--lb-abst)}
 .lb-seats{position:absolute;inset:0;z-index:2}
-.lb-seat{position:absolute;left:var(--x,50%);top:var(--y,0px);transform:translateX(-50%);width:96px;display:flex;flex-direction:column;
-  align-items:center;gap:1px;padding:3px 2px 5px;border-radius:12px;outline:none;color:var(--lb-seat-ink3);
+.lb-seat{position:absolute;left:var(--x,50%);top:var(--y,0px);transform:translateX(-50%);width:64px;display:flex;flex-direction:column;
+  align-items:center;gap:1px;padding:2px 1px 4px;border-radius:12px;outline:none;color:var(--lb-seat-ink3);
   transition:background-color .15s ease,box-shadow .15s ease}
 .lb-seat:hover,.lb-seat:focus-visible{background:var(--lb-chip-bg);z-index:20}
 .lb-seat:focus-visible{box-shadow:0 0 0 2px var(--lb-del)}
@@ -320,15 +320,19 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
   background:#fef3c7;color:#92400e;border-radius:5px;padding:1px 3px;line-height:1.3}
 .lb-paid.show{display:block}
 [data-theme="dark"] .lb-paid.show{background:rgba(251,191,36,.16);color:#fbbf24}
-.lb-pname{font-size:10.5px;font-weight:650;color:var(--lb-seat-ink2);max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  text-align:center;margin-top:calc(1px + var(--stag,0)*12px)}
-.lb-pfam{font-size:9px;color:var(--lb-seat-ink3);letter-spacing:.04em;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.lb-pname{font-size:10.5px;font-weight:650;color:var(--lb-seat-ink2);max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  text-align:center;margin-top:1px}
+.lb-pfam{font-size:9px;color:var(--lb-seat-ink3);letter-spacing:.04em;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .lb-pstate{font-family:var(--mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:9px;color:var(--lb-seat-ink3);white-space:nowrap}
 .lb-seat.st-sealed .lb-pstate,.lb-seat.st-del .lb-pstate{color:var(--lb-seat-ink2)}
 .lb-pop{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(2px);margin-top:2px;opacity:0;visibility:hidden;pointer-events:none;z-index:30;
   max-width:250px;min-width:150px;background:var(--lb-pop-bg);border:1px solid var(--lb-line);color:var(--lb-ink2);font-size:10.5px;line-height:1.45;
   padding:6px 9px;border-radius:8px;white-space:normal;text-align:center;box-shadow:0 6px 18px rgba(15,23,42,.18);transition:opacity .15s ease,transform .15s ease}
 .lb-seat:hover .lb-pop,.lb-seat:focus-visible .lb-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+/* edge seats: keep hover pop card inside the stage box */
+.lb-seat.lb-pop-l .lb-pop{left:0;transform:translateY(2px)}
+.lb-seat.lb-pop-r .lb-pop{left:auto;right:0;transform:translateY(2px)}
+.lb-seat.lb-pop-l:hover .lb-pop,.lb-seat.lb-pop-r:hover .lb-pop,.lb-seat.lb-pop-l:focus-visible .lb-pop,.lb-seat.lb-pop-r:focus-visible .lb-pop{transform:translateY(0)}
 .lb-stamp{animation:lb-stamp .7s ease}
 .lb-stamp::after{content:"";position:absolute;inset:-4px;border-radius:14px;border:2px solid var(--lb-seal);animation:lb-stamp-ring .7s ease forwards;pointer-events:none}
 .lb-ticker{text-align:center;font-size:12px;color:var(--lb-ink2);margin:10px 0 4px;min-height:1.3em;
