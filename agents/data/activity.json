@@ -1,10 +1,10 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796268538,
+ "sampled_at": 1796268723,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796268513,
- "interactive_running": 3,
+ "last_activity_at": 1796268715,
+ "interactive_running": 2,
  "sessions": [
   {
    "src": "claude",
@@ -12,8 +12,8 @@
    "label": "scripts-supreme-court",
    "sessions": 94,
    "first_started_at": null,
-   "last_activity_at": 1796268513,
-   "active_sessions": 2,
+   "last_activity_at": 1796268715,
+   "active_sessions": 1,
    "msgs": 0,
    "tools": 0,
    "active": true
@@ -121,18 +121,6 @@
    "sessions": 1,
    "first_started_at": null,
    "last_activity_at": 1796188022,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "scripts-driver",
-   "sessions": 2,
-   "first_started_at": null,
-   "last_activity_at": 1796182167,
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,

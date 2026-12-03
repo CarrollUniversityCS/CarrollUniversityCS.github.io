@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796268538,
+ "sampled_at": 1796268723,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -8,11 +8,11 @@
    "state": "ACTIVE",
    "model_chip": "sonnet",
    "start": 1796268472,
-   "duration_s": 66,
+   "duration_s": 251,
    "last_activity_age_s": 0,
    "stale": false,
-   "usage": "4.4k out · 374.7k in",
-   "gist": "running"
+   "usage": "16.9k out · 1.0M in",
+   "gist": "searching"
   },
   {
    "id": "run-1",
@@ -21,7 +21,7 @@
    "model_chip": "sonnet",
    "start": 1796268300,
    "duration_s": 34,
-   "last_activity_age_s": 204,
+   "last_activity_age_s": 389,
    "stale": false,
    "usage": "2.3k out · 161.7k in · $0.16",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796267512,
    "duration_s": 498,
-   "last_activity_age_s": 528,
+   "last_activity_age_s": 714,
    "stale": false,
    "usage": "48.4k out · 3.0M in · $2.57",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "sonnet",
    "start": 1796267543,
    "duration_s": 89,
-   "last_activity_age_s": 906,
+   "last_activity_age_s": 1091,
    "stale": false,
    "usage": "7.1k out · 904.9k in · $0.37",
    "gist": "final reply sent"
@@ -86,8 +86,8 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796268472,
-   "last_event_at": 1796268538,
-   "duration_s": 66,
+   "last_event_at": 1796268723,
+   "duration_s": 251,
    "in_progress": true,
    "outcome": "unknown",
    "agent_state": "running",
@@ -109,10 +109,10 @@
     "complete": true,
     "missing": [],
     "model": "sonnet",
-    "tokens_in": 374700,
-    "tokens_out": 4400
+    "tokens_in": 1000000,
+    "tokens_out": 16900
    },
-   "summary": "running",
+   "summary": "searching",
    "attempts": null
   },
   {
@@ -129,7 +129,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
@@ -160,7 +160,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796267512,
-   "last_event_at": 1796268010,
+   "last_event_at": 1796268009,
    "duration_s": 498,
    "in_progress": false,
    "outcome": "completed",
