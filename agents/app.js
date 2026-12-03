@@ -483,7 +483,7 @@ const LB_FALLBACK_IDS = {
   district: ["chief", "evidentiary", "functionalist", "textualist", "adversary", "reader", "nemo-ultra", "ernie", "gem-flash", "minimax", "glm5"],
   supreme: ["chief", "evidentiary", "functionalist", "textualist", "adversary", "reader", "risk", "sonnet", "haiku", "copilot", "nemo-ultra", "ernie", "gem-flash", "minimax", "glm5"],
 };
-const LB_PICK_KEY = "nagen…ench";
+const LB_PICK_KEY = "nagen.livebench.pick";
 function lbParams() {
   const q = new URLSearchParams(location.search), hq = location.hash.includes("?") ? new URLSearchParams(location.hash.slice(location.hash.indexOf("?") + 1)) : null;
   const get = k => q.get(k) ?? (hq ? hq.get(k) : null);
