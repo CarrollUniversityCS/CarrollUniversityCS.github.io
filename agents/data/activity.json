@@ -1,9 +1,9 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796267610,
+ "sampled_at": 1796267797,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796267611,
+ "last_activity_at": 1796267789,
  "interactive_running": 3,
  "sessions": [
   {
@@ -12,7 +12,7 @@
    "label": "scripts-supreme-court",
    "sessions": 92,
    "first_started_at": null,
-   "last_activity_at": 1796267611,
+   "last_activity_at": 1796267789,
    "active_sessions": 2,
    "msgs": 0,
    "tools": 0,
@@ -130,7 +130,7 @@
    "src": "claude",
    "profile": null,
    "label": "scripts-driver",
-   "sessions": 4,
+   "sessions": 2,
    "first_started_at": null,
    "last_activity_at": 1796182167,
    "active_sessions": 0,

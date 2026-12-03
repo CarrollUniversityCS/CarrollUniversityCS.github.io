@@ -1,35 +1,35 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-03T03:13:30Z",
+ "_generated": "2026-12-03T03:16:37Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
-  "cost_usd": 52.048,
-  "api_s": 3438,
+  "cost_usd": 52.419,
+  "api_s": 3504,
   "lines_added": 1473,
   "lines_removed": 283,
-  "sessions": 191,
+  "sessions": 192,
   "msgs": 3910,
   "tools": 2083,
-  "input": 139060475,
-  "output": 3894000,
-  "thinking": 2330086,
-  "cache_read": 12267206,
-  "cache_creation": 2844445
+  "input": 139060505,
+  "output": 3901109,
+  "thinking": 2332657,
+  "cache_read": 13118383,
+  "cache_creation": 2898158
  },
  "week": {
-  "cost_usd": 164.483,
-  "api_s": 11376,
+  "cost_usd": 164.854,
+  "api_s": 11442,
   "lines_added": 4713,
   "lines_removed": 434,
-  "sessions": 362,
+  "sessions": 363,
   "msgs": 7613,
   "tools": 3969,
-  "input": 515781205,
-  "output": 10422913,
-  "thinking": 5657043,
-  "cache_read": 27826286,
-  "cache_creation": 8081531
+  "input": 515781235,
+  "output": 10430022,
+  "thinking": 5659614,
+  "cache_read": 28677463,
+  "cache_creation": 8135244
  },
  "by_project": [
   {
@@ -49,18 +49,18 @@
   },
   {
    "label": "scripts-supreme-court",
-   "cost_usd": 39.409,
-   "api_s": 4860,
+   "cost_usd": 39.78,
+   "api_s": 4926,
    "lines_added": 0,
    "lines_removed": 0,
-   "sessions": 152,
+   "sessions": 153,
    "msgs": 0,
    "tools": 0,
-   "input": 872221,
-   "output": 615807,
-   "thinking": 246351,
-   "cache_read": 1758092,
-   "cache_creation": 4611201
+   "input": 872251,
+   "output": 622916,
+   "thinking": 248922,
+   "cache_read": 2609269,
+   "cache_creation": 4664914
   },
   {
    "label": "scratch-claude-audit-court",
@@ -184,6 +184,26 @@
   }
  ],
  "sessions": [
+  {
+   "label": "scripts-supreme-court",
+   "started_at": 1796267542244,
+   "dur_s": 89,
+   "cost_real": 0.3711,
+   "cost_est": 0.0,
+   "msgs": 0,
+   "tools": 0,
+   "src": "claude",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "tokens": {
+    "input": 30,
+    "output": 7109,
+    "thinking": 2571,
+    "cache_read": 851177,
+    "cache_creation": 53713
+   }
+  },
   {
    "label": "scripts-supreme-court",
    "started_at": 1796266699544,
@@ -985,27 +1005,6 @@
     "thinking": 10735,
     "cache_read": 0,
     "cache_creation": 0
-   }
-  },
-  {
-   "label": "hub-site",
-   "started_at": 1796237199458,
-   "dur_s": 1044,
-   "cost_real": 3.112,
-   "cost_est": 0.0,
-   "msgs": 0,
-   "tools": 0,
-   "src": "claude",
-   "models": [
-    "claude-fable-5-2",
-    "claude-sonnet-5-5"
-   ],
-   "tokens": {
-    "input": 139419,
-    "output": 71016,
-    "thinking": 15081,
-    "cache_read": 4393386,
-    "cache_creation": 140650
    }
   }
  ],
@@ -7275,12 +7274,12 @@
    },
    {
     "d": "2026-12-02",
-    "runs": 191.0,
+    "runs": 192.0,
     "ms": 3910.0,
     "tc": 2083.0,
-    "api": 2770.0,
+    "api": 2771.0,
     "cost": {
-     "scripts-supreme-court": 17.1428,
+     "scripts-supreme-court": 17.5139,
      "other": 13.3262
     },
     "ce": {
@@ -7290,33 +7289,33 @@
     "tok": {
      "hermes": 138702272,
      "home": 5241629,
-     "scripts-supreme-court": 592029,
+     "scripts-supreme-court": 601739,
      "other": 748631
     },
     "inp": {
      "hermes": 133207889,
      "home": 5088799,
-     "scripts-supreme-court": 309787,
+     "scripts-supreme-court": 309817,
      "other": 454000
     },
     "out": {
      "hermes": 3385500,
      "home": 95373,
-     "scripts-supreme-court": 202618,
+     "scripts-supreme-court": 209727,
      "other": 210509
     },
     "rsn": {
      "hermes": 2108883,
      "home": 57457,
-     "scripts-supreme-court": 79624,
+     "scripts-supreme-court": 82195,
      "other": 84122
     },
     "cr": {
-     "scripts-supreme-court": 969584,
+     "scripts-supreme-court": 1820761,
      "other": 11297622
     },
     "cc": {
-     "scripts-supreme-court": 2238068,
+     "scripts-supreme-court": 2291781,
      "other": 606377
     }
    }
@@ -13540,18 +13539,32 @@
     },
     {
      "h": 21,
-     "runs": 0,
-     "ms": 0,
-     "tc": 0,
-     "api": 0,
-     "cost": {},
+     "runs": 1.0,
+     "ms": 0.0,
+     "tc": 0.0,
+     "api": 1.0,
+     "cost": {
+      "scripts-supreme-court": 0.3711
+     },
      "ce": {},
-     "tok": {},
-     "inp": {},
-     "out": {},
-     "rsn": {},
-     "cr": {},
-     "cc": {}
+     "tok": {
+      "scripts-supreme-court": 9710
+     },
+     "inp": {
+      "scripts-supreme-court": 30
+     },
+     "out": {
+      "scripts-supreme-court": 7109
+     },
+     "rsn": {
+      "scripts-supreme-court": 2571
+     },
+     "cr": {
+      "scripts-supreme-court": 851177
+     },
+     "cc": {
+      "scripts-supreme-court": 53713
+     }
     },
     {
      "h": 22,
@@ -13588,10 +13601,10 @@
   "models": [
    {
     "m": "claude-sonnet-5-5",
-    "s": 56,
-    "tok": 6408728,
+    "s": 57,
+    "tok": 6418438,
     "est": 0.0,
-    "real": 250.87
+    "real": 251.24
    },
    {
     "m": "qwen3",
