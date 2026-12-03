@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T02:02:27Z",
+ "_generated": "2026-12-03T02:05:32Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1060,6 +1060,36 @@
    ],
    "overturning_precedent": false,
    "ruled_at": "2026-12-03T01:57:41Z"
+  },
+  {
+   "id": "pathway1-direction",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 0,
+    "cast": [
+     "ernie",
+     "functionalist",
+     "glm5",
+     "minimax",
+     "nemo-ultra",
+     "reader",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 4
+   },
+   "settled": true,
+   "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v1-cert",
+   "tolerated_dissents": [],
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": false,
+   "ruled_at": "2026-12-03T02:05:29Z"
   }
  ],
  "pending": [
@@ -1221,8 +1251,8 @@
   }
  ],
  "stats": {
-  "cases_ruled": 28,
-  "district_final": 0,
+  "cases_ruled": 29,
+  "district_final": 1,
   "cert_pending": 3,
   "contested_or_appeal": 8,
   "pending_total": 26,

@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-03T02:02:25Z",
+ "_generated": "2026-12-03T02:05:31Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -1013,10 +1013,10 @@
   }
  ],
  "court": {
-  "ballots": 225,
-  "errors": 34,
-  "median_s": 48.4,
-  "p95_s": 294.8
+  "ballots": 226,
+  "errors": 35,
+  "median_s": 49.0,
+  "p95_s": 301.9
  },
  "series": {
   "projects": [
