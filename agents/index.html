@@ -4,51 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Hermes fleet</title>
-<link rel="stylesheet" href="./styles.css">
+<title>Hermes · To do and done</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<div class="shell">
-  <aside class="side" aria-label="Primary">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-t">Hermes</span></div>
-    <nav class="nav">
-      <a href="#/overview" data-page="overview">Overview</a>
-      <a href="./todo.html">To do</a>
-      <a href="#/agents" data-page="agents">Agents</a>
-      <a href="court.html">Court</a>
-      <a href="#/spend" data-page="spend">Spend</a>
-      <a href="#/activity" data-page="activity">Activity</a>
-    </nav>
-    <button class="btn side-search" data-act="palette">Search <kbd>Ctrl K</kbd></button>
-    <details class="gloss">
-      <summary>How to read statuses</summary>
-      <dl id="glossary"></dl>
-    </details>
-  </aside>
-  <main class="main">
-    <header class="top">
-      <div class="top-l">
-        <h1 id="page-title">Overview</h1>
-        <p class="top-sub" id="sampled">Awaiting first sample</p>
-      </div>
-      <div class="top-r">
-        <span id="fresh-badge" class="fbadge fbadge-unknown">Unknown</span>
-        <button class="btn" data-act="refresh" title="Re-reads the published data files in this browser only">Refresh</button>
-        <button class="btn btn-quiet" id="btn-pause" data-act="pause" aria-pressed="false">Pause auto-refresh</button>
-      </div>
-    </header>
-    <div id="banner"></div>
-    <div id="view" class="view" aria-live="polite"></div>
-  </main>
-</div>
-<div id="backdrop" class="backdrop"></div>
-<aside id="drawer" class="drawer" aria-hidden="true"></aside>
-<div id="palette" class="palette" role="dialog" aria-label="Search">
-  <div class="pal-box">
-    <input id="pal-input" type="search" placeholder="Search agents, projects..." autocomplete="off" aria-label="Search">
-    <ul id="pal-list" role="listbox"></ul>
-  </div>
-</div>
-<script src="./app.js"></script>
+<header class="bar-top"><div class="bar-in">
+  <a class="brand" href="./"><i aria-hidden="true">H</i><span>Hermes</span></a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./" aria-current="page">To do &amp; done</a>
+    <a href="./court.html">Court</a>
+    <a href="./spend.html">Spend</a>
+  </nav>
+  <span class="stamp" id="stamp"></span>
+</div></header>
+<main class="page narrow" id="page">
+  <p class="empty" id="loading">Loading…</p>
+  <noscript><p class="empty">This page needs JavaScript to read the published data files.</p></noscript>
+</main>
+<script src="./home.js"></script>
 </body>
 </html>

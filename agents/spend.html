@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hermes · Spend</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="bar-top"><div class="bar-in">
+  <a class="brand" href="./"><i aria-hidden="true">H</i><span>Hermes</span></a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./">To do &amp; done</a>
+    <a href="./court.html">Court</a>
+    <a href="./spend.html" aria-current="page">Spend</a>
+  </nav>
+</div></header>
+<main class="page">
+  <div class="head-row">
+    <div><h1 class="page-h">Spend &amp; tokens</h1><p class="page-sub" id="asof">Loading…</p></div>
+    <div class="top-r"><button class="btn" type="button" data-act="reload" title="Reads the published usage file again">Reload</button></div>
+  </div>
+  <div id="view" class="view" aria-live="polite"></div>
+  <noscript><p class="empty">This page needs JavaScript to read the published usage file.</p></noscript>
+</main>
+<script src="./spend.js"></script>
+</body>
+</html>

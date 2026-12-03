@@ -4,38 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Court · Hermes fleet</title>
-<link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./court.css">
+<title>Hermes · Court</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<div class="shell">
-  <aside class="side" aria-label="Primary">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-t">Hermes</span></div>
-    <nav class="nav">
-      <a href="./#/overview">Overview</a>
-      <a href="./todo.html">To do</a>
-      <a href="./#/agents">Agents</a>
-      <a href="./court.html" class="is-on" aria-current="page">Court</a>
-      <a href="./#/spend">Spend</a>
-      <a href="./#/activity">Activity</a>
-    </nav>
-  </aside>
-  <main class="main">
-    <header class="top">
-      <div class="top-l">
-        <h1>Court</h1>
-        <p class="top-sub" id="asof">Loading docket…</p>
-      </div>
-      <div class="top-r">
-        <button class="btn" type="button" id="reload" title="This page reads the published docket once; reload to read it again">Reload</button>
-      </div>
-    </header>
-    <div id="court" class="view" aria-live="polite">
-      <noscript><section class="card"><p class="empty">This page needs JavaScript to read the published docket file.</p></section></noscript>
-    </div>
-  </main>
-</div>
+<header class="bar-top"><div class="bar-in">
+  <a class="brand" href="./"><i aria-hidden="true">H</i><span>Hermes</span></a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./">To do &amp; done</a>
+    <a href="./court.html" aria-current="page">Court</a>
+    <a href="./spend.html">Spend</a>
+  </nav>
+</div></header>
+<main class="page">
+  <div class="head-row">
+    <div><h1 class="page-h">Court</h1><p class="page-sub" id="asof">Loading docket…</p></div>
+    <div class="top-r"><button class="btn" type="button" id="reload" title="This page reads the published docket once; reload to read it again">Reload</button></div>
+  </div>
+  <div id="court" class="view" aria-live="polite">
+    <noscript><section class="card"><p class="empty">This page needs JavaScript to read the published docket file.</p></section></noscript>
+  </div>
+</main>
 <script src="./court.js"></script>
 </body>
 </html>
