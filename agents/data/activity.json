@@ -1,9 +1,9 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796276505,
+ "sampled_at": 1796276690,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796276505,
+ "last_activity_at": 1796276559,
  "interactive_running": 2,
  "sessions": [
   {
@@ -12,7 +12,7 @@
    "label": "scripts",
    "sessions": 5,
    "first_started_at": null,
-   "last_activity_at": 1796276505,
+   "last_activity_at": 1796276559,
    "active_sessions": 1,
    "msgs": 0,
    "tools": 0,
