@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T02:05:32Z",
+ "_generated": "2026-12-03T02:08:38Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1089,7 +1089,7 @@
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
-   "ruled_at": "2026-12-03T02:05:29Z"
+   "ruled_at": "2026-12-03T02:06:21Z"
   }
  ],
  "pending": [
