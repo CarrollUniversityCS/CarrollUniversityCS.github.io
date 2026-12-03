@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796261490,
+ "sampled_at": 1796261678,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -32,10 +32,10 @@
    "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "Audit os-lit work",
-   "last_activity_at": 1796261452,
-   "last_activity_age_s": 38,
-   "calls": 17,
+   "gist": "terminal command running (20s elapsed)",
+   "last_activity_at": 1796261671,
+   "last_activity_age_s": 7,
+   "calls": 50,
    "agent_state": "running",
    "freshness": "current",
    "stalled": false,
@@ -57,7 +57,7 @@
    "waiting_on_pi": true,
    "gist": null,
    "last_activity_at": 1796237023,
-   "last_activity_age_s": 24467,
+   "last_activity_age_s": 24656,
    "last_tick_at": 1796261450,
    "children_supervised": 2,
    "agent_state": "unknown",
@@ -84,7 +84,7 @@
    "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 24 more task(s) open; last report 6.8h ago: outcome missing_report (no summary text)",
    "open_tasks": 25,
    "last_activity_at": 1796237144,
-   "last_activity_age_s": 24346,
+   "last_activity_age_s": 24534,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": false,
@@ -107,10 +107,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 7.2h ago: Audited 2026-11-28..12-02 (18 commits; pro…",
+   "gist": "waiting for next dispatch “Merge readiness assessment for hardening branch (backlog item 3). Run the FULL test suite on the har” (attempt 0/3, accepted); 2 more task(s) open; last report 7.3h ago: Audited 2026-11-28..12-02 (18 commits; pro…",
    "open_tasks": 3,
    "last_activity_at": 1796235644,
-   "last_activity_age_s": 25846,
+   "last_activity_age_s": 26034,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -136,7 +136,7 @@
    "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 1.1d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796164474,
-   "last_activity_age_s": 97016,
+   "last_activity_age_s": 97204,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -203,7 +203,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 81060,
+   "last_activity_age_s": 81249,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -225,7 +225,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 210211,
+   "last_activity_age_s": 210399,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -530,9 +530,9 @@
   }
  ],
  "court_branch": {
-  "status": "IDLE",
-  "case_id": "court-queue-source-of-truth",
-  "chip": "OPINION"
+  "status": "RUNNING",
+  "case_id": "pathway1-direction",
+  "chip": "CONVENING"
  },
  "dispatch": [
   {
