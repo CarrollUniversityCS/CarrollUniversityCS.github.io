@@ -1,53 +1,53 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796268168,
+ "sampled_at": 1796268353,
  "delegated_runs": [
   {
    "id": "run-0",
-   "name": "one-shot run 7904976d",
+   "name": "one-shot run 545b47a3",
    "state": "ACTIVE",
    "model_chip": "sonnet",
-   "start": 1796267512,
-   "duration_s": 656,
+   "start": 1796268300,
+   "duration_s": 52,
    "last_activity_age_s": 0,
    "stale": false,
-   "usage": "48.4k out · 3.0M in · $2.57",
+   "usage": "2.3k out · 161.7k in · $0.16",
    "gist": "writing a reply"
   },
   {
    "id": "run-1",
+   "name": "one-shot run 7904976d",
+   "state": "FINISHED",
+   "model_chip": "sonnet",
+   "start": 1796267512,
+   "duration_s": 498,
+   "last_activity_age_s": 343,
+   "stale": false,
+   "usage": "48.4k out · 3.0M in · $2.57",
+   "gist": "final reply sent"
+  },
+  {
+   "id": "run-2",
    "name": "one-shot run 42bd5c47",
    "state": "FINISHED",
    "model_chip": "sonnet",
    "start": 1796267543,
    "duration_s": 89,
-   "last_activity_age_s": 536,
+   "last_activity_age_s": 721,
    "stale": false,
    "usage": "7.1k out · 904.9k in · $0.37",
    "gist": "final reply sent"
   },
   {
-   "id": "run-2",
+   "id": "run-3",
    "name": "one-shot run 0516fc0b",
    "state": "FINISHED",
    "model_chip": "sonnet",
    "start": 1796266700,
    "duration_s": 13,
-   "last_activity_age_s": 1455,
+   "last_activity_age_s": 1639,
    "stale": false,
    "usage": "1.3k out · 242.3k in · $0.98",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-3",
-   "name": "one-shot run 7078adda",
-   "state": "FINISHED",
-   "model_chip": "sonnet",
-   "start": 1796265535,
-   "duration_s": 10,
-   "last_activity_age_s": 2623,
-   "stale": true,
-   "usage": "1.2k out · 5.8k in · $0.03",
    "gist": "final reply sent"
   }
  ],
@@ -81,13 +81,13 @@
   {
    "id": "run-0",
    "kind": "one_shot",
-   "name": "one-shot run 7904976d",
+   "name": "one-shot run 545b47a3",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796267512,
-   "last_event_at": 1796268168,
-   "duration_s": 656,
+   "started_at": 1796268300,
+   "last_event_at": 1796268353,
+   "duration_s": 52,
    "in_progress": true,
    "outcome": "unknown",
    "agent_state": "running",
@@ -109,14 +109,51 @@
     "complete": true,
     "missing": [],
     "model": "sonnet",
-    "tokens_in": 3000000,
-    "tokens_out": 48400
+    "tokens_in": 161700,
+    "tokens_out": 2300
    },
    "summary": "writing a reply",
    "attempts": null
   },
   {
    "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run 7904976d",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796267512,
+   "last_event_at": 1796268010,
+   "duration_s": 498,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "sonnet",
+    "tokens_in": 3000000,
+    "tokens_out": 48400
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-2",
    "kind": "one_shot",
    "name": "one-shot run 42bd5c47",
    "agent": "Default Agent",
@@ -153,14 +190,14 @@
    "attempts": null
   },
   {
-   "id": "run-2",
+   "id": "run-3",
    "kind": "one_shot",
    "name": "one-shot run 0516fc0b",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796266700,
-   "last_event_at": 1796266713,
+   "last_event_at": 1796266714,
    "duration_s": 13,
    "in_progress": false,
    "outcome": "completed",
@@ -185,43 +222,6 @@
     "model": "sonnet",
     "tokens_in": 242300,
     "tokens_out": 1300
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-3",
-   "kind": "one_shot",
-   "name": "one-shot run 7078adda",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796265535,
-   "last_event_at": 1796265545,
-   "duration_s": 10,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "sonnet",
-    "tokens_in": 5800,
-    "tokens_out": 1200
    },
    "summary": "final reply sent",
    "attempts": null
