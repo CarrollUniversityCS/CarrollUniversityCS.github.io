@@ -382,7 +382,7 @@ button.lb-chip:hover{border-color:var(--lb-del);color:var(--lb-del)}
   .lb-seat .lb-pop{top:auto;bottom:100%;margin-bottom:4px}
   .lb-block.lb-two .lb-seat.lb-chief{grid-column:1/-1}
   .lb-tabs{flex-wrap:wrap}
-  .lb-track{flex-direction:column}
+  .lb-track{flex-direction:column;flex-wrap:nowrap}
   .lb-arr{display:none}
   .lb-lane{flex:1 1 auto}
   .lb-banner{font-size:12.5px;padding:8px 12px}
