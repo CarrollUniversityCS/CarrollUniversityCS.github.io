@@ -1,34 +1,34 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796266683,
+ "sampled_at": 1796266869,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796266647,
- "interactive_running": 1,
+ "last_activity_at": 1796266713,
+ "interactive_running": 2,
  "sessions": [
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "scripts-supreme-court",
+   "sessions": 90,
+   "first_started_at": null,
+   "last_activity_at": 1796266713,
+   "active_sessions": 1,
+   "msgs": 0,
+   "tools": 0,
+   "active": true
+  },
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
    "sessions": 77,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796266647,
+   "last_activity_at": 1796266708,
    "active_sessions": 1,
-   "msgs": 3769,
-   "tools": 1989,
+   "msgs": 3772,
+   "tools": 1990,
    "active": true
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "scripts-supreme-court",
-   "sessions": 89,
-   "first_started_at": null,
-   "last_activity_at": 1796265544,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
   },
   {
    "src": "hermes",
@@ -130,24 +130,12 @@
    "src": "claude",
    "profile": null,
    "label": "scripts-driver",
-   "sessions": 6,
+   "sessions": 4,
    "first_started_at": null,
    "last_activity_at": 1796182167,
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "os-lit",
-   "label": "os-lit",
-   "sessions": 1,
-   "first_started_at": 1796050525,
-   "last_activity_at": 1796180429,
-   "active_sessions": 0,
-   "msgs": 108,
-   "tools": 49,
    "active": false
   }
  ]
