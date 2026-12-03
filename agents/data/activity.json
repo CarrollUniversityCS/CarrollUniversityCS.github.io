@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796304487,
+ "sampled_at": 1796304673,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1796278711,
@@ -22,7 +22,7 @@
    "src": "claude",
    "profile": null,
    "label": "scripts",
-   "sessions": 4,
+   "sessions": 1,
    "first_started_at": null,
    "last_activity_at": 1796278144,
    "active_sessions": 0,
