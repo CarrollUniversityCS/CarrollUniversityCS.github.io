@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796269279,
+ "sampled_at": 1796269464,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -8,11 +8,11 @@
    "state": "ACTIVE",
    "model_chip": "sonnet",
    "start": 1796268472,
-   "duration_s": 807,
+   "duration_s": 992,
    "last_activity_age_s": 0,
    "stale": false,
-   "usage": "73.4k out · 7.5M in",
-   "gist": "editing"
+   "usage": "85.9k out · 9.2M in · $6.55",
+   "gist": "writing a reply"
   },
   {
    "id": "run-1",
@@ -21,7 +21,7 @@
    "model_chip": "sonnet",
    "start": 1796268300,
    "duration_s": 34,
-   "last_activity_age_s": 945,
+   "last_activity_age_s": 1130,
    "stale": false,
    "usage": "2.3k out · 161.7k in · $0.16",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796267512,
    "duration_s": 498,
-   "last_activity_age_s": 1269,
+   "last_activity_age_s": 1454,
    "stale": false,
    "usage": "48.4k out · 3.0M in · $2.57",
    "gist": "final reply sent"
@@ -45,8 +45,8 @@
    "model_chip": "sonnet",
    "start": 1796267543,
    "duration_s": 89,
-   "last_activity_age_s": 1647,
-   "stale": false,
+   "last_activity_age_s": 1832,
+   "stale": true,
    "usage": "7.1k out · 904.9k in · $0.37",
    "gist": "final reply sent"
   }
@@ -86,8 +86,8 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796268472,
-   "last_event_at": 1796269279,
-   "duration_s": 807,
+   "last_event_at": 1796269464,
+   "duration_s": 992,
    "in_progress": true,
    "outcome": "unknown",
    "agent_state": "running",
@@ -109,10 +109,10 @@
     "complete": true,
     "missing": [],
     "model": "sonnet",
-    "tokens_in": 7500000,
-    "tokens_out": 73400
+    "tokens_in": 9200000,
+    "tokens_out": 85900
    },
-   "summary": "editing",
+   "summary": "writing a reply",
    "attempts": null
   },
   {
@@ -203,7 +203,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
