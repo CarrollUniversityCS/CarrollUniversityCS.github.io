@@ -1,5 +1,6 @@
 {
- "_generated": "2026-12-03T13:43:37Z",
+ "_generated": "2026-12-03T13:45:54Z",
+ "generated_at": 1796305554,
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -14,7 +15,7 @@
     "glm5"
    ],
    "cost": "$0 (free-tier weights)",
-   "role": "Default venue for every research/design case."
+   "role": "Default venue for every research/design case. 7 one-per-family seats; a ruling settles (final) unless contested by: more than 1 confident dissent (>= 0.7), a criterion spread >= 3, a bad_evidence flag raised by 2+ seats, fewer than 2/3 of cast votes affirming, fewer than 4 cast votes, or the 1-in-5 random audit. A single seat's flag is advisory only: recorded, never contesting."
   },
   {
    "name": "Certiorari (PI gate)",
@@ -38,7 +39,7 @@
     "glm5"
    ],
    "cost": "Claude 4h window + Copilot premium",
-   "role": "Granted-cert appeals, direct cert, precedent overturns."
+   "role": "Granted-cert appeals, direct cert, precedent overturns. District bench plus the 4 paid CLI seats; Risk + Pragmatist both voting REWORK fails the case (double-reject veto). Finality of supreme rulings is the unchanged v1-cert diagnostic."
   },
   {
    "name": "PI (constitution)",
@@ -186,6 +187,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -194,6 +197,10 @@
     "textualist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T02:32:18Z"
   },
   {
@@ -218,6 +225,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -225,6 +234,10 @@
     "evidentiary"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T05:55:14Z"
   },
   {
@@ -249,11 +262,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T06:13:42Z"
   },
   {
@@ -279,6 +298,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -286,6 +307,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T07:51:24Z"
   },
   {
@@ -311,6 +336,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -319,6 +346,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T07:52:07Z"
   },
   {
@@ -344,11 +375,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T07:52:38Z"
   },
   {
@@ -374,11 +411,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T15:06:05Z"
   },
   {
@@ -403,6 +446,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -411,6 +456,10 @@
     "sonnet"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T16:03:03Z"
   },
   {
@@ -435,6 +484,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -444,6 +495,10 @@
     "textualist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T20:47:16Z"
   },
   {
@@ -469,6 +524,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -477,6 +534,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T20:53:47Z"
   },
   {
@@ -502,6 +563,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -510,6 +573,10 @@
     "haiku"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T22:59:32Z"
   },
   {
@@ -536,11 +603,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T23:02:54Z"
   },
   {
@@ -567,6 +640,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -574,6 +649,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-01T23:06:19Z"
   },
   {
@@ -600,6 +679,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -607,6 +688,10 @@
     "haiku"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T14:24:06Z"
   },
   {
@@ -633,6 +718,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -640,6 +727,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T14:39:05Z"
   },
   {
@@ -666,11 +757,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T14:45:09Z"
   },
   {
@@ -694,11 +791,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T15:43:58Z"
   },
   {
@@ -722,6 +825,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -729,6 +834,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T15:49:39Z"
   },
   {
@@ -751,11 +860,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T15:56:46Z"
   },
   {
@@ -778,6 +893,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": null,
+   "finality_version": null,
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
@@ -785,6 +902,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T16:04:18Z"
   },
   {
@@ -808,6 +929,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": "v0",
+   "finality_version": "v0",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 5,
    "random_appel": false,
@@ -815,6 +938,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T16:08:03Z"
   },
   {
@@ -837,11 +964,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": "v0",
+   "finality_version": "v0",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 1,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T16:13:42Z"
   },
   {
@@ -865,6 +998,8 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": "v0",
+   "finality_version": "v0",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 10,
    "random_appel": false,
@@ -873,6 +1008,10 @@
     "textualist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T16:20:11Z"
   },
   {
@@ -897,6 +1036,8 @@
    "appeal_required": true,
    "cert_status": "granted",
    "finality_test": "v1-cert",
+   "finality_version": "v1-cert",
+   "advisory_flags": 0,
    "tolerated_dissents": [
     "functionalist"
    ],
@@ -904,6 +1045,10 @@
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T18:11:33Z"
   },
   {
@@ -930,6 +1075,8 @@
    "appeal_required": false,
    "cert_status": "denied",
    "finality_test": "v1-cert",
+   "finality_version": "v1-cert",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 1,
    "random_appel": false,
@@ -939,6 +1086,10 @@
     "minimax"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-02T22:43:31Z"
   },
   {
@@ -964,6 +1115,8 @@
    "appeal_required": true,
    "cert_status": "pending",
    "finality_test": "v1-cert",
+   "finality_version": "v1-cert",
+   "advisory_flags": 0,
    "tolerated_dissents": [
     "functionalist"
    ],
@@ -973,6 +1126,10 @@
     "functionalist"
    ],
    "overturning_precedent": true,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-03T01:45:57Z"
   },
   {
@@ -999,6 +1156,8 @@
    "appeal_required": true,
    "cert_status": "pending",
    "finality_test": "v1-cert",
+   "finality_version": "v1-cert",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 1,
    "random_appel": false,
@@ -1006,6 +1165,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-03T01:57:41Z"
   },
   {
@@ -1031,11 +1194,17 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": "v1-cert",
+   "finality_version": "v1-cert",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-03T02:06:21Z"
   },
   {
@@ -1062,6 +1231,8 @@
    "appeal_required": true,
    "cert_status": "pending",
    "finality_test": "v1-cert",
+   "finality_version": "v1-cert",
+   "advisory_flags": 0,
    "tolerated_dissents": [
     "functionalist"
    ],
@@ -1071,6 +1242,10 @@
     "functionalist"
    ],
    "overturning_precedent": false,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-03T02:48:00Z"
   },
   {
@@ -1096,174 +1271,187 @@
    "appeal_required": false,
    "cert_status": null,
    "finality_test": "v2-tiered",
+   "finality_version": "v2-tiered",
+   "advisory_flags": 0,
    "tolerated_dissents": [],
    "reasons_count": 0,
    "random_appel": false,
    "dissent_seats": [],
    "overturning_precedent": true,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
    "ruled_at": "2026-12-03T05:32:01Z"
   }
  ],
  "pending": [
   {
-   "id": "oslit-g03-ieee-scope",
-   "state": "cert-granted",
-   "evidence": true,
-   "updated": "2026-12-02T18:11:33Z"
-  },
-  {
    "id": "heph-disclosure-instrument",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:47:21Z"
   },
   {
    "id": "heph-e3-episode-unit",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:50:02Z"
   },
   {
    "id": "heph-envelope-verdicts",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:31:44Z"
   },
   {
    "id": "heph-fidelity-assurance",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:40:22Z"
   },
   {
    "id": "heph-holdout-outcome",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:54:20Z"
   },
   {
    "id": "heph-silent-mutation-grammar",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:38:42Z"
   },
   {
    "id": "heph-time-on-task",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:41:45Z"
   },
   {
    "id": "heph-voice-first-r6",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:54:42Z"
   },
   {
    "id": "oslit-am04-ratification",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:35:33Z"
   },
   {
    "id": "oslit-comparator-sequencing",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:26:19Z"
   },
   {
    "id": "oslit-coverage-stack",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:24:48Z"
   },
   {
    "id": "oslit-fulltext-tier",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:20:55Z"
   },
   {
    "id": "oslit-seed-lock-drift",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:21:52Z"
   },
   {
    "id": "oslit-sensitivity-owed",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:30:54Z"
   },
   {
    "id": "oslit-venue-series-cap",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:35:00Z"
   },
   {
    "id": "oslit-window-tail",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T14:26:29Z"
   },
   {
    "id": "pw-archive-pathway",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:52:00Z"
   },
   {
    "id": "pw-atom-t0-source",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:57:40Z"
   },
   {
    "id": "pw-comparison-arm-hold",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T23:08:01Z"
   },
   {
    "id": "pw-data-descriptor",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-03T01:59:08Z"
   },
   {
    "id": "pw-due-date-burst-rule",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:54:19Z"
   },
   {
    "id": "pw-mirror-crosscheck",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:44:42Z"
   },
   {
    "id": "pw-provenance-stack",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:54:44Z"
   },
   {
    "id": "pw-vendor-advisory-family",
-   "state": "drafted",
+   "state": "queued",
    "evidence": true,
    "updated": "2026-12-02T22:56:47Z"
   }
  ],
+ "supreme_queue": {
+  "known": true,
+  "error": null,
+  "file_present": false,
+  "waiting": 0,
+  "items": [],
+  "granted_unqueued": [
+   "oslit-g03-ieee-scope"
+  ]
+ },
  "stats": {
   "cases_ruled": 30,
   "district_final": 2,
   "cert_pending": 3,
   "contested_or_appeal": 8,
-  "pending_total": 25,
-  "pending_draft": 24,
+  "pending_total": 24,
+  "pending_draft": 0,
+  "pending_queued": 24,
   "pending_staged": 0,
-  "cert_granted_waiting": 1
+  "cert_granted_waiting": 1,
+  "supreme_queue_waiting": 0,
+  "cert_granted_unqueued": 1
  }
 }
