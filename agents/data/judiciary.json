@@ -1,6 +1,6 @@
 {
- "_generated": "2026-12-03T13:48:59Z",
- "generated_at": 1796305739,
+ "_generated": "2026-12-03T13:52:03Z",
+ "generated_at": 1796305923,
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1247,6 +1247,41 @@
     "ref": null
    },
    "ruled_at": "2026-12-03T02:48:00Z"
+  },
+  {
+   "id": "pw-dec5-landing-window",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 6,
+    "rework": 0,
+    "cast": [
+     "ernie",
+     "evidentiary",
+     "functionalist",
+     "glm5",
+     "nemo-ultra",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": true,
+   "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v2-tiered",
+   "finality_version": "v2-tiered",
+   "advisory_flags": 0,
+   "tolerated_dissents": [],
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": true,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
+   "ruled_at": "2026-12-03T13:50:12Z"
   }
  ],
  "pending": [
@@ -1371,12 +1406,6 @@
    "updated": "2026-12-03T01:59:08Z"
   },
   {
-   "id": "pw-dec5-landing-window",
-   "state": "queued",
-   "evidence": true,
-   "updated": "2026-12-02T23:02:39Z"
-  },
-  {
    "id": "pw-due-date-burst-rule",
    "state": "queued",
    "evidence": true,
@@ -1421,13 +1450,13 @@
   "granted_unqueued": []
  },
  "stats": {
-  "cases_ruled": 29,
-  "district_final": 1,
+  "cases_ruled": 30,
+  "district_final": 2,
   "cert_pending": 3,
   "contested_or_appeal": 8,
-  "pending_total": 26,
+  "pending_total": 25,
   "pending_draft": 0,
-  "pending_queued": 25,
+  "pending_queued": 24,
   "pending_staged": 1,
   "cert_granted_waiting": 1,
   "supreme_queue_waiting": 1,
