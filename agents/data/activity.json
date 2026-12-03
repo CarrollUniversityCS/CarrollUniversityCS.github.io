@@ -1,9 +1,9 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796267983,
+ "sampled_at": 1796268168,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796267982,
+ "last_activity_at": 1796268009,
  "interactive_running": 1,
  "sessions": [
   {
@@ -12,7 +12,7 @@
    "label": "scripts-supreme-court",
    "sessions": 92,
    "first_started_at": null,
-   "last_activity_at": 1796267982,
+   "last_activity_at": 1796268009,
    "active_sessions": 1,
    "msgs": 0,
    "tools": 0,
