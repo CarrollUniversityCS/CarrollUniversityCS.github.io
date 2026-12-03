@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796272983,
+ "sampled_at": 1796273168,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1796269402,
@@ -22,12 +22,12 @@
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 76,
+   "sessions": 75,
    "first_started_at": 1796057769,
    "last_activity_at": 1796269170,
    "active_sessions": 0,
-   "msgs": 3757,
-   "tools": 1983,
+   "msgs": 3683,
+   "tools": 1953,
    "active": false
   },
   {
@@ -70,12 +70,12 @@
    "src": "hermes",
    "profile": "orchestration",
    "label": "orchestration",
-   "sessions": 2,
-   "first_started_at": 1796176983,
+   "sessions": 1,
+   "first_started_at": 1796234639,
    "last_activity_at": 1796237022,
    "active_sessions": 0,
-   "msgs": 122,
-   "tools": 70,
+   "msgs": 29,
+   "tools": 17,
    "active": false
   },
   {
