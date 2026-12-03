@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796267798,
+ "sampled_at": 1796267983,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -8,23 +8,23 @@
    "state": "ACTIVE",
    "model_chip": "sonnet",
    "start": 1796267512,
-   "duration_s": 286,
+   "duration_s": 471,
    "last_activity_age_s": 0,
    "stale": false,
-   "usage": "15.5k out · 1.6M in",
-   "gist": "searching"
+   "usage": "44.1k out · 2.7M in",
+   "gist": "writing"
   },
   {
    "id": "run-1",
    "name": "one-shot run 42bd5c47",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "sonnet",
    "start": 1796267543,
-   "duration_s": 255,
-   "last_activity_age_s": 0,
+   "duration_s": 89,
+   "last_activity_age_s": 351,
    "stale": false,
    "usage": "7.1k out · 904.9k in · $0.37",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-2",
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796266700,
    "duration_s": 13,
-   "last_activity_age_s": 1084,
+   "last_activity_age_s": 1270,
    "stale": false,
    "usage": "1.3k out · 242.3k in · $0.98",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "sonnet",
    "start": 1796265535,
    "duration_s": 10,
-   "last_activity_age_s": 2253,
+   "last_activity_age_s": 2438,
    "stale": true,
    "usage": "1.2k out · 5.8k in · $0.03",
    "gist": "final reply sent"
@@ -86,8 +86,8 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796267512,
-   "last_event_at": 1796267798,
-   "duration_s": 286,
+   "last_event_at": 1796267983,
+   "duration_s": 471,
    "in_progress": true,
    "outcome": "unknown",
    "agent_state": "running",
@@ -109,10 +109,10 @@
     "complete": true,
     "missing": [],
     "model": "sonnet",
-    "tokens_in": 1600000,
-    "tokens_out": 15500
+    "tokens_in": 2700000,
+    "tokens_out": 44100
    },
-   "summary": "searching",
+   "summary": "writing",
    "attempts": null
   },
   {
@@ -123,11 +123,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796267543,
-   "last_event_at": 1796267798,
-   "duration_s": 255,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796267632,
+   "duration_s": 89,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -149,7 +149,7 @@
     "tokens_in": 904900,
     "tokens_out": 7100
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -160,7 +160,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796266700,
-   "last_event_at": 1796266714,
+   "last_event_at": 1796266713,
    "duration_s": 13,
    "in_progress": false,
    "outcome": "completed",

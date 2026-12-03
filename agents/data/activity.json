@@ -1,10 +1,10 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796267797,
+ "sampled_at": 1796267983,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796267789,
- "interactive_running": 3,
+ "last_activity_at": 1796267982,
+ "interactive_running": 1,
  "sessions": [
   {
    "src": "claude",
@@ -12,8 +12,8 @@
    "label": "scripts-supreme-court",
    "sessions": 92,
    "first_started_at": null,
-   "last_activity_at": 1796267789,
-   "active_sessions": 2,
+   "last_activity_at": 1796267982,
+   "active_sessions": 1,
    "msgs": 0,
    "tools": 0,
    "active": true
@@ -25,10 +25,10 @@
    "sessions": 77,
    "first_started_at": 1796057769,
    "last_activity_at": 1796267514,
-   "active_sessions": 1,
+   "active_sessions": 0,
    "msgs": 3740,
    "tools": 1977,
-   "active": true
+   "active": false
   },
   {
    "src": "hermes",
