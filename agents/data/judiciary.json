@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T01:56:16Z",
+ "_generated": "2026-12-03T01:59:22Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1096,9 +1096,11 @@
    "tolerated_dissents": [],
    "reasons_count": 1,
    "random_appel": false,
-   "dissent_seats": [],
+   "dissent_seats": [
+    "functionalist"
+   ],
    "overturning_precedent": false,
-   "ruled_at": "2026-12-03T01:55:57Z"
+   "ruled_at": "2026-12-03T01:57:41Z"
   }
  ],
  "pending": [
@@ -1223,6 +1225,12 @@
    "updated": "2026-12-02T23:08:01Z"
   },
   {
+   "id": "pw-data-descriptor",
+   "state": "drafted",
+   "evidence": true,
+   "updated": "2026-12-03T01:59:08Z"
+  },
+  {
    "id": "pw-dec5-landing-window",
    "state": "drafted",
    "evidence": true,
@@ -1251,12 +1259,6 @@
    "state": "drafted",
    "evidence": true,
    "updated": "2026-12-02T22:56:47Z"
-  },
-  {
-   "id": "pw-data-descriptor",
-   "state": "staged",
-   "evidence": true,
-   "updated": "2026-12-02T19:06:20Z"
   }
  ],
  "stats": {
@@ -1265,8 +1267,8 @@
   "cert_pending": 3,
   "contested_or_appeal": 8,
   "pending_total": 26,
-  "pending_draft": 24,
-  "pending_staged": 1,
+  "pending_draft": 25,
+  "pending_staged": 0,
   "cert_granted_waiting": 1
  }
 }
