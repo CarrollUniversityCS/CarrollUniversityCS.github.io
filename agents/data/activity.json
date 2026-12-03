@@ -1,21 +1,33 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796276319,
+ "sampled_at": 1796276505,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796276296,
- "interactive_running": 1,
+ "last_activity_at": 1796276505,
+ "interactive_running": 2,
  "sessions": [
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "scripts",
+   "sessions": 5,
+   "first_started_at": null,
+   "last_activity_at": 1796276505,
+   "active_sessions": 1,
+   "msgs": 0,
+   "tools": 0,
+   "active": true
+  },
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
    "sessions": 75,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796276296,
+   "last_activity_at": 1796276439,
    "active_sessions": 1,
-   "msgs": 3738,
-   "tools": 1977,
+   "msgs": 3641,
+   "tools": 1932,
    "active": true
   },
   {
@@ -97,18 +109,6 @@
    "sessions": 7,
    "first_started_at": null,
    "last_activity_at": 1796220758,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "scripts",
-   "sessions": 4,
-   "first_started_at": null,
-   "last_activity_at": 1796218224,
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
