@@ -1,10 +1,10 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796304858,
+ "sampled_at": 1796305044,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796278711,
- "interactive_running": 0,
+ "last_activity_at": 1796304994,
+ "interactive_running": 1,
  "sessions": [
   {
    "src": "hermes",
@@ -12,11 +12,11 @@
    "label": "hermes",
    "sessions": 62,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796278711,
-   "active_sessions": 0,
-   "msgs": 3120,
-   "tools": 1643,
-   "active": false
+   "last_activity_at": 1796304994,
+   "active_sessions": 1,
+   "msgs": 3126,
+   "tools": 1646,
+   "active": true
   },
   {
    "src": "claude",
