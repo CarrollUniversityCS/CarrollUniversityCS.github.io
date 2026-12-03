@@ -1,51 +1,51 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796265384,
+ "sampled_at": 1796265569,
  "delegated_runs": [
   {
    "id": "run-0",
+   "name": "one-shot run 7078adda",
+   "state": "ACTIVE",
+   "model_chip": "sonnet",
+   "start": 1796265535,
+   "duration_s": 34,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "1.2k out · 5.8k in · $0.03",
+   "gist": "writing a reply"
+  },
+  {
+   "id": "run-1",
    "name": "one-shot run e84d762e",
    "state": "FINISHED",
    "model_chip": "opus",
    "start": 1796242381,
    "duration_s": 2035,
-   "last_activity_age_s": 20967,
+   "last_activity_age_s": 21153,
    "stale": true,
    "usage": "98.7k out · 7.1M in · $9.12",
    "gist": "final reply sent"
   },
   {
-   "id": "run-1",
+   "id": "run-2",
    "name": "one-shot run 6c3b3c89",
    "state": "FINISHED",
    "model_chip": "sonnet",
    "start": 1796237201,
    "duration_s": 1044,
-   "last_activity_age_s": 27139,
+   "last_activity_age_s": 27324,
    "stale": true,
    "usage": "61.5k out · 4.5M in · $3.11",
    "gist": "final reply sent"
   },
   {
-   "id": "run-2",
+   "id": "run-3",
    "name": "one-shot run 72baec35",
    "state": "FINISHED",
    "model_chip": "model ?",
    "start": 1796228065,
    "duration_s": 0,
-   "last_activity_age_s": 37318,
-   "stale": true,
-   "usage": "0 out · 0 in",
-   "gist": "final reply sent"
-  },
-  {
-   "id": "run-3",
-   "name": "one-shot run 16dc1c66",
-   "state": "FINISHED",
-   "model_chip": "model ?",
-   "start": 1796228063,
-   "duration_s": 0,
-   "last_activity_age_s": 37320,
+   "last_activity_age_s": 37503,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -81,12 +81,49 @@
   {
    "id": "run-0",
    "kind": "one_shot",
+   "name": "one-shot run 7078adda",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796265535,
+   "last_event_at": 1796265569,
+   "duration_s": 34,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "sonnet",
+    "tokens_in": 5800,
+    "tokens_out": 1200
+   },
+   "summary": "writing a reply",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
    "name": "one-shot run e84d762e",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796242381,
-   "last_event_at": 1796244417,
+   "last_event_at": 1796244416,
    "duration_s": 2035,
    "in_progress": false,
    "outcome": "completed",
@@ -116,7 +153,7 @@
    "attempts": null
   },
   {
-   "id": "run-1",
+   "id": "run-2",
    "kind": "one_shot",
    "name": "one-shot run 6c3b3c89",
    "agent": "Default Agent",
@@ -153,7 +190,7 @@
    "attempts": null
   },
   {
-   "id": "run-2",
+   "id": "run-3",
    "kind": "one_shot",
    "name": "one-shot run 72baec35",
    "agent": "Default Agent",
@@ -161,47 +198,6 @@
    "project_id": null,
    "started_at": 1796228065,
    "last_event_at": 1796228066,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": 0,
-    "tokens_out": 0
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-3",
-   "kind": "one_shot",
-   "name": "one-shot run 16dc1c66",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796228063,
-   "last_event_at": 1796228064,
    "duration_s": null,
    "in_progress": false,
    "outcome": "completed",
