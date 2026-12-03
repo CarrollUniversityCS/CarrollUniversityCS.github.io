@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T02:45:40Z",
+ "_generated": "2026-12-03T02:48:46Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1062,10 +1062,11 @@
    "bench": "district",
    "vote": "PASS",
    "tally": {
-    "pass": 6,
+    "pass": 7,
     "rework": 1,
     "cast": [
      "ernie",
+     "evidentiary",
      "functionalist",
      "glm5",
      "minimax",
@@ -1073,8 +1074,8 @@
      "reader",
      "textualist"
     ],
-    "seated": 7,
-    "threshold": 4
+    "seated": 8,
+    "threshold": 5
    },
    "settled": false,
    "appeal_required": true,
@@ -1089,7 +1090,7 @@
     "functionalist"
    ],
    "overturning_precedent": false,
-   "ruled_at": "2026-12-03T02:45:03Z"
+   "ruled_at": "2026-12-03T02:48:00Z"
   }
  ],
  "pending": [
