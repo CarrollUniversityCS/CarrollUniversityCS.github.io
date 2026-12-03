@@ -1,6 +1,6 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796262234,
+ "sampled_at": 1796262420,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
@@ -8,14 +8,14 @@
  "live": true,
  "status_chip": "CONVENING",
  "case": {
-  "id": "heph-assignment-fidelity",
-  "title": "Assignment-fidelity package (Part C item 8): the shipped server alternates arms A,B by join order with the declared arm_block_seed never consulted ([file]:47-53 vs its own :49 docstring; [file]:80; N…",
+  "id": "heph-blind-ops-ledger",
+  "title": "",
   "chip": "CONVENING",
   "verdict": null,
   "live": true,
-  "started_at": 1796262163,
+  "started_at": 1796262363,
   "ended_at": null,
-  "eta_at": 1796262257,
+  "eta_at": 1796262454,
   "stages": [
    {
     "name": "convene",
@@ -41,8 +41,8 @@
  },
  "bench": [],
  "last_verdict": {
-  "value": "REWORK",
-  "at": 1796261828
+  "value": "PASS",
+  "at": 1796262358
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "heph-assignment-fidelity",
-   "title": "Assignment-fidelity package (Part C item 8): the shipped server alternates arms A,B by join order with the declared arm_block_seed never consulted ([file]:47-53 vs its own :49 docstring; [file]:80; N…",
+   "docket": "heph-blind-ops-ledger",
+   "title": "",
    "work_product": null,
    "disposition": "none",
    "status": "CONVENING",
-   "date_at": 1796262163,
+   "date_at": 1796262363,
    "required_revisions": null
   },
   "dimensions": [
@@ -212,8 +212,8 @@
    }
   ],
   "last_disposition": {
-   "value": "rework",
-   "at": 1796261828
+   "value": "pass",
+   "at": 1796262358
   }
  }
 }

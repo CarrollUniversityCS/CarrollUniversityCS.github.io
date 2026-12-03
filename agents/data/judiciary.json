@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T01:43:55Z",
+ "_generated": "2026-12-03T01:47:01Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1000,6 +1000,40 @@
    ],
    "overturning_precedent": false,
    "ruled_at": "2026-12-03T01:37:08Z"
+  },
+  {
+   "id": "heph-assignment-fidelity",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 6,
+    "rework": 1,
+    "cast": [
+     "evidentiary",
+     "functionalist",
+     "glm5",
+     "minimax",
+     "nemo-ultra",
+     "reader",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 5
+   },
+   "settled": false,
+   "appeal_required": true,
+   "cert_status": "pending",
+   "finality_test": "v1-cert",
+   "tolerated_dissents": [
+    "functionalist"
+   ],
+   "reasons_count": 1,
+   "random_appel": false,
+   "dissent_seats": [
+    "functionalist"
+   ],
+   "overturning_precedent": true,
+   "ruled_at": "2026-12-03T01:45:57Z"
   }
  ],
  "pending": [
@@ -1008,12 +1042,6 @@
    "state": "cert-granted",
    "evidence": true,
    "updated": "2026-12-02T18:11:33Z"
-  },
-  {
-   "id": "heph-assignment-fidelity",
-   "state": "drafted",
-   "evidence": true,
-   "updated": "2026-12-02T23:43:06Z"
   },
   {
    "id": "heph-blind-ops-ledger",
@@ -1179,12 +1207,12 @@
   }
  ],
  "stats": {
-  "cases_ruled": 26,
+  "cases_ruled": 27,
   "district_final": 1,
-  "cert_pending": 0,
-  "contested_or_appeal": 5,
-  "pending_total": 29,
-  "pending_draft": 27,
+  "cert_pending": 1,
+  "contested_or_appeal": 6,
+  "pending_total": 28,
+  "pending_draft": 26,
   "pending_staged": 1,
   "cert_granted_waiting": 1
  }
