@@ -585,7 +585,7 @@ function lbHemicycle(seats) {
        below it; inner x offsets sit 2-10% from outer ones, so inner starts
        only after the outer seat blocks end (clearance math in the CSS notes). */
     const OUT = [[10, 70], [20, 62], [30, 52]];
-    const INN = [[12, 176], [22, 168], [31, 158], [40, 148]];
+    const INN = [[12, 186], [22, 178], [31, 168], [40, 158]];
     seats.slice(0, 6).forEach((s, i) => { const g = OUT[Math.floor(i / 2)], sgn = i % 2 ? -1 : 1; put(s, 50 + g[0] * sgn, g[1]); });
     seats.slice(6).forEach((s, i) => {
       const r = Math.floor(i / 2), sgn = i % 2 ? -1 : 1, g = INN[Math.min(3, r)];
