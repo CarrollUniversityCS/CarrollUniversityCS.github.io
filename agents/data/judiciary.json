@@ -1,6 +1,6 @@
 {
- "_generated": "2026-12-03T13:58:15Z",
- "generated_at": 1796306295,
+ "_generated": "2026-12-03T14:01:20Z",
+ "generated_at": 1796306480,
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1282,15 +1282,44 @@
     "ref": null
    },
    "ruled_at": "2026-12-03T13:50:12Z"
+  },
+  {
+   "id": "heph-disclosure-instrument",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 6,
+    "rework": 0,
+    "cast": [
+     "ernie",
+     "evidentiary",
+     "functionalist",
+     "glm5",
+     "nemo-ultra",
+     "textualist"
+    ],
+    "seated": 6,
+    "threshold": 4
+   },
+   "settled": true,
+   "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v2-tiered",
+   "finality_version": "v2-tiered",
+   "advisory_flags": 0,
+   "tolerated_dissents": [],
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": true,
+   "origin": {
+    "kind": "pi-brief",
+    "ref": null
+   },
+   "ruled_at": "2026-12-03T14:00:25Z"
   }
  ],
  "pending": [
-  {
-   "id": "heph-disclosure-instrument",
-   "state": "queued",
-   "evidence": true,
-   "updated": "2026-12-02T22:47:21Z"
-  },
   {
    "id": "heph-e3-episode-unit",
    "state": "queued",
@@ -1450,13 +1479,13 @@
   "granted_unqueued": []
  },
  "stats": {
-  "cases_ruled": 30,
-  "district_final": 2,
+  "cases_ruled": 31,
+  "district_final": 3,
   "cert_pending": 3,
   "contested_or_appeal": 8,
-  "pending_total": 25,
+  "pending_total": 24,
   "pending_draft": 0,
-  "pending_queued": 24,
+  "pending_queued": 23,
   "pending_staged": 1,
   "cert_granted_waiting": 1,
   "supreme_queue_waiting": 1,
