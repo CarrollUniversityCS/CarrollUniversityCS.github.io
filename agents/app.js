@@ -465,8 +465,8 @@ function courtPage() {
    both in session stacks both benches; neither in session falls back to the
    remembered pick (localStorage) or District. DOM updates in place, diffed by
    seat id — only changed seats animate.
-   Demo: ?demo=1 District loop (PASS 7-1) · ?demo=supreme 15-seat loop with 2
-   recused, 1 failed, 1 dissent + double-reject veto banner · ?demo=both two
+   Demo: ?demo=1 District loop (PASS 4-1) · ?demo=supreme 11-seat loop with 2
+   recused, 1 failed, 1 abstained + double-reject veto banner · ?demo=both two
    stacked live hearings · &votes=0 hides published votes (neutral wax seals,
    like the real feed, which carries no vote values). The card eases to a dimmed
    "house lights" stage while any bench is in session (not because of demo
