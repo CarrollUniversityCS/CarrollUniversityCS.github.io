@@ -1311,7 +1311,7 @@ function drawerHtml() {
     const c = M.cases.find(x => x.id === id); if (!c) return null; const t = c.tally;
     const flags = [c.appeal_required && "Appeal required", c.overturning_precedent && "Overturned precedent", c.random_appel && "Random appel"].filter(Boolean);
     return `<h3 class="d-h" id="d-title"><span class="mono">${esc(c.id)}</span></h3><p>${dispoPill(c.vote)} ${tagCls(c.bench)}</p>
-      <dl class="facts">${fact("Tally", t && Number.isFinite(t.pass) && Number.isFinite(t.rework) ? `<span class="num">${t.pass}–${t.rework}</span> <span class="muted">pass–rework</span>` : '<span class="muted">Tally not published</span>')}${fact("Ruled", esc(absAgo(c.at)))}${flags.length ? fact("Flags", flags.map(tagCls).join(" ")) : ""}</dl>`;
+      <dl class="facts">${fact("Tally", t && Number.isFinite(t.pass) && Number.isFinite(t.rework) ? `<span class="num">${t.pass}–${t.rework}</span> <span class="muted">pass–rework</span>` : '<span class="muted">Tally not published</span>')}${fact("Ruled", esc(absAgo(c.at)))}${c.origin && c.origin.kind === "fleet-task" ? fact("Origin", `Fleet task output${c.origin.ref ? ` · ${esc(c.origin.ref)}` : ""} (PI-ordered)`) : ""}${flags.length ? fact("Flags", flags.map(tagCls).join(" ")) : ""}</dl>`;
   }
   if (type === "prec") {
     const p = (M.court.dispositions || []).find(x => x.docket === id); if (!p) return null;
