@@ -1,18 +1,18 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796265569,
+ "sampled_at": 1796265754,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run 7078adda",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "sonnet",
    "start": 1796265535,
-   "duration_s": 34,
-   "last_activity_age_s": 0,
+   "duration_s": 10,
+   "last_activity_age_s": 209,
    "stale": false,
    "usage": "1.2k out · 5.8k in · $0.03",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
@@ -21,7 +21,7 @@
    "model_chip": "opus",
    "start": 1796242381,
    "duration_s": 2035,
-   "last_activity_age_s": 21153,
+   "last_activity_age_s": 21338,
    "stale": true,
    "usage": "98.7k out · 7.1M in · $9.12",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796237201,
    "duration_s": 1044,
-   "last_activity_age_s": 27324,
+   "last_activity_age_s": 27510,
    "stale": true,
    "usage": "61.5k out · 4.5M in · $3.11",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "model ?",
    "start": 1796228065,
    "duration_s": 0,
-   "last_activity_age_s": 37503,
+   "last_activity_age_s": 37688,
    "stale": true,
    "usage": "0 out · 0 in",
    "gist": "final reply sent"
@@ -86,11 +86,11 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796265535,
-   "last_event_at": 1796265569,
-   "duration_s": 34,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1796265545,
+   "duration_s": 10,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
    "freshness": "current",
    "report": {
@@ -112,7 +112,7 @@
     "tokens_in": 5800,
     "tokens_out": 1200
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -160,7 +160,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796237201,
-   "last_event_at": 1796238245,
+   "last_event_at": 1796238244,
    "duration_s": 1044,
    "in_progress": false,
    "outcome": "completed",
