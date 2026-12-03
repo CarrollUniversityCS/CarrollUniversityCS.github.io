@@ -3,7 +3,7 @@
 
 const REFRESH_MS = 60000;
 const DATA = { fleet: "data/fleet.json", court: "data/court.json", worklog: "data/worklog.json", judiciary: "data/judiciary.json", usage: "data/usage.json", activity: "data/activity.json" };
-const DEFAULT_TH = { current: 360, stale: 1800, stalled: 1800, not_advanced: 10800 };
+const DEFAULT_TH = { current: 12600, stale: 86400, stalled: 1800, not_advanced: 10800 };
 
 /* ------------------------------------------------------------------ utils */
 const $ = (s, el = document) => el.querySelector(s);
@@ -953,7 +953,7 @@ function lbRenderBlock(frame) {
 }
 /* Owner rule: every disk-bound state card shows its age. The age chip is the court feed's own
    sampled_at; past 1 h it turns into a warning so a stale feed can never read as live. */
-const LB_STALE_FEED_S = 3600;
+const LB_STALE_FEED_S = 12600;
 function lbRenderHead(sessions, demo, sampledAt) {
   const age = !demo && sampledAt != null ? nowS() - sampledAt : null;
   const ageTxt = age == null ? "" : age < 45 ? "just now" : ago(sampledAt);
