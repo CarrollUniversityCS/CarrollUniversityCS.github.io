@@ -1,32 +1,29 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796305554,
+ "sampled_at": 1796305739,
  "detail_in_json": false,
  "bench_size": 7,
  "quorum": 4,
  "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": false,
- "status_chip": "OPINION",
+ "live": true,
+ "status_chip": "CONVENING",
  "session": {
   "case_id": "pw-dec5-landing-window",
   "bench": "district",
-  "live": false,
-  "stage": "opinion",
-  "started_at": 1796275408,
-  "ended_at": 1796275922,
+  "live": true,
+  "stage": "convene",
+  "started_at": 1796305641,
+  "ended_at": null,
   "seats_total": 7,
-  "seated": 7,
-  "sealed": 7,
-  "awaiting": 0,
+  "seated": 6,
+  "sealed": 4,
+  "awaiting": 2,
   "quorum": 4,
   "quorum_met": true,
-  "votes_published": true,
-  "votes_note": null,
-  "tally": {
-   "pass": 7,
-   "rework": 0
-  },
-  "verdict": "PASS",
+  "votes_published": false,
+  "votes_note": "ballots stay sealed until the tally",
+  "tally": null,
+  "verdict": null,
   "seat_states": [
    "abstained",
    "failed",
@@ -40,79 +37,79 @@
   "seats": [
    {
     "seat": "chief",
-    "state": "sealed",
-    "elapsed_s": 137,
-    "vote": "PASS",
-    "dissent": false
+    "state": "recused",
+    "elapsed_s": null,
+    "vote": null,
+    "dissent": null
    },
    {
     "seat": "evidentiary",
     "state": "sealed",
-    "elapsed_s": 147,
-    "vote": "PASS",
-    "dissent": false
+    "elapsed_s": 78,
+    "vote": null,
+    "dissent": null
    },
    {
     "seat": "functionalist",
     "state": "sealed",
-    "elapsed_s": 40,
-    "vote": "PASS",
-    "dissent": false
+    "elapsed_s": 21,
+    "vote": null,
+    "dissent": null
    },
    {
     "seat": "textualist",
-    "state": "sealed",
-    "elapsed_s": 74,
-    "vote": "PASS",
-    "dissent": false
+    "state": "waiting",
+    "elapsed_s": null,
+    "vote": null,
+    "dissent": null
    },
    {
     "seat": "nemo-ultra",
     "state": "sealed",
-    "elapsed_s": 44,
-    "vote": "PASS",
-    "dissent": false
+    "elapsed_s": 61,
+    "vote": null,
+    "dissent": null
    },
    {
     "seat": "ernie",
     "state": "sealed",
-    "elapsed_s": 56,
-    "vote": "PASS",
-    "dissent": false
+    "elapsed_s": 26,
+    "vote": null,
+    "dissent": null
    },
    {
     "seat": "glm5",
-    "state": "sealed",
-    "elapsed_s": 36,
-    "vote": "PASS",
-    "dissent": false
+    "state": "waiting",
+    "elapsed_s": null,
+    "vote": null,
+    "dissent": null
    }
   ]
  },
  "case": {
   "id": "pw-dec5-landing-window",
   "title": "Expansion-code landing window before the Dec-5 snapshot: which of items 3 (external-dataset manifest), 6 (frame-churn capture), 11 (distro-backport crosswalk) and 12 (row-lineage stamp) may land in t…",
-  "chip": "OPINION",
-  "verdict": "PASS",
-  "live": false,
-  "started_at": 1796275408,
-  "ended_at": 1796275922,
-  "eta_at": null,
+  "chip": "CONVENING",
+  "verdict": null,
+  "live": true,
+  "started_at": 1796305641,
+  "ended_at": null,
+  "eta_at": 1796305755,
   "stages": [
    {
     "name": "convene",
-    "state": "done",
-    "at": 1796275560
+    "state": "current",
+    "at": null
    },
    {
     "name": "tally",
-    "state": "done",
-    "at": 1796275560
+    "state": "pending",
+    "at": null
    },
    {
     "name": "opinion",
-    "state": "done",
-    "at": 1796275922
+    "state": "pending",
+    "at": null
    },
    {
     "name": "docket",
@@ -124,64 +121,64 @@
  "bench": [
   {
    "seat": "chief",
-   "state": "sealed",
-   "elapsed_s": 137,
-   "vote": "PASS",
-   "dissent": false,
+   "state": "recused",
+   "elapsed_s": null,
+   "vote": null,
+   "dissent": null,
    "role": "Chief Justice"
   },
   {
    "seat": "evidentiary",
    "state": "sealed",
-   "elapsed_s": 147,
-   "vote": "PASS",
-   "dissent": false,
+   "elapsed_s": 78,
+   "vote": null,
+   "dissent": null,
    "role": "Associate Justice (Evidentiary Gatekeeper)"
   },
   {
    "seat": "functionalist",
    "state": "sealed",
-   "elapsed_s": 40,
-   "vote": "PASS",
-   "dissent": false,
+   "elapsed_s": 21,
+   "vote": null,
+   "dissent": null,
    "role": "Associate Justice (Functionalist)"
   },
   {
    "seat": "textualist",
-   "state": "sealed",
-   "elapsed_s": 74,
-   "vote": "PASS",
-   "dissent": false,
+   "state": "waiting",
+   "elapsed_s": null,
+   "vote": null,
+   "dissent": null,
    "role": "Associate Justice (Textualist)"
   },
   {
    "seat": "nemo-ultra",
    "state": "sealed",
-   "elapsed_s": 44,
-   "vote": "PASS",
-   "dissent": false,
+   "elapsed_s": 61,
+   "vote": null,
+   "dissent": null,
    "role": "Associate Justice (Generalist)"
   },
   {
    "seat": "ernie",
    "state": "sealed",
-   "elapsed_s": 56,
-   "vote": "PASS",
-   "dissent": false,
+   "elapsed_s": 26,
+   "vote": null,
+   "dissent": null,
    "role": "Associate Justice (Comparativist)"
   },
   {
    "seat": "glm5",
-   "state": "sealed",
-   "elapsed_s": 36,
-   "vote": "PASS",
-   "dissent": false,
+   "state": "waiting",
+   "elapsed_s": null,
+   "vote": null,
+   "dissent": null,
    "role": "Associate Justice (Pragmatist)"
   }
  ],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796275922
+  "at": 1796266080
  },
  "precedents_total": 12,
  "precedents": [
@@ -263,9 +260,9 @@
    "docket": "pw-dec5-landing-window",
    "title": "Expansion-code landing window before the Dec-5 snapshot: which of items 3 (external-dataset manifest), 6 (frame-churn capture), 11 (distro-backport crosswalk) and 12 (row-lineage stamp) may land in t…",
    "work_product": null,
-   "disposition": "pass",
-   "status": "OPINION",
-   "date_at": 1796275922,
+   "disposition": "none",
+   "status": "CONVENING",
+   "date_at": 1796305641,
    "required_revisions": null
   },
   "dimensions": [
@@ -352,7 +349,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796275922
+   "at": 1796266080
   }
  }
 }
