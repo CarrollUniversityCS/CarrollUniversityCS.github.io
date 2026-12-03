@@ -1,49 +1,49 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-03T00:17:22Z",
+ "_generated": "2026-12-03T00:20:28Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
-  "cost_usd": 49.751,
+  "cost_usd": 49.797,
   "api_s": 3417,
   "lines_added": 1473,
   "lines_removed": 283,
   "sessions": 188,
-  "msgs": 3886,
-  "tools": 2073,
-  "input": 130157532,
-  "output": 3747006,
-  "thinking": 2249788,
+  "msgs": 3895,
+  "tools": 2077,
+  "input": 130503044,
+  "output": 3750871,
+  "thinking": 2252009,
   "cache_read": 12265647,
   "cache_creation": 2597895
  },
  "week": {
-  "cost_usd": 161.008,
+  "cost_usd": 161.054,
   "api_s": 11355,
   "lines_added": 4713,
   "lines_removed": 434,
   "sessions": 359,
-  "msgs": 7612,
-  "tools": 3968,
-  "input": 498073109,
-  "output": 10181107,
-  "thinking": 5519227,
+  "msgs": 7622,
+  "tools": 3972,
+  "input": 498418621,
+  "output": 10184972,
+  "thinking": 5521448,
   "cache_read": 27824727,
   "cache_creation": 7834981
  },
  "by_project": [
   {
    "label": "hermes",
-   "cost_usd": 66.001,
+   "cost_usd": 66.048,
    "api_s": 0,
    "lines_added": 0,
    "lines_removed": 0,
    "sessions": 131,
    "msgs": 0,
    "tools": 0,
-   "input": 453247768,
-   "output": 8114542,
-   "thinking": 4579724,
+   "input": 453593280,
+   "output": 8118407,
+   "thinking": 4581945,
    "cache_read": 0,
    "cache_creation": 0
   },
@@ -189,17 +189,17 @@
    "started_at": 1796255736544,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.3399,
-   "msgs": 117,
-   "tools": 61,
+   "cost_est": 0.3862,
+   "msgs": 126,
+   "tools": 65,
    "src": "hermes",
    "models": [
     "qwen3"
    ],
    "tokens": {
-    "input": 2511192,
-    "output": 31263,
-    "thinking": 16871,
+    "input": 2856704,
+    "output": 35128,
+    "thinking": 19092,
     "cache_read": 0,
     "cache_creation": 0
    }
@@ -7171,7 +7171,7 @@
    {
     "d": "2026-11-30",
     "runs": 32.0,
-    "ms": 1592.0,
+    "ms": 1593.0,
     "tc": 774.0,
     "api": 4250.0,
     "cost": {
@@ -7277,37 +7277,37 @@
    {
     "d": "2026-12-02",
     "runs": 188.0,
-    "ms": 3886.0,
-    "tc": 2073.0,
-    "api": 2625.0,
+    "ms": 3895.0,
+    "tc": 2077.0,
+    "api": 2629.0,
     "cost": {
      "scripts-supreme-court": 16.1312,
      "other": 13.3262
     },
     "ce": {
-     "hermes": 19.5603,
+     "hermes": 19.6066,
      "home": 0.733
     },
     "tok": {
-     "hermes": 129574559,
+     "hermes": 129926157,
      "home": 5241629,
      "scripts-supreme-court": 589507,
      "other": 748631
     },
     "inp": {
-     "hermes": 124304950,
+     "hermes": 124650462,
      "home": 5088799,
      "scripts-supreme-court": 309783,
      "other": 454000
     },
     "out": {
-     "hermes": 3241024,
+     "hermes": 3244889,
      "home": 95373,
      "scripts-supreme-court": 200100,
      "other": 210509
     },
     "rsn": {
-     "hermes": 2028585,
+     "hermes": 2030806,
      "home": 57457,
      "scripts-supreme-court": 79624,
      "other": 84122
@@ -11659,7 +11659,7 @@
     {
      "h": 0,
      "runs": 0.24,
-     "ms": 21.8,
+     "ms": 21.9,
      "tc": 10.5,
      "api": 164.3,
      "cost": {},
@@ -11814,7 +11814,7 @@
     {
      "h": 8,
      "runs": 4.18,
-     "ms": 225.7,
+     "ms": 225.8,
      "tc": 102.5,
      "api": 371.1,
      "cost": {},
@@ -11839,7 +11839,7 @@
     {
      "h": 9,
      "runs": 3.03,
-     "ms": 230.3,
+     "ms": 230.4,
      "tc": 112.7,
      "api": 338.7,
      "cost": {},
@@ -11954,7 +11954,7 @@
     {
      "h": 13,
      "runs": 0.34,
-     "ms": 49.0,
+     "ms": 49.1,
      "tc": 22.8,
      "api": 181.4,
      "cost": {},
@@ -11979,7 +11979,7 @@
     {
      "h": 14,
      "runs": 0.44,
-     "ms": 53.6,
+     "ms": 53.7,
      "tc": 24.7,
      "api": 200.5,
      "cost": {},
@@ -12184,7 +12184,7 @@
     {
      "h": 22,
      "runs": 3.22,
-     "ms": 14.1,
+     "ms": 14.2,
      "tc": 6.3,
      "api": 183.3,
      "cost": {
@@ -12226,7 +12226,7 @@
     {
      "h": 23,
      "runs": 1.24,
-     "ms": 21.8,
+     "ms": 21.9,
      "tc": 10.5,
      "api": 166.3,
      "cost": {
@@ -13435,28 +13435,28 @@
     {
      "h": 17,
      "runs": 13.0,
-     "ms": 727.0,
-     "tc": 388.0,
-     "api": 540.5,
+     "ms": 731.5,
+     "tc": 390.0,
+     "api": 542.5,
      "cost": {},
      "ce": {
-      "hermes": 4.2557,
+      "hermes": 4.2788,
       "home": 0.1273
      },
      "tok": {
-      "hermes": 28628870,
+      "hermes": 28804668,
       "home": 913539
      },
      "inp": {
-      "hermes": 27603707,
+      "hermes": 27776463,
       "home": 887613
      },
      "out": {
-      "hermes": 661158,
+      "hermes": 663090,
       "home": 17276
      },
      "rsn": {
-      "hermes": 364005,
+      "hermes": 365116,
       "home": 8650
      },
      "cr": {},
@@ -13465,24 +13465,24 @@
     {
      "h": 18,
      "runs": 0.5,
-     "ms": 58.5,
-     "tc": 30.5,
-     "api": 28.0,
+     "ms": 63.0,
+     "tc": 32.5,
+     "api": 30.0,
      "cost": {},
      "ce": {
-      "hermes": 0.1699
+      "hermes": 0.1931
      },
      "tok": {
-      "hermes": 1279663
+      "hermes": 1455462
      },
      "inp": {
-      "hermes": 1255596
+      "hermes": 1428352
      },
      "out": {
-      "hermes": 15632
+      "hermes": 17564
      },
      "rsn": {
-      "hermes": 8436
+      "hermes": 9546
      },
      "cr": {},
      "cc": {}
@@ -13575,8 +13575,8 @@
    {
     "m": "qwen3",
     "s": 398,
-    "tok": 1683405124,
-    "est": 229.26,
+    "tok": 1683756722,
+    "est": 229.3,
     "real": 0.0
    },
    {
