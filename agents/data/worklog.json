@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796267054,
+ "sampled_at": 1796267240,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "sonnet",
    "start": 1796266700,
    "duration_s": 13,
-   "last_activity_age_s": 341,
+   "last_activity_age_s": 526,
    "stale": false,
    "usage": "1.3k out · 242.3k in · $0.98",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "sonnet",
    "start": 1796265535,
    "duration_s": 10,
-   "last_activity_age_s": 1510,
+   "last_activity_age_s": 1695,
    "stale": false,
    "usage": "1.2k out · 5.8k in · $0.03",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "opus",
    "start": 1796242381,
    "duration_s": 2035,
-   "last_activity_age_s": 22638,
+   "last_activity_age_s": 22824,
    "stale": true,
    "usage": "98.7k out · 7.1M in · $9.12",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "sonnet",
    "start": 1796237201,
    "duration_s": 1044,
-   "last_activity_age_s": 28810,
+   "last_activity_age_s": 28996,
    "stale": true,
    "usage": "61.5k out · 4.5M in · $3.11",
    "gist": "final reply sent"
@@ -86,13 +86,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796266700,
-   "last_event_at": 1796266713,
+   "last_event_at": 1796266714,
    "duration_s": 13,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "delayed",
    "report": {
     "state": "unknown",
     "at": null,
@@ -123,7 +123,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796265535,
-   "last_event_at": 1796265544,
+   "last_event_at": 1796265545,
    "duration_s": 10,
    "in_progress": false,
    "outcome": "completed",
