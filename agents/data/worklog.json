@@ -1,60 +1,60 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796309165,
+ "sampled_at": 1796319979,
  "delegated_runs": [
   {
    "id": "run-0",
-   "name": "one-shot run efa44a62",
-   "state": "FINISHED",
-   "model_chip": "opus",
-   "start": 1796306497,
-   "duration_s": 1626,
-   "last_activity_age_s": 1042,
+   "name": "one-shot run 66d38320",
+   "state": "ACTIVE",
+   "model_chip": "model ?",
+   "start": 1796319974,
+   "duration_s": 5,
+   "last_activity_age_s": 0,
    "stale": false,
-   "usage": "141.5k out · 21.3M in · $15.17",
-   "gist": "final reply sent"
+   "usage": "no usage yet",
+   "gist": "starting…"
   },
   {
    "id": "run-1",
-   "name": "one-shot run 55423590",
-   "state": "FINISHED",
-   "model_chip": "opus",
-   "start": 1796276410,
-   "duration_s": 1734,
-   "last_activity_age_s": 31021,
-   "stale": true,
-   "usage": "123.5k out · 15.3M in · $13.24",
-   "gist": "final reply sent"
+   "name": "one-shot run 57b28e6b",
+   "state": "ACTIVE",
+   "model_chip": "haiku",
+   "start": 1796319951,
+   "duration_s": 28,
+   "last_activity_age_s": 0,
+   "stale": false,
+   "usage": "4.5k out · 20.7k in · $0.01",
+   "gist": "writing a reply"
   },
   {
    "id": "run-2",
-   "name": "one-shot run 56b9dc7e",
+   "name": "one-shot run 29eb6e96",
    "state": "FINISHED",
    "model_chip": "sonnet",
-   "start": 1796268472,
-   "duration_s": 931,
-   "last_activity_age_s": 39762,
-   "stale": true,
-   "usage": "85.9k out · 9.2M in · $6.55",
+   "start": 1796319103,
+   "duration_s": 38,
+   "last_activity_age_s": 839,
+   "stale": false,
+   "usage": "2.0k out · 257.3k in · $0.17",
    "gist": "final reply sent"
   },
   {
    "id": "run-3",
-   "name": "one-shot run 545b47a3",
+   "name": "one-shot run a27fe01d",
    "state": "FINISHED",
-   "model_chip": "sonnet",
-   "start": 1796268300,
-   "duration_s": 34,
-   "last_activity_age_s": 40831,
+   "model_chip": "haiku",
+   "start": 1796314054,
+   "duration_s": 21,
+   "last_activity_age_s": 5904,
    "stale": true,
-   "usage": "2.3k out · 161.7k in · $0.16",
+   "usage": "4.6k out · 48.3k in",
    "gist": "final reply sent"
   }
  ],
  "child_reports": [
   {
    "child": "Orchestration",
-   "at": 1796237056,
+   "at": 1796311565,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -62,11 +62,11 @@
   },
   {
    "child": "Patch Watch",
-   "at": 1796235439,
-   "outcome": "done",
-   "gist": "Audited 2026-11-28..12-02 (18 commits; protection and analysis hardened, zero new ingestion; paper-2 CSAF corpus confirmed NO_SOURCE) and delivered a ranked 13-item collection-pathway expansion proposal with a 14-pathway evidence-backed inventory and 9 PI-decision items. Committed exactly two files…",
-   "state": "received",
-   "summary_present": true
+   "at": 1796311933,
+   "outcome": "missing_report",
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
   },
   {
    "child": "WI Pace Tracker",
@@ -81,13 +81,90 @@
   {
    "id": "run-0",
    "kind": "one_shot",
-   "name": "one-shot run efa44a62",
+   "name": "one-shot run 66d38320",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796306497,
-   "last_event_at": 1796308123,
-   "duration_s": 1626,
+   "started_at": 1796319974,
+   "last_event_at": 1796319979,
+   "duration_s": 5,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "starting…",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run 57b28e6b",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796319951,
+   "last_event_at": 1796319979,
+   "duration_s": 28,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "running",
+   "stalled": false,
+   "freshness": "current",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 20700,
+    "tokens_out": 4500
+   },
+   "summary": "writing a reply",
+   "attempts": null
+  },
+  {
+   "id": "run-2",
+   "kind": "one_shot",
+   "name": "one-shot run 29eb6e96",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796319103,
+   "last_event_at": 1796319140,
+   "duration_s": 38,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -108,83 +185,9 @@
    "telemetry": {
     "complete": true,
     "missing": [],
-    "model": "opus",
-    "tokens_in": 21300000,
-    "tokens_out": 141500
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-1",
-   "kind": "one_shot",
-   "name": "one-shot run 55423590",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796276410,
-   "last_event_at": 1796278144,
-   "duration_s": 1734,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "opus",
-    "tokens_in": 15300000,
-    "tokens_out": 123500
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-2",
-   "kind": "one_shot",
-   "name": "one-shot run 56b9dc7e",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796268472,
-   "last_event_at": 1796269403,
-   "duration_s": 931,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
     "model": "sonnet",
-    "tokens_in": 9200000,
-    "tokens_out": 85900
+    "tokens_in": 257300,
+    "tokens_out": 2000
    },
    "summary": "final reply sent",
    "attempts": null
@@ -192,13 +195,13 @@
   {
    "id": "run-3",
    "kind": "one_shot",
-   "name": "one-shot run 545b47a3",
+   "name": "one-shot run a27fe01d",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796268300,
-   "last_event_at": 1796268334,
-   "duration_s": 34,
+   "started_at": 1796314054,
+   "last_event_at": 1796314075,
+   "duration_s": 21,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -219,12 +222,53 @@
    "telemetry": {
     "complete": true,
     "missing": [],
-    "model": "sonnet",
-    "tokens_in": 161700,
-    "tokens_out": 2300
+    "model": "haiku",
+    "tokens_in": 48300,
+    "tokens_out": 4600
    },
    "summary": "final reply sent",
    "attempts": null
+  },
+  {
+   "id": "task:patch-watch-agent-backlog-report-fix",
+   "kind": "driver_task",
+   "name": "patch-watch-agent-backlog-report-fix",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796312223,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "missing",
+    "at": 1796311933,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "attempts": "7/3"
   },
   {
    "id": "task:orchestration-backlog-api-drift-audit",
@@ -234,7 +278,7 @@
    "parent_id": "driver",
    "project_id": "hephaestus",
    "started_at": null,
-   "last_event_at": 1796187355,
+   "last_event_at": 1796311870,
    "duration_s": null,
    "in_progress": true,
    "outcome": "unknown",
@@ -243,7 +287,7 @@
    "freshness": "stale",
    "report": {
     "state": "missing",
-    "at": 1796237056,
+    "at": 1796311565,
     "summary_present": false
    },
    "artifact": {
@@ -265,7 +309,130 @@
     "tokens_out": null
    },
    "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "6/3"
+   "attempts": "7/3"
+  },
+  {
+   "id": "task:tick-2026-12-03T15:08",
+   "kind": "driver_task",
+   "name": "tick-2026-12-03T15:08",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796310539,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-03T15:02",
+   "kind": "driver_task",
+   "name": "tick-2026-12-03T15:02",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796310208,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-03T14:51",
+   "kind": "driver_task",
+   "name": "tick-2026-12-03T14:51",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796309502,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
   },
   {
    "id": "task:tick-2026-12-02T04:36",
@@ -555,47 +722,6 @@
    "attempts": "0/3"
   },
   {
-   "id": "task:patch-watch-agent-backlog-report-fix",
-   "kind": "driver_task",
-   "name": "patch-watch-agent-backlog-report-fix",
-   "agent": "Patch Watch",
-   "parent_id": "driver",
-   "project_id": "patch-watch",
-   "started_at": null,
-   "last_event_at": 1796176310,
-   "duration_s": null,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "received",
-    "at": 1796235439,
-    "summary_present": true
-   },
-   "artifact": {
-    "state": "produced",
-    "kind": "report"
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "attempts": "6/3"
-  },
-  {
    "id": "task:tick-2026-12-02T01:43",
    "kind": "driver_task",
    "name": "tick-2026-12-02T01:43",
@@ -676,144 +802,7 @@
    },
    "summary": "Triage and remediate the 27 non-HIGH findings from [file]. D-1 through D-4 (HIGH) are closed. Read the full drift report, list every remaining finding by ID/[file], then:",
    "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-02T00:56",
-   "kind": "driver_task",
-   "name": "tick-2026-12-02T00:56",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796173195,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "[withheld]",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-02T00:43",
-   "kind": "driver_task",
-   "name": "tick-2026-12-02T00:43",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796172353,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Execute D-3 and D-4 remediation per [file] HIGH findings. D-3: replace the hardcoded sealed_test_count=5 in the [file] with a value derived at import time from the actual",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-02T00:18",
-   "kind": "driver_task",
-   "name": "tick-2026-12-02T00:18",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796170834,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Execute D-3 and D-4 remediation per drift report ([file]) HIGH findings. D-3: replace hardcoded sealed_test_count=5 with dynamic count derived from the actual test suite (current",
-   "attempts": "0/3"
   }
  ],
- "deliverables": [
-  {
-   "id": "deliv:patch-watch:1796235439",
-   "kind": "report",
-   "title": "Audited 2026-11-28..12-02 (18 commits; protection and analysis hardened, zero new ingestion; paper-2 CSAF corpus confirmed NO_SOURCE) and delivered a ranked 13-item collection-pathway expansion proposal with a 14-pathway evidence-backed inventory and 9 PI-decision items. Committed exactly two files…",
-   "at": 1796235439,
-   "agent": "Patch Watch",
-   "project_id": "patch-watch",
-   "run_id": "task:patch-watch-agent-backlog-report-fix",
-   "artifact_state": "produced",
-   "evaluation": {
-    "state": "not_evaluated"
-   }
-  }
- ]
+ "deliverables": []
 }
