@@ -309,7 +309,7 @@ g.col:hover .sp-hc,svg.sp-heat g.col:hover rect{stroke:#1f1d1a;stroke-width:1.5}
 .lb-seat.st-off .lb-token{border-style:dashed;border-color:var(--lb-ghost-line);color:var(--lb-ink3);background:var(--lb-seg-bg)}
 .lb-seat.st-wait .lb-token{border-color:var(--lb-seat-line2);color:var(--lb-ink3);animation:lb-pulse 2.6s ease-in-out infinite;animation-delay:calc(var(--ph,0)*-2.6s)}
 .lb-seat.lb-dissent .lb-token{box-shadow:inset 0 0 0 4px rgba(23,166,115,.08),0 0 0 2px var(--lb-fail)}
-.lb-vote{position:absolute;bottom:-9px;left:50%;transform:scale(.6);opacity:0;font-size:9px;font-weight:800;letter-spacing:.05em;
+.lb-vote{position:absolute;top:-7px;right:-13px;transform:scale(.6);transform-origin:100% 0;opacity:0;font-size:9px;font-weight:800;letter-spacing:.05em;
   background:var(--lb-seal);color:#fff;border-radius:5px;padding:1px 5px;line-height:1.4;transition:transform .18s ease,opacity .18s ease}
 .lb-seat.st-sealed .lb-vote{transform:scale(1);opacity:1}
 .lb-seat.has-vote.st-sealed .lb-token{box-shadow:inset 0 0 0 4px rgba(23,166,115,.08),0 5px 0 -2px var(--lb-seal)}
