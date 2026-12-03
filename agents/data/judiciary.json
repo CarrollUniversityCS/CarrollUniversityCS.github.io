@@ -1,5 +1,5 @@
 {
- "_generated": "2026-12-03T05:23:15Z",
+ "_generated": "2026-12-03T05:26:20Z",
  "schema": "judiciary-v2",
  "tiers": [
   {
@@ -1072,6 +1072,36 @@
    ],
    "overturning_precedent": false,
    "ruled_at": "2026-12-03T02:48:00Z"
+  },
+  {
+   "id": "pw-dec5-landing-window",
+   "bench": "district",
+   "vote": "PASS",
+   "tally": {
+    "pass": 7,
+    "rework": 0,
+    "cast": [
+     "chief",
+     "ernie",
+     "evidentiary",
+     "functionalist",
+     "glm5",
+     "nemo-ultra",
+     "textualist"
+    ],
+    "seated": 7,
+    "threshold": 5
+   },
+   "settled": true,
+   "appeal_required": false,
+   "cert_status": null,
+   "finality_test": "v2-tiered",
+   "tolerated_dissents": [],
+   "reasons_count": 0,
+   "random_appel": false,
+   "dissent_seats": [],
+   "overturning_precedent": true,
+   "ruled_at": "2026-12-03T05:26:00Z"
   }
  ],
  "pending": [
@@ -1202,12 +1232,6 @@
    "updated": "2026-12-03T01:59:08Z"
   },
   {
-   "id": "pw-dec5-landing-window",
-   "state": "drafted",
-   "evidence": true,
-   "updated": "2026-12-02T23:02:39Z"
-  },
-  {
    "id": "pw-due-date-burst-rule",
    "state": "drafted",
    "evidence": true,
@@ -1233,12 +1257,12 @@
   }
  ],
  "stats": {
-  "cases_ruled": 29,
-  "district_final": 1,
+  "cases_ruled": 30,
+  "district_final": 2,
   "cert_pending": 3,
   "contested_or_appeal": 8,
-  "pending_total": 26,
-  "pending_draft": 25,
+  "pending_total": 25,
+  "pending_draft": 24,
   "pending_staged": 0,
   "cert_granted_waiting": 1
  }

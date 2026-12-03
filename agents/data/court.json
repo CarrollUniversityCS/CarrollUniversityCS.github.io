@@ -1,36 +1,36 @@
 {
  "schema": "court.v2",
- "sampled_at": 1796275393,
+ "sampled_at": 1796275579,
  "detail_in_json": false,
  "bench_size": null,
  "quorum": null,
  "decision_rule": "A ruling needs a quorum of counted ballots and a majority of counted votes.",
- "live": false,
+ "live": true,
  "status_chip": "OPINION",
  "case": {
-  "id": "heph-blind-ops-ledger",
-  "title": "",
+  "id": "pw-dec5-landing-window",
+  "title": "Expansion-code landing window before the Dec-5 snapshot: which of items 3 (external-dataset manifest), 6 (frame-churn capture), 11 (distro-backport crosswalk) and 12 (row-lineage stamp) may land in t…",
   "chip": "OPINION",
   "verdict": "PASS",
-  "live": false,
-  "started_at": 1796265953,
-  "ended_at": 1796266080,
+  "live": true,
+  "started_at": 1796275408,
+  "ended_at": 1796275560,
   "eta_at": null,
   "stages": [
    {
     "name": "convene",
     "state": "done",
-    "at": 1796266046
+    "at": 1796275560
    },
    {
     "name": "tally",
     "state": "done",
-    "at": 1796266046
+    "at": 1796275560
    },
    {
     "name": "opinion",
-    "state": "done",
-    "at": 1796266080
+    "state": "current",
+    "at": null
    },
    {
     "name": "docket",
@@ -42,7 +42,7 @@
  "bench": [],
  "last_verdict": {
   "value": "PASS",
-  "at": 1796266080
+  "at": 1796275560
  },
  "precedents_total": 12,
  "precedents": [
@@ -121,12 +121,12 @@
  ],
  "public": {
   "case": {
-   "docket": "heph-blind-ops-ledger",
-   "title": "",
+   "docket": "pw-dec5-landing-window",
+   "title": "Expansion-code landing window before the Dec-5 snapshot: which of items 3 (external-dataset manifest), 6 (frame-churn capture), 11 (distro-backport crosswalk) and 12 (row-lineage stamp) may land in t…",
    "work_product": null,
    "disposition": "pass",
    "status": "OPINION",
-   "date_at": 1796266080,
+   "date_at": 1796275560,
    "required_revisions": null
   },
   "dimensions": [
@@ -213,7 +213,7 @@
   ],
   "last_disposition": {
    "value": "pass",
-   "at": 1796266080
+   "at": 1796275560
   }
  }
 }
