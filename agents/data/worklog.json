@@ -1,53 +1,53 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796341592,
+ "sampled_at": 1796352397,
  "delegated_runs": [
   {
    "id": "run-0",
-   "name": "one-shot run 77965981",
+   "name": "one-shot run 74eb7b94",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796337350,
-   "duration_s": 25,
-   "last_activity_age_s": 4218,
+   "start": 1796348971,
+   "duration_s": 40,
+   "last_activity_age_s": 3386,
    "stale": true,
-   "usage": "5.1k out · 36.2k in · $0.01",
+   "usage": "8.8k out · 34.4k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-1",
-   "name": "one-shot run b34a25b8",
+   "name": "one-shot run 8a8ffe32",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796337323,
-   "duration_s": 26,
-   "last_activity_age_s": 4244,
+   "start": 1796348910,
+   "duration_s": 60,
+   "last_activity_age_s": 3427,
    "stale": true,
-   "usage": "4.7k out · 280.6k in · $0.29",
+   "usage": "12.6k out · 34.4k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-2",
-   "name": "one-shot run 640a1719",
+   "name": "one-shot run d6cde03c",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796337295,
-   "duration_s": 27,
-   "last_activity_age_s": 4271,
+   "start": 1796346069,
+   "duration_s": 44,
+   "last_activity_age_s": 6284,
    "stale": true,
-   "usage": "5.2k out · 36.1k in · $0.01",
+   "usage": "9.8k out · 49.7k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-3",
-   "name": "one-shot run 66d38320",
+   "name": "one-shot run 66072c30",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796319974,
-   "duration_s": 21,
-   "last_activity_age_s": 21597,
+   "start": 1796345963,
+   "duration_s": 105,
+   "last_activity_age_s": 6329,
    "stale": true,
-   "usage": "4.8k out · 20.7k in · $0.01",
+   "usage": "23.5k out · 49.7k in · $0.02",
    "gist": "final reply sent"
   }
  ],
@@ -62,7 +62,7 @@
   },
   {
    "child": "Patch Watch",
-   "at": 1796331979,
+   "at": 1796345418,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -81,13 +81,13 @@
   {
    "id": "run-0",
    "kind": "one_shot",
-   "name": "one-shot run 77965981",
+   "name": "one-shot run 74eb7b94",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796337350,
-   "last_event_at": 1796337374,
-   "duration_s": 25,
+   "started_at": 1796348971,
+   "last_event_at": 1796349011,
+   "duration_s": 40,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -109,8 +109,8 @@
     "complete": true,
     "missing": [],
     "model": "haiku",
-    "tokens_in": 36200,
-    "tokens_out": 5100
+    "tokens_in": 34400,
+    "tokens_out": 8800
    },
    "summary": "final reply sent",
    "attempts": null
@@ -118,13 +118,13 @@
   {
    "id": "run-1",
    "kind": "one_shot",
-   "name": "one-shot run b34a25b8",
+   "name": "one-shot run 8a8ffe32",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796337323,
-   "last_event_at": 1796337348,
-   "duration_s": 26,
+   "started_at": 1796348910,
+   "last_event_at": 1796348970,
+   "duration_s": 60,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -146,8 +146,8 @@
     "complete": true,
     "missing": [],
     "model": "haiku",
-    "tokens_in": 280600,
-    "tokens_out": 4700
+    "tokens_in": 34400,
+    "tokens_out": 12600
    },
    "summary": "final reply sent",
    "attempts": null
@@ -155,13 +155,13 @@
   {
    "id": "run-2",
    "kind": "one_shot",
-   "name": "one-shot run 640a1719",
+   "name": "one-shot run d6cde03c",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796337295,
-   "last_event_at": 1796337321,
-   "duration_s": 27,
+   "started_at": 1796346069,
+   "last_event_at": 1796346113,
+   "duration_s": 44,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -183,8 +183,45 @@
     "complete": true,
     "missing": [],
     "model": "haiku",
-    "tokens_in": 36100,
-    "tokens_out": 5200
+    "tokens_in": 49700,
+    "tokens_out": 9800
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-3",
+   "kind": "one_shot",
+   "name": "one-shot run 66072c30",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796345963,
+   "last_event_at": 1796346068,
+   "duration_s": 105,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 49700,
+    "tokens_out": 23500
    },
    "summary": "final reply sent",
    "attempts": null
@@ -197,7 +234,7 @@
    "parent_id": "driver",
    "project_id": "patch-watch",
    "started_at": null,
-   "last_event_at": 1796332105,
+   "last_event_at": 1796345490,
    "duration_s": null,
    "in_progress": true,
    "outcome": "unknown",
@@ -206,7 +243,7 @@
    "freshness": "stale",
    "report": {
     "state": "missing",
-    "at": 1796331979,
+    "at": 1796345418,
     "summary_present": false
    },
    "artifact": {
@@ -228,7 +265,48 @@
     "tokens_out": null
    },
    "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "attempts": "8/3"
+   "attempts": "9/3"
+  },
+  {
+   "id": "task:tick-2026-12-04T00:39",
+   "kind": "driver_task",
+   "name": "tick-2026-12-04T00:39",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796344845,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Final pre-landing readiness verification for the Dec-5 12:00 EST burst-capture window (case pw-dec5-landing-window, PASS 6-0). Produce a one-page readiness memo the PI can scan before the window opens",
+   "attempts": "0/3"
   },
   {
    "id": "task:tick-2026-12-03T21:01",
@@ -352,43 +430,6 @@
    },
    "summary": "[withheld]",
    "attempts": "0/3"
-  },
-  {
-   "id": "run-3",
-   "kind": "one_shot",
-   "name": "one-shot run 66d38320",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796319974,
-   "last_event_at": 1796319995,
-   "duration_s": 21,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 20700,
-    "tokens_out": 4800
-   },
-   "summary": "final reply sent",
-   "attempts": null
   },
   {
    "id": "task:tick-2026-12-03T15:08",
@@ -757,47 +798,6 @@
     "tokens_out": null
    },
    "summary": "Verify HEPH BATCH 2 (D05+D06) completion and perform post-batch housekeeping. (1) Confirm D05 (gate2-design / gate2-instrument split per court heph-gate2-scope PASS 7-1, case_hash 984cb126935610f3) an",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-02T02:05",
-   "kind": "driver_task",
-   "name": "tick-2026-12-02T02:05",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796177223,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Execute HEPH BATCH 2 (D05+D06) per PI board 2026-12-02T01:24Z and court case heph-gate2-scope (PASS 7-1, case_hash 984cb126935610f3). D05=C: split Gate-2 into two named passes — gate2-design (wirefram",
    "attempts": "0/3"
   }
  ],
