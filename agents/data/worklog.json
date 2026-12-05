@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796460438,
+ "sampled_at": 1796471242,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "sonnet",
    "start": 1796451751,
    "duration_s": 221,
-   "last_activity_age_s": 8466,
+   "last_activity_age_s": 19271,
    "stale": true,
    "usage": "29.4k out · 287.5k in · $1.44",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "opus",
    "start": 1796451638,
    "duration_s": 111,
-   "last_activity_age_s": 8688,
+   "last_activity_age_s": 19493,
    "stale": true,
    "usage": "8.0k out · 92.5k in · $1.07",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "haiku",
    "start": 1796451508,
    "duration_s": 129,
-   "last_activity_age_s": 8800,
+   "last_activity_age_s": 19605,
    "stale": true,
    "usage": "28.4k out · 43.1k in · $0.02",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "sonnet",
    "start": 1796451404,
    "duration_s": 103,
-   "last_activity_age_s": 8931,
+   "last_activity_age_s": 19736,
    "stale": true,
    "usage": "13.4k out · 43.1k in · $0.31",
    "gist": "final reply sent"
@@ -86,7 +86,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796451751,
-   "last_event_at": 1796451972,
+   "last_event_at": 1796451971,
    "duration_s": 221,
    "in_progress": false,
    "outcome": "completed",
@@ -123,7 +123,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796451638,
-   "last_event_at": 1796451750,
+   "last_event_at": 1796451749,
    "duration_s": 111,
    "in_progress": false,
    "outcome": "completed",
@@ -160,7 +160,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796451508,
-   "last_event_at": 1796451638,
+   "last_event_at": 1796451637,
    "duration_s": 129,
    "in_progress": false,
    "outcome": "completed",
@@ -197,7 +197,7 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1796451404,
-   "last_event_at": 1796451507,
+   "last_event_at": 1796451506,
    "duration_s": 103,
    "in_progress": false,
    "outcome": "completed",
