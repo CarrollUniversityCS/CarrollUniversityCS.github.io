@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796492862,
+ "sampled_at": 1796503671,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,16 +10,15 @@
   }
  },
  "counts": {
-  "RUNNING": 1,
-  "STALLED": 1,
-  "WAITING": 3,
-  "IDLE": 6
+  "IDLE": 7,
+  "STALLED": 2,
+  "WAITING": 2
  },
  "summary": {
-  "running": 1,
-  "waiting": 2,
-  "idle": 6,
-  "stalled": 1,
+  "running": 0,
+  "waiting": 1,
+  "idle": 7,
+  "stalled": 2,
   "missing_report": 3,
   "unknown": 1
  },
@@ -29,14 +28,14 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "RUNNING",
+   "status": "IDLE",
    "stale": false,
    "waiting_on_pi": true,
-   "gist": "tool running: terminal",
-   "last_activity_at": 1796492828,
-   "last_activity_age_s": 33,
-   "calls": 52,
-   "agent_state": "running",
+   "gist": "Complete fleet queue task from Marbury prompt",
+   "last_activity_at": 1796503433,
+   "last_activity_age_s": 238,
+   "calls": 46,
+   "agent_state": "idle",
    "freshness": "current",
    "stalled": false,
    "parent": null,
@@ -55,10 +54,10 @@
    "status": "STALLED",
    "stale": true,
    "waiting_on_pi": true,
-   "gist": "latest tick decision: blocked",
-   "last_activity_at": 1796481666,
-   "last_activity_age_s": 11196,
-   "last_tick_at": 1796492693,
+   "gist": "latest tick decision: accept",
+   "last_activity_at": 1796501500,
+   "last_activity_age_s": 2172,
+   "last_tick_at": 1796503274,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -81,10 +80,10 @@
    "stale": true,
    "waiting_on_pi": true,
    "substate": "no report received",
-   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 37 more task(s) open; last report 3.1h ago: outcome missing_report (no summary text)",
-   "open_tasks": 38,
-   "last_activity_at": 1796481957,
-   "last_activity_age_s": 10905,
+   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 38 more task(s) open; last report 35m ago: outcome missing_report (no summary text)",
+   "open_tasks": 39,
+   "last_activity_at": 1796501841,
+   "last_activity_age_s": 1830,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": false,
@@ -92,7 +91,7 @@
    "project_id": "hephaestus",
    "report": {
     "state": "missing",
-    "at": 1796481689,
+    "at": 1796501516,
     "summary_present": false,
     "outcome": "missing_report"
    }
@@ -103,17 +102,17 @@
    "kind": "child",
    "project": "patch-watch",
    "role": "driver-managed active project",
-   "status": "WAITING",
+   "status": "STALLED",
    "stale": true,
-   "waiting_on_pi": true,
+   "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "running now “Verify the four D09-A court preconditions for the Dec-5 landing window (case pw-dec5-landing-window,” (attempt 0/3, accepted); 11 more task(s) open; last report 3.4h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Verify Dec-5 capture status and execute next steps per the resumption rule sequence. It is now 14:11” (attempt 0/3, accepted); 11 more task(s) open; last report 6.4h ago: outcome missing_report (no summary text)",
    "open_tasks": 12,
    "last_activity_at": 1796480588,
-   "last_activity_age_s": 12274,
-   "agent_state": "waiting",
+   "last_activity_age_s": 23083,
+   "agent_state": "unknown",
    "freshness": "stale",
-   "stalled": false,
+   "stalled": true,
    "parent": "driver",
    "project_id": "patch-watch",
    "report": {
@@ -133,10 +132,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 3.8d ago: outcome missing_report (no summary text)",
+   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 3.9d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796164474,
-   "last_activity_age_s": 328388,
+   "last_activity_age_s": 339197,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -203,7 +202,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 312432,
+   "last_activity_age_s": 323242,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -225,7 +224,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 441583,
+   "last_activity_age_s": 452392,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -291,7 +290,7 @@
    "agent_id": "child:orchestration",
    "objective": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
    "latest_update": {
-    "at": 1796481957,
+    "at": 1796501841,
     "state": "WAITING",
     "text": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
     "run_id": "task:orchestration-backlog-api-drift-audit"
@@ -300,7 +299,10 @@
    "deliverable_state": "not_produced",
    "evaluation": {
     "state": "not_evaluated",
-    "court_ref": null
+    "court_ref": {
+     "docket": "oslit-ieee-g1resub-1205",
+     "disposition": "pass"
+    }
    },
    "blockers": [
     {
@@ -312,13 +314,13 @@
      "text": "Expected report not received"
     }
    ],
-   "last_progress_at": 1796480288,
-   "open_tasks": 38,
+   "last_progress_at": 1796501197,
+   "open_tasks": 39,
    "report_state": "missing",
    "agent_state": "waiting",
    "stalled": false,
    "freshness": "stale",
-   "last_event_at": 1796481957
+   "last_event_at": 1796501841
   },
   {
    "id": "patch-watch",
@@ -341,8 +343,8 @@
    },
    "blockers": [
     {
-     "kind": "waiting_on_pi",
-     "text": "Waiting on PI"
+     "kind": "stalled",
+     "text": "Stalled: no progress event in over 30 min"
     },
     {
      "kind": "report_missing",
@@ -352,8 +354,8 @@
    "last_progress_at": 1796479941,
    "open_tasks": 12,
    "report_state": "missing",
-   "agent_state": "waiting",
-   "stalled": false,
+   "agent_state": "unknown",
+   "stalled": true,
    "freshness": "stale",
    "last_event_at": 1796480588
   },
@@ -530,28 +532,16 @@
  ],
  "court_branch": {
   "status": "IDLE",
-  "case_id": "pw-provenance-stack",
-  "chip": "FILED"
+  "case_id": "oslit-ieee-g1resub-1205",
+  "chip": "OPINION"
  },
  "dispatch": [
   {
-   "at": 1796492828,
-   "target": "Hermes · hermes",
-   "state": "RUNNING",
-   "task": null,
-   "gist": "interactive hermes session · 59 in last 24 h · 2890 msgs · 1495 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796492823,
+   "at": 1796503433,
    "target": "Hermes · marbury",
    "state": "RUNNING",
    "task": null,
-   "gist": "interactive hermes session · 34 in last 24 h · 1968 msgs · 1022 tool calls",
+   "gist": "interactive hermes session · 37 in last 24 h · 2227 msgs · 1161 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -559,7 +549,7 @@
    "run_id": null
   },
   {
-   "at": 1796492536,
+   "at": 1796503230,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -571,7 +561,7 @@
    "run_id": null
   },
   {
-   "at": 1796492536,
+   "at": 1796503230,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -583,7 +573,7 @@
    "run_id": null
   },
   {
-   "at": 1796492077,
+   "at": 1796502889,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -595,7 +585,7 @@
    "run_id": null
   },
   {
-   "at": 1796492077,
+   "at": 1796502889,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -607,7 +597,7 @@
    "run_id": null
   },
   {
-   "at": 1796491674,
+   "at": 1796502540,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -619,7 +609,7 @@
    "run_id": null
   },
   {
-   "at": 1796491674,
+   "at": 1796502540,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -631,7 +621,7 @@
    "run_id": null
   },
   {
-   "at": 1796491211,
+   "at": 1796502184,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -643,7 +633,7 @@
    "run_id": null
   },
   {
-   "at": 1796491211,
+   "at": 1796502184,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -652,6 +642,78 @@
    "kind": "heartbeat",
    "meaningful": false,
    "project_id": "patch-watch",
+   "run_id": null
+  },
+  {
+   "at": 1796501841,
+   "target": "Orchestration",
+   "state": "WAITING",
+   "task": "orchestration-backlog-api-drift-audit",
+   "gist": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "attempts": "17/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:orchestration-backlog-api-drift-audit"
+  },
+  {
+   "at": 1796501684,
+   "target": "Hermes · hermes",
+   "state": "DONE",
+   "task": null,
+   "gist": "interactive hermes session · 37 in last 24 h · 1999 msgs · 1042 tool calls",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796501197,
+   "target": "Orchestration",
+   "state": "DONE",
+   "task": "tick-2026-12-05T20:05",
+   "gist": "Ingest court ruling oslit-ieee-g1resub-1205 (PASS, overturn=false, case_hash 2e886cafd01ecc50). Read the full ruling and opinion from the court-relay durable record. Determine its scope: does it affec",
+   "attempts": "0/3",
+   "kind": "task",
+   "meaningful": true,
+   "project_id": "hephaestus",
+   "run_id": "task:tick-2026-12-05T20:05"
+  },
+  {
+   "at": 1796500519,
+   "target": "Claude · hermes-scratch-audit-ieee-freeze-v3",
+   "state": "DONE",
+   "task": null,
+   "gist": "interactive claude session",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796499307,
+   "target": "Claude · os-lit-review-raw-exports-ieee-site-2026",
+   "state": "DONE",
+   "task": null,
+   "gist": "interactive claude session · 2 in last 24 h",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796496014,
+   "target": "Claude · r2b-in",
+   "state": "DONE",
+   "task": null,
+   "gist": "interactive claude session · 3 in last 24 h",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
    "run_id": null
   },
   {
@@ -665,18 +727,6 @@
    "meaningful": true,
    "project_id": null,
    "run_id": null
-  },
-  {
-   "at": 1796481957,
-   "target": "Orchestration",
-   "state": "WAITING",
-   "task": "orchestration-backlog-api-drift-audit",
-   "gist": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "16/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:orchestration-backlog-api-drift-audit"
   },
   {
    "at": 1796480588,
@@ -731,7 +781,7 @@
    "target": "Claude · hermes-scripts-supreme-court",
    "state": "DONE",
    "task": null,
-   "gist": "interactive claude session · 33 in last 24 h",
+   "gist": "interactive claude session · 22 in last 24 h",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -869,49 +919,73 @@
    "meaningful": true,
    "project_id": "patch-watch",
    "run_id": "task:tick-2026-12-04T14-18-pw-archive-pathway-decompose"
-  },
-  {
-   "at": 1796384570,
-   "target": "Patch Watch",
-   "state": "DONE",
-   "task": "tick-2026-12-04T11:42",
-   "gist": "[withheld]",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "patch-watch",
-   "run_id": "task:tick-2026-12-04T11:42"
   }
  ],
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796492828,
-  "interactive_running": 4,
+  "last_activity_at": 1796503433,
+  "interactive_running": 1,
   "sessions": [
    {
     "src": "hermes",
     "profile": "hermes",
-    "label": "hermes",
-    "sessions": 59,
-    "first_started_at": 1796050528,
-    "last_activity_at": 1796492828,
-    "active_sessions": 2,
-    "msgs": 2890,
-    "tools": 1495,
+    "label": "marbury",
+    "sessions": 37,
+    "first_started_at": 1796415604,
+    "last_activity_at": 1796503433,
+    "active_sessions": 1,
+    "msgs": 2227,
+    "tools": 1161,
     "active": true
    },
    {
     "src": "hermes",
     "profile": "hermes",
-    "label": "marbury",
-    "sessions": 34,
-    "first_started_at": 1796411134,
-    "last_activity_at": 1796492823,
-    "active_sessions": 2,
-    "msgs": 1968,
-    "tools": 1022,
-    "active": true
+    "label": "hermes",
+    "sessions": 37,
+    "first_started_at": 1796050528,
+    "last_activity_at": 1796501684,
+    "active_sessions": 0,
+    "msgs": 1999,
+    "tools": 1042,
+    "active": false
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "hermes-scratch-audit-ieee-freeze-v3",
+    "sessions": 1,
+    "first_started_at": null,
+    "last_activity_at": 1796500519,
+    "active_sessions": 0,
+    "msgs": 0,
+    "tools": 0,
+    "active": false
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "os-lit-review-raw-exports-ieee-site-2026",
+    "sessions": 2,
+    "first_started_at": null,
+    "last_activity_at": 1796499307,
+    "active_sessions": 0,
+    "msgs": 0,
+    "tools": 0,
+    "active": false
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "r2b-in",
+    "sessions": 3,
+    "first_started_at": null,
+    "last_activity_at": 1796496014,
+    "active_sessions": 0,
+    "msgs": 0,
+    "tools": 0,
+    "active": false
    },
    {
     "src": "hermes",
@@ -941,7 +1015,7 @@
     "src": "claude",
     "profile": null,
     "label": "hermes-scripts-supreme-court",
-    "sessions": 33,
+    "sessions": 22,
     "first_started_at": null,
     "last_activity_at": 1796451971,
     "active_sessions": 0,
@@ -974,6 +1048,6 @@
     "active": false
    }
   ],
-  "last_real_work_at": 1796492828
+  "last_real_work_at": 1796503433
  }
 }
