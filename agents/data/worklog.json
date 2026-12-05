@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796503671,
+ "sampled_at": 1796514479,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "opus",
    "start": 1796499532,
    "duration_s": 987,
-   "last_activity_age_s": 3152,
+   "last_activity_age_s": 13960,
    "stale": true,
    "usage": "50.1k out · 6.8M in · $8.06",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "haiku",
    "start": 1796499157,
    "duration_s": 151,
-   "last_activity_age_s": 4364,
+   "last_activity_age_s": 15172,
    "stale": true,
    "usage": "33.3k out · 291.3k in · $0.14",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "haiku",
    "start": 1796499064,
    "duration_s": 90,
-   "last_activity_age_s": 4517,
+   "last_activity_age_s": 15325,
    "stale": true,
    "usage": "20.2k out · 46.9k in · $0.02",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "haiku",
    "start": 1796495968,
    "duration_s": 47,
-   "last_activity_age_s": 7657,
+   "last_activity_age_s": 18465,
    "stale": true,
    "usage": "10.5k out · 35.1k in · $0.01",
    "gist": "final reply sent"
@@ -54,7 +54,7 @@
  "child_reports": [
   {
    "child": "Orchestration",
-   "at": 1796501516,
+   "at": 1796513882,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -86,16 +86,16 @@
    "parent_id": "driver",
    "project_id": "hephaestus",
    "started_at": null,
-   "last_event_at": 1796501841,
+   "last_event_at": 1796513963,
    "duration_s": null,
    "in_progress": true,
    "outcome": "unknown",
    "agent_state": "waiting",
    "stalled": false,
-   "freshness": "stale",
+   "freshness": "delayed",
    "report": {
     "state": "missing",
-    "at": 1796501516,
+    "at": 1796513882,
     "summary_present": false
    },
    "artifact": {
@@ -117,7 +117,130 @@
     "tokens_out": null
    },
    "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "17/3"
+   "attempts": "19/3"
+  },
+  {
+   "id": "task:tick-2026-12-05T23:33",
+   "kind": "driver_task",
+   "name": "tick-2026-12-05T23:33",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796513663,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest 2 new court rulings: (1) carroll-is-minor-sequencing (PASS, overturn=false, case_hash e481eaeb3dc1dea8) and (2) carroll-standalone-rework (PASS, overturn=false, case_hash 418f17f112267962). Rea",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-05T23:27",
+   "kind": "driver_task",
+   "name": "tick-2026-12-05T23:27",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796513328,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Consolidated post-ingest status review after the 3-ruling ingest (tick-2026-12-05T23:21: heph-disclosure-instrument PASS 8990b8615a0ef0f8, heph-e3-episode-unit PASS b6fa3d16c25108b4, heph-silent-mutat",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-05T23:21",
+   "kind": "driver_task",
+   "name": "tick-2026-12-05T23:21",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796512923,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest 3 new court rulings for the hephaestus project: (1) heph-disclosure-instrument (PASS, hash 8990b8615a0ef0f8), (2) heph-e3-episode-unit (PASS, hash b6fa3d16c25108b4), (3) heph-silent-mutation-gr",
+   "attempts": "0/3"
   },
   {
    "id": "task:tick-2026-12-05T20:05",
@@ -675,129 +798,6 @@
     "tokens_out": null
    },
    "summary": "Implement the 13 directives and risk-seat binding additions R1-R3 from the G0.3 IEEE-scope court ruling (oslit-g03-ieee-scope, PASS 8-1, case_hash 8f8d30e8a606305b) into the hephaestus record. The G0.",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T18:09",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T18:09",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796408009,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Verify and complete the G0.3 IEEE-scope court ingestion and PI decision-card routing. The task tick-2026-12-04T18:02 (ingest oslit-g03-ieee-scope, hash 8f8d30e8a606305b, PASS, overturn=false) is accep",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T18:02",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T18:02",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796407480,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling oslit-g03-ieee-scope (PASS, hash 8f8d30e8a606305b, overturn=false) into the hephaestus durable record and route the sealed advisory + dissent to PI as a decision card. STEP 1: Read",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T14-18-pw-archive-pathway-decompose",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T14-18-pw-archive-pathway-decompose",
-   "agent": "Patch Watch",
-   "parent_id": "driver",
-   "project_id": "patch-watch",
-   "started_at": null,
-   "last_event_at": 1796393972,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "[withheld]",
    "attempts": "0/3"
   }
  ],
