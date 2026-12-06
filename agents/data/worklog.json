@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796590155,
+ "sampled_at": 1796600962,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "haiku",
    "start": 1796578546,
    "duration_s": 32,
-   "last_activity_age_s": 11577,
+   "last_activity_age_s": 22384,
    "stale": true,
    "usage": "7.4k out · 24.8k in · $0.01",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "sonnet",
    "start": 1796578518,
    "duration_s": 26,
-   "last_activity_age_s": 11610,
+   "last_activity_age_s": 22417,
    "stale": true,
    "usage": "3.5k out · 24.8k in · $0.13",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "haiku",
    "start": 1796578466,
    "duration_s": 51,
-   "last_activity_age_s": 11638,
+   "last_activity_age_s": 22445,
    "stale": true,
    "usage": "11.1k out · 269.1k in · $0.30",
    "gist": "final reply sent"
@@ -45,14 +45,203 @@
    "model_chip": "opus",
    "start": 1796578382,
    "duration_s": 83,
-   "last_activity_age_s": 11690,
+   "last_activity_age_s": 22497,
    "stale": true,
    "usage": "4.9k out · 52.8k in · $0.67",
    "gist": "final reply sent"
   }
  ],
- "child_reports": [],
+ "child_reports": [
+  {
+   "child": "Orchestration",
+   "at": 1796591126,
+   "outcome": "missing_report",
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
+  },
+  {
+   "child": "Patch Watch",
+   "at": 1796588067,
+   "outcome": "missing_report",
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
+  },
+  {
+   "child": "WI Pace Tracker",
+   "at": 1796164399,
+   "outcome": "missing_report",
+   "gist": "no summary text recorded",
+   "state": "missing",
+   "summary_present": false
+  }
+ ],
  "runs": [
+  {
+   "id": "task:tick-2026-12-06T20:53",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T20:53",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796590622,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "missing",
+    "at": 1796591126,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Consolidated Dec-6 fleet reconciliation: cross-reference the PI-unblock table drafted at commit 147f49a (84 blocked items) against the five court rulings ingested today (oslit-cutoff-rule REWORK + osl",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:patch-watch-agent-backlog-report-fix",
+   "kind": "driver_task",
+   "name": "patch-watch-agent-backlog-report-fix",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796588223,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "missing",
+    "at": 1796588067,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "attempts": "19/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T20:10",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T20:10",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796587923,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly. Check [file]/ for [file] existence, confirm per-run feed sha256 and item-level",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T19:53",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T19:53",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796586865,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
   {
    "id": "run-0",
    "kind": "one_shot",
@@ -200,6 +389,416 @@
    },
    "summary": "final reply sent",
    "attempts": null
+  },
+  {
+   "id": "task:orchestration-backlog-api-drift-audit",
+   "kind": "driver_task",
+   "name": "orchestration-backlog-api-drift-audit",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796574157,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
+   "attempts": "41/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T16:11",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T16:11",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796573510,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling research-program-publication-v3 (PASS, overturn=false, case_hash 3dec85c1e06688db). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T15:59",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T15:59",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796572836,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling aiattack-g1-register (PASS, overturn=false, case_hash 21f69a5e8d50087e). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s)",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:ingest-oslit-court-rulings-20261206",
+   "kind": "driver_task",
+   "name": "ingest-oslit-court-rulings-20261206",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796572495,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest two court rulings filed 2026-12-06: (1) oslit-cutoff-rule-20261203 REWORK (case_hash 3826a19ea9841945, overturn=false) and (2) oslit-ieee-c6-interface PASS (case_hash 617dd8bd3cc65916, overturn",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T15:42",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T15:42",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796571800,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Review the blockage report filed at commit 9f5d84f (12-06 08:50, '1 agent-executable executed (corpus n6 flag), 84 blocked; blockage report filed'). Determine: (a) whether the v0.7 build window refere",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T15:19",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T15:19",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796570412,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling pw-due-date-burst-rule (PASS, overturn=false, case_hash 14d27ff1b421c633). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T15:07",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T15:07",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796569676,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Execute the atom-capture build mandated by court ruling pw-atom-t0-source (case_hash 448c8d989682e865, PASS 3/1, cert DENIED by PI, conditioned Option A FINAL). The ruling requires the atom-capture bu",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T15:01",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T15:01",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796569333,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling pw-data-descriptor (PASS, overturn=false, case_hash 4cbc76be7a004198). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) a",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T14:56",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T14:56",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796568998,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling pw-comparison-arm-hold (PASS, overturn=false, case_hash f6cab8b89d368ca1). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T14:50",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T14:50",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796568662,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling pw-atom-t0-source (PASS, overturn=false, case_hash 448c8d989682e865). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) an",
+   "attempts": "0/3"
   }
  ],
  "deliverables": []
