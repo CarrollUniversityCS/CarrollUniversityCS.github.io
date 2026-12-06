@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796557719,
+ "sampled_at": 1796568525,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,14 +10,14 @@
   }
  },
  "counts": {
-  "IDLE": 9,
-  "STALLED": 1
+  "RUNNING": 2,
+  "IDLE": 8
  },
  "summary": {
-  "running": 0,
+  "running": 2,
   "waiting": 0,
-  "idle": 9,
-  "stalled": 1,
+  "idle": 8,
+  "stalled": 0,
   "missing_report": 0,
   "unknown": 0
  },
@@ -27,15 +27,15 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "IDLE",
+   "status": "RUNNING",
    "stale": false,
    "waiting_on_pi": false,
-   "gist": null,
-   "last_activity_at": null,
-   "last_activity_age_s": null,
-   "calls": null,
-   "agent_state": "idle",
-   "freshness": "unknown",
+   "gist": "starting new turn",
+   "last_activity_at": 1796568482,
+   "last_activity_age_s": 43,
+   "calls": 42,
+   "agent_state": "running",
+   "freshness": "current",
    "stalled": false,
    "parent": null,
    "report": {
@@ -50,17 +50,17 @@
    "display": "Fleet Driver",
    "kind": "driver",
    "role": "assigns tasks, supervises active children, escalates to the PI",
-   "status": "STALLED",
-   "stale": true,
+   "status": "RUNNING",
+   "stale": false,
    "waiting_on_pi": false,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796552582,
-   "last_activity_age_s": 5137,
-   "last_tick_at": 1796557676,
+   "last_activity_at": 1796568478,
+   "last_activity_age_s": 47,
+   "last_tick_at": 1796568323,
    "children_supervised": 2,
-   "agent_state": "unknown",
-   "freshness": "stale",
-   "stalled": true,
+   "agent_state": "running",
+   "freshness": "current",
+   "stalled": false,
    "parent": "default",
    "report": {
     "state": "not_required",
@@ -123,7 +123,7 @@
    "waiting_on_pi": false,
    "gist": "done · at rest",
    "last_activity_at": 1796545042,
-   "last_activity_age_s": 12677,
+   "last_activity_age_s": 23483,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -145,7 +145,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 377289,
+   "last_activity_age_s": 388095,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -167,7 +167,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 506440,
+   "last_activity_age_s": 517246,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -233,7 +233,7 @@
    "waiting_on_pi": false,
    "gist": "Bot Chat",
    "last_activity_at": 1796168661,
-   "last_activity_age_s": 389058,
+   "last_activity_age_s": 399864,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -439,11 +439,23 @@
  },
  "dispatch": [
   {
-   "at": 1796548555,
+   "at": 1796568482,
    "target": "Hermes · hermes",
-   "state": "DONE",
+   "state": "RUNNING",
    "task": null,
-   "gist": "interactive hermes session · 29 in last 24 h · 1633 msgs · 875 tool calls",
+   "gist": "interactive hermes session · 29 in last 24 h · 1636 msgs · 875 tool calls",
+   "attempts": null,
+   "kind": "interactive",
+   "meaningful": true,
+   "project_id": null,
+   "run_id": null
+  },
+  {
+   "at": 1796568477,
+   "target": "Hermes · marbury",
+   "state": "RUNNING",
+   "task": null,
+   "gist": "interactive hermes session · 22 in last 24 h · 1499 msgs · 780 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -492,18 +504,6 @@
    "state": "DONE",
    "task": null,
    "gist": "interactive claude session · 4 in last 24 h",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796525473,
-   "target": "Hermes · marbury",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 23 in last 24 h · 1565 msgs · 813 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -562,8 +562,8 @@
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796548555,
-  "interactive_running": 0,
+  "last_activity_at": 1796568482,
+  "interactive_running": 2,
   "sessions": [
    {
     "src": "hermes",
@@ -571,11 +571,23 @@
     "label": "hermes",
     "sessions": 29,
     "first_started_at": 1796057769,
-    "last_activity_at": 1796548555,
-    "active_sessions": 0,
-    "msgs": 1633,
+    "last_activity_at": 1796568482,
+    "active_sessions": 1,
+    "msgs": 1636,
     "tools": 875,
-    "active": false
+    "active": true
+   },
+   {
+    "src": "hermes",
+    "profile": "hermes",
+    "label": "marbury",
+    "sessions": 22,
+    "first_started_at": 1796483873,
+    "last_activity_at": 1796568477,
+    "active_sessions": 1,
+    "msgs": 1499,
+    "tools": 780,
+    "active": true
    },
    {
     "src": "claude",
@@ -628,18 +640,6 @@
    {
     "src": "hermes",
     "profile": "hermes",
-    "label": "marbury",
-    "sessions": 23,
-    "first_started_at": 1796480630,
-    "last_activity_at": 1796525473,
-    "active_sessions": 0,
-    "msgs": 1565,
-    "tools": 813,
-    "active": false
-   },
-   {
-    "src": "hermes",
-    "profile": "hermes",
     "label": "home",
     "sessions": 2,
     "first_started_at": 1796482833,
@@ -686,6 +686,6 @@
     "active": false
    }
   ],
-  "last_real_work_at": 1796548555
+  "last_real_work_at": 1796568482
  }
 }

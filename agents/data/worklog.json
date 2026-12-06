@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796557719,
+ "sampled_at": 1796568525,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,7 +9,7 @@
    "model_chip": "haiku",
    "start": 1796544293,
    "duration_s": 19,
-   "last_activity_age_s": 13408,
+   "last_activity_age_s": 24214,
    "stale": true,
    "usage": "4.0k out · 51.9k in · $0.01",
    "gist": "final reply sent"
@@ -21,7 +21,7 @@
    "model_chip": "haiku",
    "start": 1796544254,
    "duration_s": 37,
-   "last_activity_age_s": 13428,
+   "last_activity_age_s": 24234,
    "stale": true,
    "usage": "7.1k out · 51.9k in · $0.01",
    "gist": "final reply sent"
@@ -33,7 +33,7 @@
    "model_chip": "sonnet",
    "start": 1796542936,
    "duration_s": 30,
-   "last_activity_age_s": 14753,
+   "last_activity_age_s": 25559,
    "stale": true,
    "usage": "4.1k out · 12.6k in · $0.09",
    "gist": "final reply sent"
@@ -45,7 +45,7 @@
    "model_chip": "haiku",
    "start": 1796542916,
    "duration_s": 19,
-   "last_activity_age_s": 14784,
+   "last_activity_age_s": 25590,
    "stale": true,
    "usage": "4.1k out · 12.6k in",
    "gist": "final reply sent"
