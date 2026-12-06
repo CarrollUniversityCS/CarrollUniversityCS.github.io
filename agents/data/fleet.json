@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796536104,
+ "sampled_at": 1796546910,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,16 +10,16 @@
   }
  },
  "counts": {
-  "IDLE": 7,
   "RUNNING": 1,
-  "WAITING": 3
+  "STALLED": 1,
+  "IDLE": 8
  },
  "summary": {
   "running": 1,
-  "waiting": 2,
-  "idle": 7,
+  "waiting": 0,
+  "idle": 8,
   "stalled": 1,
-  "missing_report": 3,
+  "missing_report": 0,
   "unknown": 0
  },
  "agents": [
@@ -28,14 +28,14 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "IDLE",
+   "status": "RUNNING",
    "stale": false,
-   "waiting_on_pi": true,
-   "gist": "Confirm GitHub ticket access",
-   "last_activity_at": 1796535843,
-   "last_activity_age_s": 261,
-   "calls": 28,
-   "agent_state": "idle",
+   "waiting_on_pi": false,
+   "gist": "delegate_task: subagent receiving stream response (iteration",
+   "last_activity_at": 1796546900,
+   "last_activity_age_s": 10,
+   "calls": 33,
+   "agent_state": "running",
    "freshness": "current",
    "stalled": false,
    "parent": null,
@@ -51,101 +51,23 @@
    "display": "Fleet Driver",
    "kind": "driver",
    "role": "assigns tasks, supervises active children, escalates to the PI",
-   "status": "RUNNING",
-   "stale": false,
-   "waiting_on_pi": true,
+   "status": "STALLED",
+   "stale": true,
+   "waiting_on_pi": false,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796536081,
-   "last_activity_age_s": 24,
-   "last_tick_at": 1796535995,
+   "last_activity_at": 1796541907,
+   "last_activity_age_s": 5003,
+   "last_tick_at": 1796546599,
    "children_supervised": 2,
-   "agent_state": "running",
-   "freshness": "current",
-   "stalled": false,
+   "agent_state": "unknown",
+   "freshness": "stale",
+   "stalled": true,
    "parent": "default",
    "report": {
     "state": "not_required",
     "at": null,
     "summary_present": null,
     "outcome": null
-   }
-  },
-  {
-   "id": "child:orchestration",
-   "display": "Orchestration",
-   "kind": "child",
-   "project": "hephaestus",
-   "role": "driver-managed active project",
-   "status": "WAITING",
-   "stale": false,
-   "waiting_on_pi": true,
-   "substate": "no report received",
-   "gist": "running now “Ingest court ruling heph-qa-hygiene-bundle (PASS, overturn=false, case_hash c7b0e766935736b3). Read ” (attempt 0/3, accepted); 55 more task(s) open; last report 21m ago: outcome missing_report (no summary text)",
-   "open_tasks": 56,
-   "last_activity_at": 1796535995,
-   "last_activity_age_s": 109,
-   "agent_state": "waiting",
-   "freshness": "current",
-   "stalled": false,
-   "parent": "driver",
-   "project_id": "hephaestus",
-   "report": {
-    "state": "missing",
-    "at": 1796534832,
-    "summary_present": false,
-    "outcome": "missing_report"
-   }
-  },
-  {
-   "id": "child:patch-watch-agent",
-   "display": "Patch Watch",
-   "kind": "child",
-   "project": "patch-watch",
-   "role": "driver-managed active project",
-   "status": "WAITING",
-   "stale": true,
-   "waiting_on_pi": true,
-   "substate": "no report received",
-   "gist": "waiting for next dispatch “Dec-6 capture readiness verification. Gate A was flipped open per PI direct order 2026-12-05 (commit” (attempt 0/3, accepted); 12 more task(s) open; last report 5.1h ago: outcome missing_report (no summary text)",
-   "open_tasks": 13,
-   "last_activity_at": 1796518164,
-   "last_activity_age_s": 17940,
-   "agent_state": "waiting",
-   "freshness": "stale",
-   "stalled": false,
-   "parent": "driver",
-   "project_id": "patch-watch",
-   "report": {
-    "state": "missing",
-    "at": 1796517836,
-    "summary_present": false,
-    "outcome": "missing_report"
-   }
-  },
-  {
-   "id": "child:wi-pace-tracker",
-   "display": "WI Pace Tracker",
-   "kind": "child",
-   "project": null,
-   "role": "driver-managed active project",
-   "status": "WAITING",
-   "stale": true,
-   "waiting_on_pi": false,
-   "substate": null,
-   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 4.3d ago: outcome missing_report (no summary text)",
-   "open_tasks": 6,
-   "last_activity_at": 1796164474,
-   "last_activity_age_s": 371630,
-   "agent_state": "waiting",
-   "freshness": "stale",
-   "stalled": true,
-   "parent": "driver",
-   "project_id": "wi-pace-tracker",
-   "report": {
-    "state": "missing",
-    "at": 1796164399,
-    "summary_present": false,
-    "outcome": "missing_report"
    }
   },
   {
@@ -193,6 +115,28 @@
    }
   },
   {
+   "id": "proj:patch-watch",
+   "display": "Patch Watch",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": true,
+   "waiting_on_pi": false,
+   "gist": "done · at rest",
+   "last_activity_at": 1796545042,
+   "last_activity_age_s": 1868,
+   "agent_state": "idle",
+   "freshness": "stale",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
+  },
+  {
    "id": "proj:os-lit",
    "display": "OS Lit",
    "kind": "standby",
@@ -202,7 +146,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 355675,
+   "last_activity_age_s": 366480,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -224,7 +168,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 484825,
+   "last_activity_age_s": 495631,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -279,113 +223,31 @@
     "summary_present": null,
     "outcome": null
    }
+  },
+  {
+   "id": "proj:wi-pace",
+   "display": "WI Pace Tracker",
+   "kind": "standby",
+   "role": "standby project agent · idle between assignments",
+   "status": "IDLE",
+   "stale": true,
+   "waiting_on_pi": false,
+   "gist": "Bot Chat",
+   "last_activity_at": 1796168661,
+   "last_activity_age_s": 378249,
+   "agent_state": "idle",
+   "freshness": "stale",
+   "stalled": false,
+   "parent": "default",
+   "report": {
+    "state": "not_required",
+    "at": null,
+    "summary_present": null,
+    "outcome": null
+   }
   }
  ],
  "projects": [
-  {
-   "id": "hephaestus",
-   "name": "Hephaestus",
-   "kind": "active",
-   "workstream": "Orchestration",
-   "agent_id": "child:orchestration",
-   "objective": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "latest_update": {
-    "at": 1796535995,
-    "state": "DONE",
-    "text": "Ingest court ruling heph-qa-hygiene-bundle (PASS, overturn=false, case_hash c7b0e766935736b3). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
-    "run_id": "task:tick-2026-12-06T05:46"
-   },
-   "deliverable": null,
-   "deliverable_state": "not_produced",
-   "evaluation": {
-    "state": "not_evaluated",
-    "court_ref": {
-     "docket": "heph-qa-hygiene-bundle",
-     "disposition": "pass"
-    }
-   },
-   "blockers": [
-    {
-     "kind": "waiting_on_pi",
-     "text": "Waiting on PI"
-    },
-    {
-     "kind": "report_missing",
-     "text": "Expected report not received"
-    }
-   ],
-   "last_progress_at": 1796535995,
-   "open_tasks": 56,
-   "report_state": "missing",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "current",
-   "last_event_at": 1796535995
-  },
-  {
-   "id": "patch-watch",
-   "name": "Patch Watch",
-   "kind": "active",
-   "workstream": "Patch Watch",
-   "agent_id": "child:patch-watch-agent",
-   "objective": null,
-   "latest_update": null,
-   "deliverable": null,
-   "deliverable_state": "not_produced",
-   "evaluation": {
-    "state": "not_evaluated",
-    "court_ref": null
-   },
-   "blockers": [
-    {
-     "kind": "waiting_on_pi",
-     "text": "Waiting on PI"
-    },
-    {
-     "kind": "report_missing",
-     "text": "Expected report not received"
-    }
-   ],
-   "last_progress_at": null,
-   "open_tasks": 13,
-   "report_state": "missing",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "stale",
-   "last_event_at": 1796518164
-  },
-  {
-   "id": "wi-pace-tracker",
-   "name": "WI Pace Tracker",
-   "kind": "active",
-   "workstream": "WI Pace Tracker",
-   "agent_id": "child:wi-pace-tracker",
-   "objective": null,
-   "latest_update": null,
-   "deliverable": null,
-   "deliverable_state": "not_produced",
-   "evaluation": {
-    "state": "not_evaluated",
-    "court_ref": null
-   },
-   "blockers": [
-    {
-     "kind": "stalled",
-     "text": "Stalled: no progress event in over 30 min"
-    },
-    {
-     "kind": "report_missing",
-     "text": "Expected report not received"
-    }
-   ],
-   "last_progress_at": null,
-   "open_tasks": 6,
-   "report_state": "missing",
-   "agent_state": "waiting",
-   "stalled": true,
-   "freshness": "stale",
-   "last_event_at": 1796164474
-  },
   {
    "id": "cmp114",
    "name": "CMP114",
@@ -431,6 +293,29 @@
    "stalled": false,
    "freshness": "unknown",
    "last_event_at": null
+  },
+  {
+   "id": "patch-watch",
+   "name": "Patch Watch",
+   "kind": "standby",
+   "workstream": "Patch Watch",
+   "agent_id": "proj:patch-watch",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "stale",
+   "last_event_at": 1796545042
   },
   {
    "id": "os-lit",
@@ -523,56 +408,43 @@
    "stalled": false,
    "freshness": "unknown",
    "last_event_at": null
+  },
+  {
+   "id": "wi-pace-tracker",
+   "name": "WI Pace Tracker",
+   "kind": "standby",
+   "workstream": "WI Pace Tracker",
+   "agent_id": "proj:wi-pace",
+   "objective": null,
+   "latest_update": null,
+   "deliverable": null,
+   "deliverable_state": "unknown",
+   "evaluation": {
+    "state": "not_evaluated",
+    "court_ref": null
+   },
+   "blockers": [],
+   "last_progress_at": null,
+   "open_tasks": 0,
+   "report_state": "not_required",
+   "agent_state": "idle",
+   "stalled": false,
+   "freshness": "stale",
+   "last_event_at": 1796168661
   }
  ],
  "court_branch": {
   "status": "IDLE",
-  "case_id": "heph-qa-hygiene-bundle",
-  "chip": "OPINION"
+  "case_id": "aiattack-stats-spine-1206",
+  "chip": "FILED"
  },
  "dispatch": [
   {
-   "at": 1796535995,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T05:46",
-   "gist": "Ingest court ruling heph-qa-hygiene-bundle (PASS, overturn=false, case_hash c7b0e766935736b3). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T05:46"
-  },
-  {
-   "at": 1796535969,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796535969,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796535843,
+   "at": 1796546899,
    "target": "Hermes · hermes",
    "state": "RUNNING",
    "task": null,
-   "gist": "interactive hermes session · 23 in last 24 h · 1374 msgs · 740 tool calls",
+   "gist": "interactive hermes session · 29 in last 24 h · 1590 msgs · 855 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -580,148 +452,28 @@
    "run_id": null
   },
   {
-   "at": 1796535642,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796535642,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796535315,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796535315,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796534998,
-   "target": "Orchestration",
-   "state": "WAITING",
-   "task": "orchestration-backlog-api-drift-audit",
-   "gist": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "31/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:orchestration-backlog-api-drift-audit"
-  },
-  {
-   "at": 1796534998,
-   "target": "Orchestration",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "hephaestus",
-   "run_id": null
-  },
-  {
-   "at": 1796534998,
-   "target": "Patch Watch",
-   "state": "IDLE",
-   "task": null,
-   "gist": "reported idle at the driver's last tick",
-   "attempts": null,
-   "kind": "heartbeat",
-   "meaningful": false,
-   "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796534698,
-   "target": "Orchestration",
+   "at": 1796544311,
+   "target": "Claude · hermes-scripts-supreme-court",
    "state": "DONE",
-   "task": "tick-2026-12-06T05:23",
-   "gist": "Closeout of the heph court-ingestion cycle (7 rulings: heph-blind-ops-ledger, heph-assignment-fidelity, heph-corpus-spine, heph-envelope-verdicts, heph-fidelity-assurance, heph-gate2-scope, heph-holdo",
-   "attempts": "0/3",
-   "kind": "task",
+   "task": null,
+   "gist": "interactive claude session · 12 in last 24 h",
+   "attempts": null,
+   "kind": "interactive",
    "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T05:23"
+   "project_id": null,
+   "run_id": null
   },
   {
-   "at": 1796533012,
-   "target": "Orchestration",
+   "at": 1796542966,
+   "target": "Claude · marbury",
    "state": "DONE",
-   "task": "tick-2026-12-06T04:56",
-   "gist": "Ingest court ruling heph-holdout-outcome (PASS, overturn=false, case_hash 2321fd6d6e83d566). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s)",
-   "attempts": "0/3",
-   "kind": "task",
+   "task": null,
+   "gist": "interactive claude session · 9 in last 24 h",
+   "attempts": null,
+   "kind": "interactive",
    "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T04:56"
-  },
-  {
-   "at": 1796532016,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T04:39",
-   "gist": "Ingest court ruling heph-gate2-scope (PASS, overturn=false, case_hash 984cb126935610f3). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) and",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T04:39"
-  },
-  {
-   "at": 1796530705,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T04:17",
-   "gist": "Ingest court ruling heph-fidelity-assurance (PASS, overturn=false, case_hash 2459b6fa53beb426). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T04:17"
-  },
-  {
-   "at": 1796530374,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T04:12",
-   "gist": "Ingest court ruling heph-envelope-verdicts (PASS, overturn=false, case_hash 38da72d61e2ff4e2). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T04:12"
+   "project_id": null,
+   "run_id": null
   },
   {
    "at": 1796530310,
@@ -736,54 +488,6 @@
    "run_id": null
   },
   {
-   "at": 1796529691,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T04:01",
-   "gist": "Ingest court ruling heph-corpus-spine (PASS, overturn=false, case_hash f5966351d1e9d92b). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) an",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T04:01"
-  },
-  {
-   "at": 1796529058,
-   "target": "Claude · hermes-scripts-supreme-court",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive claude session · 15 in last 24 h",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796529038,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T03:50",
-   "gist": "Ingest court ruling heph-assignment-fidelity (PASS, overturn=false, case_hash 177d91bc6cfecfe7). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which projec",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T03:50"
-  },
-  {
-   "at": 1796528700,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T03:44",
-   "gist": "Ingest court ruling heph-blind-ops-ledger (PASS, overturn=false, case_hash b329adb7085f28d5). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T03:44"
-  },
-  {
    "at": 1796528363,
    "target": "Claude · hermes",
    "state": "DONE",
@@ -796,64 +500,16 @@
    "run_id": null
   },
   {
-   "at": 1796526529,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T03:07",
-   "gist": "Consolidation and next-steps identification tick. All prior open tasks (tick-2026-12-05T23:21 through tick-2026-12-06T03:01) are accepted. Backlog item is DONE. Review the full [file] and gi",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T03:07"
-  },
-  {
-   "at": 1796526136,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T03:01",
-   "gist": "Ingest court ruling aiattack-g1-register (PASS, overturn=false, case_hash 21f69a5e8d50087e). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s)",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T03:01"
-  },
-  {
    "at": 1796525473,
    "target": "Hermes · marbury",
    "state": "DONE",
    "task": null,
-   "gist": "interactive hermes session · 29 in last 24 h · 1927 msgs · 1005 tool calls",
+   "gist": "interactive hermes session · 23 in last 24 h · 1565 msgs · 813 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
    "project_id": null,
    "run_id": null
-  },
-  {
-   "at": 1796523225,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T02:12",
-   "gist": "[withheld]",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T02:12"
-  },
-  {
-   "at": 1796521721,
-   "target": "Orchestration",
-   "state": "DONE",
-   "task": "tick-2026-12-06T01:47",
-   "gist": "Ingest court ruling aiattack-plan-1205 (PASS, overturn=false, case_hash dcedf8901161db55). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) a",
-   "attempts": "0/3",
-   "kind": "task",
-   "meaningful": true,
-   "project_id": "hephaestus",
-   "run_id": "task:tick-2026-12-06T01:47"
   },
   {
    "at": 1796511999,
@@ -902,37 +558,49 @@
    "meaningful": true,
    "project_id": null,
    "run_id": null
-  },
-  {
-   "at": 1796460115,
-   "target": "Hermes · os-lit-review",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 58 msgs · 33 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
   }
  ],
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796535843,
-  "interactive_running": 2,
+  "last_activity_at": 1796546899,
+  "interactive_running": 4,
   "sessions": [
    {
     "src": "hermes",
     "profile": "hermes",
     "label": "hermes",
-    "sessions": 23,
+    "sessions": 29,
     "first_started_at": 1796057769,
-    "last_activity_at": 1796535843,
-    "active_sessions": 2,
-    "msgs": 1374,
-    "tools": 740,
+    "last_activity_at": 1796546899,
+    "active_sessions": 4,
+    "msgs": 1590,
+    "tools": 855,
     "active": true
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "hermes-scripts-supreme-court",
+    "sessions": 12,
+    "first_started_at": null,
+    "last_activity_at": 1796544311,
+    "active_sessions": 0,
+    "msgs": 0,
+    "tools": 0,
+    "active": false
+   },
+   {
+    "src": "claude",
+    "profile": null,
+    "label": "marbury",
+    "sessions": 9,
+    "first_started_at": null,
+    "last_activity_at": 1796542966,
+    "active_sessions": 0,
+    "msgs": 0,
+    "tools": 0,
+    "active": false
    },
    {
     "src": "hermes",
@@ -944,18 +612,6 @@
     "active_sessions": 0,
     "msgs": 36,
     "tools": 21,
-    "active": false
-   },
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "hermes-scripts-supreme-court",
-    "sessions": 15,
-    "first_started_at": null,
-    "last_activity_at": 1796529058,
-    "active_sessions": 0,
-    "msgs": 0,
-    "tools": 0,
     "active": false
    },
    {
@@ -974,12 +630,12 @@
     "src": "hermes",
     "profile": "hermes",
     "label": "marbury",
-    "sessions": 29,
-    "first_started_at": 1796449551,
+    "sessions": 23,
+    "first_started_at": 1796480630,
     "last_activity_at": 1796525473,
     "active_sessions": 0,
-    "msgs": 1927,
-    "tools": 1005,
+    "msgs": 1565,
+    "tools": 813,
     "active": false
    },
    {
@@ -1029,20 +685,8 @@
     "msgs": 0,
     "tools": 0,
     "active": false
-   },
-   {
-    "src": "hermes",
-    "profile": "hermes",
-    "label": "os-lit-review",
-    "sessions": 1,
-    "first_started_at": 1796459450,
-    "last_activity_at": 1796460115,
-    "active_sessions": 0,
-    "msgs": 58,
-    "tools": 33,
-    "active": false
    }
   ],
-  "last_real_work_at": 1796535843
+  "last_real_work_at": 1796546899
  }
 }

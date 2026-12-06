@@ -1,613 +1,67 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796536104,
+ "sampled_at": 1796546910,
  "delegated_runs": [
   {
    "id": "run-0",
-   "name": "one-shot run 061b2a9d",
+   "name": "one-shot run 45888112",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796529031,
-   "duration_s": 27,
-   "last_activity_age_s": 7046,
+   "start": 1796544293,
+   "duration_s": 19,
+   "last_activity_age_s": 2599,
    "stale": true,
-   "usage": "5.9k out · 48.3k in · $0.01",
+   "usage": "4.0k out · 51.9k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-1",
-   "name": "one-shot run 6de4632c",
+   "name": "one-shot run 8cb4abd5",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796529005,
-   "duration_s": 25,
-   "last_activity_age_s": 7074,
+   "start": 1796544254,
+   "duration_s": 37,
+   "last_activity_age_s": 2619,
    "stale": true,
-   "usage": "5.2k out · 48.3k in · $0.01",
+   "usage": "7.1k out · 51.9k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-2",
-   "name": "one-shot run f6ad66d1",
+   "name": "one-shot run 2b99d367",
    "state": "FINISHED",
-   "model_chip": "haiku",
-   "start": 1796528344,
-   "duration_s": 20,
-   "last_activity_age_s": 7741,
+   "model_chip": "sonnet",
+   "start": 1796542936,
+   "duration_s": 30,
+   "last_activity_age_s": 3944,
    "stale": true,
-   "usage": "4.3k out · 7.8k in",
+   "usage": "4.1k out · 12.6k in · $0.09",
    "gist": "final reply sent"
   },
   {
    "id": "run-3",
-   "name": "one-shot run d969f8a3",
+   "name": "one-shot run bb0489cc",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796528323,
+   "start": 1796542916,
    "duration_s": 19,
-   "last_activity_age_s": 7762,
+   "last_activity_age_s": 3975,
    "stale": true,
-   "usage": "4.1k out · 7.7k in",
+   "usage": "4.1k out · 12.6k in",
    "gist": "final reply sent"
   }
  ],
- "child_reports": [
-  {
-   "child": "Orchestration",
-   "at": 1796534832,
-   "outcome": "missing_report",
-   "gist": "no summary text recorded",
-   "state": "missing",
-   "summary_present": false
-  },
-  {
-   "child": "Patch Watch",
-   "at": 1796517836,
-   "outcome": "missing_report",
-   "gist": "no summary text recorded",
-   "state": "missing",
-   "summary_present": false
-  },
-  {
-   "child": "WI Pace Tracker",
-   "at": 1796164399,
-   "outcome": "missing_report",
-   "gist": "no summary text recorded",
-   "state": "missing",
-   "summary_present": false
-  }
- ],
+ "child_reports": [],
  "runs": [
-  {
-   "id": "task:tick-2026-12-06T05:46",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T05:46",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796535995,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "current",
-   "report": {
-    "state": "missing",
-    "at": 1796534832,
-    "summary_present": false
-   },
-   "artifact": {
-    "state": "not_produced",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-qa-hygiene-bundle (PASS, overturn=false, case_hash c7b0e766935736b3). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:orchestration-backlog-api-drift-audit",
-   "kind": "driver_task",
-   "name": "orchestration-backlog-api-drift-audit",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796534998,
-   "duration_s": null,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "delayed",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "31/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T05:23",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T05:23",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796534698,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "delayed",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Closeout of the heph court-ingestion cycle (7 rulings: heph-blind-ops-ledger, heph-assignment-fidelity, heph-corpus-spine, heph-envelope-verdicts, heph-fidelity-assurance, heph-gate2-scope, heph-holdo",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T04:56",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T04:56",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796533012,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-holdout-outcome (PASS, overturn=false, case_hash 2321fd6d6e83d566). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s)",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T04:39",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T04:39",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796532016,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-gate2-scope (PASS, overturn=false, case_hash 984cb126935610f3). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) and",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T04:17",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T04:17",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796530705,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-fidelity-assurance (PASS, overturn=false, case_hash 2459b6fa53beb426). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T04:12",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T04:12",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796530374,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-envelope-verdicts (PASS, overturn=false, case_hash 38da72d61e2ff4e2). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T04:01",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T04:01",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796529691,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-corpus-spine (PASS, overturn=false, case_hash f5966351d1e9d92b). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) an",
-   "attempts": "0/3"
-  },
   {
    "id": "run-0",
    "kind": "one_shot",
-   "name": "one-shot run 061b2a9d",
+   "name": "one-shot run 45888112",
    "agent": "Default Agent",
    "parent_id": "default",
    "project_id": null,
-   "started_at": 1796529031,
-   "last_event_at": 1796529058,
-   "duration_s": 27,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 48300,
-    "tokens_out": 5900
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "task:tick-2026-12-06T03:50",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T03:50",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796529038,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-assignment-fidelity (PASS, overturn=false, case_hash 177d91bc6cfecfe7). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which projec",
-   "attempts": "0/3"
-  },
-  {
-   "id": "run-1",
-   "kind": "one_shot",
-   "name": "one-shot run 6de4632c",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796529005,
-   "last_event_at": 1796529030,
-   "duration_s": 25,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 48300,
-    "tokens_out": 5200
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "task:tick-2026-12-06T03:44",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T03:44",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796528700,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling heph-blind-ops-ledger (PASS, overturn=false, case_hash b329adb7085f28d5). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s",
-   "attempts": "0/3"
-  },
-  {
-   "id": "run-2",
-   "kind": "one_shot",
-   "name": "one-shot run f6ad66d1",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796528344,
-   "last_event_at": 1796528363,
-   "duration_s": 20,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 7800,
-    "tokens_out": 4300
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-3",
-   "kind": "one_shot",
-   "name": "one-shot run d969f8a3",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796528323,
-   "last_event_at": 1796528342,
+   "started_at": 1796544293,
+   "last_event_at": 1796544311,
    "duration_s": 19,
    "in_progress": false,
    "outcome": "completed",
@@ -630,22 +84,96 @@
     "complete": true,
     "missing": [],
     "model": "haiku",
-    "tokens_in": 7700,
+    "tokens_in": 51900,
+    "tokens_out": 4000
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run 8cb4abd5",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796544254,
+   "last_event_at": 1796544291,
+   "duration_s": 37,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 51900,
+    "tokens_out": 7100
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-2",
+   "kind": "one_shot",
+   "name": "one-shot run 2b99d367",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796542936,
+   "last_event_at": 1796542966,
+   "duration_s": 30,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "sonnet",
+    "tokens_in": 12600,
     "tokens_out": 4100
    },
    "summary": "final reply sent",
    "attempts": null
   },
   {
-   "id": "task:tick-2026-12-06T03:07",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T03:07",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796526529,
-   "duration_s": null,
+   "id": "run-3",
+   "kind": "one_shot",
+   "name": "one-shot run bb0489cc",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796542916,
+   "last_event_at": 1796542935,
+   "duration_s": 19,
    "in_progress": false,
    "outcome": "completed",
    "agent_state": null,
@@ -664,141 +192,14 @@
     "state": "not_evaluated"
    },
    "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 12600,
+    "tokens_out": 4100
    },
-   "summary": "Consolidation and next-steps identification tick. All prior open tasks (tick-2026-12-05T23:21 through tick-2026-12-06T03:01) are accepted. Backlog item is DONE. Review the full [file] and gi",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T03:01",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T03:01",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796526136,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling aiattack-g1-register (PASS, overturn=false, case_hash 21f69a5e8d50087e). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s)",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T02:12",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T02:12",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796523225,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "[withheld]",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-06T01:47",
-   "kind": "driver_task",
-   "name": "tick-2026-12-06T01:47",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796521721,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Ingest court ruling aiattack-plan-1205 (PASS, overturn=false, case_hash dcedf8901161db55). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) a",
-   "attempts": "0/3"
+   "summary": "final reply sent",
+   "attempts": null
   }
  ],
  "deliverables": []

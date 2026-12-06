@@ -1,22 +1,46 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796536104,
+ "sampled_at": 1796546910,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796535843,
- "interactive_running": 2,
+ "last_activity_at": 1796546899,
+ "interactive_running": 4,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 23,
+   "sessions": 29,
    "first_started_at": 1796057769,
-   "last_activity_at": 1796535843,
-   "active_sessions": 2,
-   "msgs": 1374,
-   "tools": 740,
+   "last_activity_at": 1796546899,
+   "active_sessions": 4,
+   "msgs": 1590,
+   "tools": 855,
    "active": true
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "hermes-scripts-supreme-court",
+   "sessions": 12,
+   "first_started_at": null,
+   "last_activity_at": 1796544311,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "marbury",
+   "sessions": 9,
+   "first_started_at": null,
+   "last_activity_at": 1796542966,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
   },
   {
    "src": "hermes",
@@ -28,18 +52,6 @@
    "active_sessions": 0,
    "msgs": 36,
    "tools": 21,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-scripts-supreme-court",
-   "sessions": 15,
-   "first_started_at": null,
-   "last_activity_at": 1796529058,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
    "active": false
   },
   {
@@ -58,12 +70,12 @@
    "src": "hermes",
    "profile": "hermes",
    "label": "marbury",
-   "sessions": 29,
-   "first_started_at": 1796449551,
+   "sessions": 23,
+   "first_started_at": 1796480630,
    "last_activity_at": 1796525473,
    "active_sessions": 0,
-   "msgs": 1927,
-   "tools": 1005,
+   "msgs": 1565,
+   "tools": 813,
    "active": false
   },
   {
@@ -112,18 +124,6 @@
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "os-lit-review",
-   "sessions": 1,
-   "first_started_at": 1796459450,
-   "last_activity_at": 1796460115,
-   "active_sessions": 0,
-   "msgs": 58,
-   "tools": 33,
    "active": false
   }
  ]
