@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796546910,
+ "sampled_at": 1796557719,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -10,14 +10,13 @@
   }
  },
  "counts": {
-  "RUNNING": 1,
-  "STALLED": 1,
-  "IDLE": 8
+  "IDLE": 9,
+  "STALLED": 1
  },
  "summary": {
-  "running": 1,
+  "running": 0,
   "waiting": 0,
-  "idle": 8,
+  "idle": 9,
   "stalled": 1,
   "missing_report": 0,
   "unknown": 0
@@ -28,15 +27,15 @@
    "display": "Default Agent",
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
-   "status": "RUNNING",
+   "status": "IDLE",
    "stale": false,
    "waiting_on_pi": false,
-   "gist": "delegate_task: subagent receiving stream response (iteration",
-   "last_activity_at": 1796546900,
-   "last_activity_age_s": 10,
-   "calls": 33,
-   "agent_state": "running",
-   "freshness": "current",
+   "gist": null,
+   "last_activity_at": null,
+   "last_activity_age_s": null,
+   "calls": null,
+   "agent_state": "idle",
+   "freshness": "unknown",
    "stalled": false,
    "parent": null,
    "report": {
@@ -55,9 +54,9 @@
    "stale": true,
    "waiting_on_pi": false,
    "gist": "latest tick decision: accept",
-   "last_activity_at": 1796541907,
-   "last_activity_age_s": 5003,
-   "last_tick_at": 1796546599,
+   "last_activity_at": 1796552582,
+   "last_activity_age_s": 5137,
+   "last_tick_at": 1796557676,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -124,7 +123,7 @@
    "waiting_on_pi": false,
    "gist": "done · at rest",
    "last_activity_at": 1796545042,
-   "last_activity_age_s": 1868,
+   "last_activity_age_s": 12677,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -146,7 +145,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 366480,
+   "last_activity_age_s": 377289,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -168,7 +167,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 495631,
+   "last_activity_age_s": 506440,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -234,7 +233,7 @@
    "waiting_on_pi": false,
    "gist": "Bot Chat",
    "last_activity_at": 1796168661,
-   "last_activity_age_s": 378249,
+   "last_activity_age_s": 389058,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -435,16 +434,16 @@
  ],
  "court_branch": {
   "status": "IDLE",
-  "case_id": "aiattack-stats-spine-1206",
+  "case_id": "aiattack-stats-v4-1206",
   "chip": "FILED"
  },
  "dispatch": [
   {
-   "at": 1796546899,
+   "at": 1796548555,
    "target": "Hermes · hermes",
-   "state": "RUNNING",
+   "state": "DONE",
    "task": null,
-   "gist": "interactive hermes session · 29 in last 24 h · 1590 msgs · 855 tool calls",
+   "gist": "interactive hermes session · 29 in last 24 h · 1633 msgs · 875 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -563,8 +562,8 @@
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796546899,
-  "interactive_running": 4,
+  "last_activity_at": 1796548555,
+  "interactive_running": 0,
   "sessions": [
    {
     "src": "hermes",
@@ -572,11 +571,11 @@
     "label": "hermes",
     "sessions": 29,
     "first_started_at": 1796057769,
-    "last_activity_at": 1796546899,
-    "active_sessions": 4,
-    "msgs": 1590,
-    "tools": 855,
-    "active": true
+    "last_activity_at": 1796548555,
+    "active_sessions": 0,
+    "msgs": 1633,
+    "tools": 875,
+    "active": false
    },
    {
     "src": "claude",
@@ -687,6 +686,6 @@
     "active": false
    }
   ],
-  "last_real_work_at": 1796546899
+  "last_real_work_at": 1796548555
  }
 }
