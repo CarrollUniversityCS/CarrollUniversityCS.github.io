@@ -1,34 +1,46 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796514479,
+ "sampled_at": 1796525291,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796514473,
- "interactive_running": 5,
+ "last_activity_at": 1796525281,
+ "interactive_running": 2,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "marbury",
    "sessions": 33,
-   "first_started_at": 1796428844,
-   "last_activity_at": 1796514473,
+   "first_started_at": 1796439646,
+   "last_activity_at": 1796525281,
    "active_sessions": 1,
-   "msgs": 1940,
-   "tools": 1007,
+   "msgs": 2137,
+   "tools": 1112,
    "active": true
   },
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 28,
+   "sessions": 29,
    "first_started_at": 1796050528,
-   "last_activity_at": 1796514469,
-   "active_sessions": 4,
-   "msgs": 1437,
-   "tools": 763,
+   "last_activity_at": 1796525247,
+   "active_sessions": 1,
+   "msgs": 1729,
+   "tools": 929,
    "active": true
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "hermes-scripts-supreme-court",
+   "sessions": 22,
+   "first_started_at": null,
+   "last_activity_at": 1796524843,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
   },
   {
    "src": "hermes",
@@ -88,18 +100,6 @@
    "active_sessions": 0,
    "msgs": 71,
    "tools": 39,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-scripts-supreme-court",
-   "sessions": 18,
-   "first_started_at": null,
-   "last_activity_at": 1796451971,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
    "active": false
   }
  ]

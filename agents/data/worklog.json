@@ -1,60 +1,60 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796514479,
+ "sampled_at": 1796525292,
  "delegated_runs": [
   {
    "id": "run-0",
-   "name": "one-shot run 97d5ce9a",
+   "name": "one-shot run f0d8e376",
    "state": "FINISHED",
-   "model_chip": "opus",
-   "start": 1796499532,
-   "duration_s": 987,
-   "last_activity_age_s": 13960,
-   "stale": true,
-   "usage": "50.1k out · 6.8M in · $8.06",
+   "model_chip": "haiku",
+   "start": 1796524808,
+   "duration_s": 36,
+   "last_activity_age_s": 448,
+   "stale": false,
+   "usage": "8.5k out · 11.8k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-1",
-   "name": "one-shot run c6370d60",
+   "name": "one-shot run 7e19dd83",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796499157,
-   "duration_s": 151,
-   "last_activity_age_s": 15172,
-   "stale": true,
-   "usage": "33.3k out · 291.3k in · $0.14",
+   "start": 1796524773,
+   "duration_s": 34,
+   "last_activity_age_s": 485,
+   "stale": false,
+   "usage": "7.7k out · 11.8k in · $0.01",
    "gist": "final reply sent"
   },
   {
    "id": "run-2",
-   "name": "one-shot run 1725305f",
+   "name": "one-shot run 5a652726",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796499064,
-   "duration_s": 90,
-   "last_activity_age_s": 15325,
+   "start": 1796522434,
+   "duration_s": 22,
+   "last_activity_age_s": 2836,
    "stale": true,
-   "usage": "20.2k out · 46.9k in · $0.02",
+   "usage": "5.0k out · 6.3k in",
    "gist": "final reply sent"
   },
   {
    "id": "run-3",
-   "name": "one-shot run 9df24d2b",
+   "name": "one-shot run 90c86146",
    "state": "FINISHED",
    "model_chip": "haiku",
-   "start": 1796495968,
-   "duration_s": 47,
-   "last_activity_age_s": 18465,
+   "start": 1796522411,
+   "duration_s": 22,
+   "last_activity_age_s": 2859,
    "stale": true,
-   "usage": "10.5k out · 35.1k in · $0.01",
+   "usage": "4.4k out · 250.6k in · $0.26",
    "gist": "final reply sent"
   }
  ],
  "child_reports": [
   {
    "child": "Orchestration",
-   "at": 1796513882,
+   "at": 1796523505,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -62,7 +62,7 @@
   },
   {
    "child": "Patch Watch",
-   "at": 1796480457,
+   "at": 1796517836,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -79,6 +79,80 @@
  ],
  "runs": [
   {
+   "id": "run-0",
+   "kind": "one_shot",
+   "name": "one-shot run f0d8e376",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796524808,
+   "last_event_at": 1796524844,
+   "duration_s": 36,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 11800,
+    "tokens_out": 8500
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run 7e19dd83",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796524773,
+   "last_event_at": 1796524807,
+   "duration_s": 34,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "delayed",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 11800,
+    "tokens_out": 7700
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
    "id": "task:orchestration-backlog-api-drift-audit",
    "kind": "driver_task",
    "name": "orchestration-backlog-api-drift-audit",
@@ -86,7 +160,7 @@
    "parent_id": "driver",
    "project_id": "hephaestus",
    "started_at": null,
-   "last_event_at": 1796513963,
+   "last_event_at": 1796523525,
    "duration_s": null,
    "in_progress": true,
    "outcome": "unknown",
@@ -95,7 +169,7 @@
    "freshness": "delayed",
    "report": {
     "state": "missing",
-    "at": 1796513882,
+    "at": 1796523505,
     "summary_present": false
    },
    "artifact": {
@@ -117,7 +191,286 @@
     "tokens_out": null
    },
    "summary": "Audit drift between [file] and the actual backend routes ([file] scan). Produce [file] listing: (a) contract entries with no implementation, (b) implemented end",
-   "attempts": "19/3"
+   "attempts": "22/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T02:12",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T02:12",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796523225,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "[withheld]",
+   "attempts": "0/3"
+  },
+  {
+   "id": "run-2",
+   "kind": "one_shot",
+   "name": "one-shot run 5a652726",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796522434,
+   "last_event_at": 1796522456,
+   "duration_s": 22,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 6300,
+    "tokens_out": 5000
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-3",
+   "kind": "one_shot",
+   "name": "one-shot run 90c86146",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1796522411,
+   "last_event_at": 1796522433,
+   "duration_s": 22,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 250600,
+    "tokens_out": 4400
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "task:tick-2026-12-06T01:47",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T01:47",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796521721,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest court ruling aiattack-plan-1205 (PASS, overturn=false, case_hash dcedf8901161db55). Read the full ruling and opinion from the court-relay durable record. Determine its scope: which project(s) a",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:patch-watch-agent-backlog-report-fix",
+   "kind": "driver_task",
+   "name": "patch-watch-agent-backlog-report-fix",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796518165,
+   "duration_s": null,
+   "in_progress": true,
+   "outcome": "unknown",
+   "agent_state": "waiting",
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "missing",
+    "at": 1796517836,
+    "summary_present": false
+   },
+   "artifact": {
+    "state": "not_produced",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
+   "attempts": "15/3"
+  },
+  {
+   "id": "task:tick-2026-12-06T00:32",
+   "kind": "driver_task",
+   "name": "tick-2026-12-06T00:32",
+   "agent": "Patch Watch",
+   "parent_id": "driver",
+   "project_id": "patch-watch",
+   "started_at": null,
+   "last_event_at": 1796517171,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Dec-6 capture readiness verification. Gate A was flipped open per PI direct order 2026-12-05 (commit 5bbf64b). The Dec-6 08:00 CST capture (14:00 UTC) is armed. It is now 00:32 UTC Dec-6 — approximate",
+   "attempts": "0/3"
+  },
+  {
+   "id": "task:tick-2026-12-05T23:50",
+   "kind": "driver_task",
+   "name": "tick-2026-12-05T23:50",
+   "agent": "Orchestration",
+   "parent_id": "driver",
+   "project_id": "hephaestus",
+   "started_at": null,
+   "last_event_at": 1796514704,
+   "duration_s": null,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": false,
+    "missing": [
+     "model",
+     "tokens",
+     "duration"
+    ],
+    "model": null,
+    "tokens_in": null,
+    "tokens_out": null
+   },
+   "summary": "Ingest 4 new court rulings for hephaestus: (1) heph-gate2-scope (PASS, overturn=false, case_hash 984cb126935610f3), (2) heph-push-integrity (PASS, overturn=false, case_hash 4b8ad82b8bda8ba3), (3) heph",
+   "attempts": "0/3"
   },
   {
    "id": "task:tick-2026-12-05T23:33",
@@ -133,7 +486,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -174,7 +527,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -215,7 +568,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -282,195 +635,6 @@
    },
    "summary": "Ingest court ruling oslit-ieee-g1resub-1205 (PASS, overturn=false, case_hash 2e886cafd01ecc50). Read the full ruling and opinion from the court-relay durable record. Determine its scope: does it affec",
    "attempts": "0/3"
-  },
-  {
-   "id": "run-0",
-   "kind": "one_shot",
-   "name": "one-shot run 97d5ce9a",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796499532,
-   "last_event_at": 1796500519,
-   "duration_s": 987,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "opus",
-    "tokens_in": 6800000,
-    "tokens_out": 50100
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-1",
-   "kind": "one_shot",
-   "name": "one-shot run c6370d60",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796499157,
-   "last_event_at": 1796499307,
-   "duration_s": 151,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 291300,
-    "tokens_out": 33300
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-2",
-   "kind": "one_shot",
-   "name": "one-shot run 1725305f",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796499064,
-   "last_event_at": 1796499154,
-   "duration_s": 90,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 46900,
-    "tokens_out": 20200
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "run-3",
-   "kind": "one_shot",
-   "name": "one-shot run 9df24d2b",
-   "agent": "Default Agent",
-   "parent_id": "default",
-   "project_id": null,
-   "started_at": 1796495968,
-   "last_event_at": 1796496014,
-   "duration_s": 47,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": true,
-    "missing": [],
-    "model": "haiku",
-    "tokens_in": 35100,
-    "tokens_out": 10500
-   },
-   "summary": "final reply sent",
-   "attempts": null
-  },
-  {
-   "id": "task:patch-watch-agent-backlog-report-fix",
-   "kind": "driver_task",
-   "name": "patch-watch-agent-backlog-report-fix",
-   "agent": "Patch Watch",
-   "parent_id": "driver",
-   "project_id": "patch-watch",
-   "started_at": null,
-   "last_event_at": 1796480588,
-   "duration_s": null,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "waiting",
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "missing",
-    "at": 1796480457,
-    "summary_present": false
-   },
-   "artifact": {
-    "state": "not_produced",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "rework prior report to include summary + fenced REPORT block (PI live-mode directive)",
-   "attempts": "14/3"
   },
   {
    "id": "task:tick-2026-12-05T14:17",
@@ -634,170 +798,6 @@
     "tokens_out": null
    },
    "summary": "[withheld]",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T19:18",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T19:18",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796412120,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Close out the IEEE-REDO backlog item and update PROJECT_STATE to reflect current coordination status. The G0.3 IEEE-scope court ruling (case_hash 8f8d30e8a606305b, PASS 8-1) has been fully ingested (c",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T18:32",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T18:32",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796409269,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Prepare the PI decision card for oslit-am04-ratify text. The AM-04 ratify card was re-examined post-G0.3 (commit 070a86c): gap (d)6 CLEARED with drop-in must-add wording; verdict REVISE stands; remain",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T18:25",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T18:25",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796408859,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "With G0.3 IEEE-scope ruling ingested (PASS 8-1, case_hash 8f8d30e8a606305b) and its 13 directives + R1-R3 implemented (task tick-2026-12-04T18:18 accepted), the AM-04 ratify decision card prerequisite",
-   "attempts": "0/3"
-  },
-  {
-   "id": "task:tick-2026-12-04T18:18",
-   "kind": "driver_task",
-   "name": "tick-2026-12-04T18:18",
-   "agent": "Orchestration",
-   "parent_id": "driver",
-   "project_id": "hephaestus",
-   "started_at": null,
-   "last_event_at": 1796408412,
-   "duration_s": null,
-   "in_progress": false,
-   "outcome": "completed",
-   "agent_state": null,
-   "stalled": false,
-   "freshness": "stale",
-   "report": {
-    "state": "unknown",
-    "at": null,
-    "summary_present": null
-   },
-   "artifact": {
-    "state": "unknown",
-    "kind": null
-   },
-   "evaluation": {
-    "state": "not_evaluated"
-   },
-   "telemetry": {
-    "complete": false,
-    "missing": [
-     "model",
-     "tokens",
-     "duration"
-    ],
-    "model": null,
-    "tokens_in": null,
-    "tokens_out": null
-   },
-   "summary": "Implement the 13 directives and risk-seat binding additions R1-R3 from the G0.3 IEEE-scope court ruling (oslit-g03-ieee-scope, PASS 8-1, case_hash 8f8d30e8a606305b) into the hephaestus record. The G0.",
    "attempts": "0/3"
   }
  ],
