@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1796579348,
+ "sampled_at": 1796590155,
  "delegated_runs": [
   {
    "id": "run-0",
@@ -9,8 +9,8 @@
    "model_chip": "haiku",
    "start": 1796578546,
    "duration_s": 32,
-   "last_activity_age_s": 770,
-   "stale": false,
+   "last_activity_age_s": 11577,
+   "stale": true,
    "usage": "7.4k out · 24.8k in · $0.01",
    "gist": "final reply sent"
   },
@@ -21,8 +21,8 @@
    "model_chip": "sonnet",
    "start": 1796578518,
    "duration_s": 26,
-   "last_activity_age_s": 803,
-   "stale": false,
+   "last_activity_age_s": 11610,
+   "stale": true,
    "usage": "3.5k out · 24.8k in · $0.13",
    "gist": "final reply sent"
   },
@@ -33,8 +33,8 @@
    "model_chip": "haiku",
    "start": 1796578466,
    "duration_s": 51,
-   "last_activity_age_s": 831,
-   "stale": false,
+   "last_activity_age_s": 11638,
+   "stale": true,
    "usage": "11.1k out · 269.1k in · $0.30",
    "gist": "final reply sent"
   },
@@ -45,8 +45,8 @@
    "model_chip": "opus",
    "start": 1796578382,
    "duration_s": 83,
-   "last_activity_age_s": 883,
-   "stale": false,
+   "last_activity_age_s": 11690,
+   "stale": true,
    "usage": "4.9k out · 52.8k in · $0.67",
    "gist": "final reply sent"
   }
@@ -67,7 +67,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -104,7 +104,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -141,7 +141,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -178,7 +178,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
