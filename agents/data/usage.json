@@ -1,21 +1,21 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-07T05:49:39Z",
+ "_generated": "2026-12-07T08:49:49Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
-  "cost_usd": 30.616,
-  "api_s": 2549,
+  "cost_usd": 0.0,
+  "api_s": 0,
   "lines_added": 0,
   "lines_removed": 0,
-  "sessions": 86,
-  "msgs": 1797,
-  "tools": 946,
-  "input": 100075524,
-  "output": 2311427,
-  "thinking": 1315512,
-  "cache_read": 600093,
-  "cache_creation": 3921255
+  "sessions": 0,
+  "msgs": 0,
+  "tools": 0,
+  "input": 0,
+  "output": 0,
+  "thinking": 0,
+  "cache_read": 0,
+  "cache_creation": 0
  },
  "week": {
   "cost_usd": 356.392,
@@ -1024,21 +1024,6 @@
    "marbury"
   ],
   "day": [
-   {
-    "d": "2025-12-07",
-    "runs": 0,
-    "ms": 0,
-    "tc": 0,
-    "api": 0,
-    "cost": {},
-    "ce": {},
-    "tok": {},
-    "inp": {},
-    "out": {},
-    "rsn": {},
-    "cr": {},
-    "cc": {}
-   },
    {
     "d": "2025-12-08",
     "runs": 0,
@@ -7487,6 +7472,21 @@
      "marbury": 1294222,
      "other": 1382328
     }
+   },
+   {
+    "d": "2026-12-07",
+    "runs": 0,
+    "ms": 0,
+    "tc": 0,
+    "api": 0,
+    "cost": {},
+    "ce": {},
+    "tok": {},
+    "inp": {},
+    "out": {},
+    "rsn": {},
+    "cr": {},
+    "cc": {}
    }
   ],
   "hour": {
