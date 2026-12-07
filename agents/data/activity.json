@@ -1,22 +1,58 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796676628,
+ "sampled_at": 1796687444,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796676601,
- "interactive_running": 1,
+ "last_activity_at": 1796685237,
+ "interactive_running": 0,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
+   "label": "home",
+   "sessions": 2,
+   "first_started_at": 1796655640,
+   "last_activity_at": 1796685237,
+   "active_sessions": 0,
+   "msgs": 143,
+   "tools": 72,
+   "active": false
+  },
+  {
+   "src": "hermes",
+   "profile": "hermes",
+   "label": "hermes",
+   "sessions": 15,
+   "first_started_at": 1796050528,
+   "last_activity_at": 1796684374,
+   "active_sessions": 0,
+   "msgs": 1291,
+   "tools": 665,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "patch-watch-history",
+   "sessions": 1,
+   "first_started_at": null,
+   "last_activity_at": 1796683697,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
+  },
+  {
+   "src": "hermes",
+   "profile": "hermes",
    "label": "marbury",
-   "sessions": 16,
-   "first_started_at": 1796589474,
-   "last_activity_at": 1796676601,
-   "active_sessions": 1,
-   "msgs": 1031,
-   "tools": 542,
-   "active": true
+   "sessions": 13,
+   "first_started_at": 1796653561,
+   "last_activity_at": 1796679877,
+   "active_sessions": 0,
+   "msgs": 872,
+   "tools": 459,
+   "active": false
   },
   {
    "src": "hermes",
@@ -28,30 +64,6 @@
    "active_sessions": 0,
    "msgs": 67,
    "tools": 37,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "hermes",
-   "sessions": 13,
-   "first_started_at": 1796050528,
-   "last_activity_at": 1796658660,
-   "active_sessions": 0,
-   "msgs": 1220,
-   "tools": 620,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "home",
-   "sessions": 2,
-   "first_started_at": 1796598037,
-   "last_activity_at": 1796656445,
-   "active_sessions": 0,
-   "msgs": 109,
-   "tools": 53,
    "active": false
   },
   {
