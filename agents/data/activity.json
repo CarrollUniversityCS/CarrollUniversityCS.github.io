@@ -1,11 +1,23 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796644194,
+ "sampled_at": 1796655000,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796622077,
- "interactive_running": 0,
+ "last_activity_at": 1796654959,
+ "interactive_running": 2,
  "sessions": [
+  {
+   "src": "hermes",
+   "profile": "hermes",
+   "label": "marbury",
+   "sessions": 17,
+   "first_started_at": 1796568055,
+   "last_activity_at": 1796654959,
+   "active_sessions": 2,
+   "msgs": 997,
+   "tools": 519,
+   "active": true
+  },
   {
    "src": "hermes",
    "profile": "hermes",
@@ -64,18 +76,6 @@
    "active_sessions": 0,
    "msgs": 94,
    "tools": 46,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "marbury",
-   "sessions": 15,
-   "first_started_at": 1796568055,
-   "last_activity_at": 1796594097,
-   "active_sessions": 0,
-   "msgs": 856,
-   "tools": 442,
    "active": false
   },
   {
