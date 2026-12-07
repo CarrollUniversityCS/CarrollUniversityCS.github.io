@@ -1,22 +1,34 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796665816,
+ "sampled_at": 1796676628,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796665811,
- "interactive_running": 2,
+ "last_activity_at": 1796676601,
+ "interactive_running": 1,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "marbury",
-   "sessions": 17,
-   "first_started_at": 1796578495,
-   "last_activity_at": 1796665811,
-   "active_sessions": 2,
-   "msgs": 906,
-   "tools": 464,
+   "sessions": 16,
+   "first_started_at": 1796589474,
+   "last_activity_at": 1796676601,
+   "active_sessions": 1,
+   "msgs": 1031,
+   "tools": 542,
    "active": true
+  },
+  {
+   "src": "hermes",
+   "profile": "patch-watch-agent",
+   "label": "patch-watch",
+   "sessions": 1,
+   "first_started_at": 1796666440,
+   "last_activity_at": 1796667063,
+   "active_sessions": 0,
+   "msgs": 67,
+   "tools": 37,
+   "active": false
   },
   {
    "src": "hermes",
