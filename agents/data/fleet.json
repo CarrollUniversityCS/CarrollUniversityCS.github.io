@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796633389,
+ "sampled_at": 1796644195,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -56,8 +56,8 @@
    "waiting_on_pi": true,
    "gist": null,
    "last_activity_at": 1796591119,
-   "last_activity_age_s": 42270,
-   "last_tick_at": 1796633290,
+   "last_activity_age_s": 53076,
+   "last_tick_at": 1796644129,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -80,10 +80,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 65 more task(s) open; last report 11.7h ago: outcome missing_report (no summary text)",
+   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 65 more task(s) open; last report 14.7h ago: outcome missing_report (no summary text)",
    "open_tasks": 66,
    "last_activity_at": 1796591222,
-   "last_activity_age_s": 42167,
+   "last_activity_age_s": 52973,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -106,10 +106,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly” (attempt 0/3, accepted); 20 more task(s) open; last report 12.6h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly” (attempt 0/3, accepted); 20 more task(s) open; last report 15.6h ago: outcome missing_report (no summary text)",
    "open_tasks": 21,
    "last_activity_at": 1796588223,
-   "last_activity_age_s": 45166,
+   "last_activity_age_s": 55972,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -132,10 +132,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 5.4d ago: outcome missing_report (no summary text)",
+   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 5.6d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796164474,
-   "last_activity_age_s": 468915,
+   "last_activity_age_s": 479721,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -202,7 +202,7 @@
    "waiting_on_pi": false,
    "gist": "Catch up on all prior channel chats",
    "last_activity_at": 1796180430,
-   "last_activity_age_s": 452959,
+   "last_activity_age_s": 463765,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -224,7 +224,7 @@
    "waiting_on_pi": false,
    "gist": "Casual greeting",
    "last_activity_at": 1796051279,
-   "last_activity_age_s": 582110,
+   "last_activity_age_s": 592916,
    "agent_state": "idle",
    "freshness": "stale",
    "stalled": false,
@@ -534,7 +534,7 @@
  },
  "dispatch": [
   {
-   "at": 1796633290,
+   "at": 1796644129,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -546,7 +546,7 @@
    "run_id": null
   },
   {
-   "at": 1796633290,
+   "at": 1796644129,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -558,7 +558,7 @@
    "run_id": null
   },
   {
-   "at": 1796632990,
+   "at": 1796643829,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -570,7 +570,7 @@
    "run_id": null
   },
   {
-   "at": 1796632990,
+   "at": 1796643829,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -582,7 +582,7 @@
    "run_id": null
   },
   {
-   "at": 1796632690,
+   "at": 1796643529,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -594,7 +594,7 @@
    "run_id": null
   },
   {
-   "at": 1796632690,
+   "at": 1796643529,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -606,7 +606,7 @@
    "run_id": null
   },
   {
-   "at": 1796632390,
+   "at": 1796643229,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -618,7 +618,7 @@
    "run_id": null
   },
   {
-   "at": 1796632390,
+   "at": 1796643229,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -630,7 +630,7 @@
    "run_id": null
   },
   {
-   "at": 1796632090,
+   "at": 1796642929,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -642,7 +642,7 @@
    "run_id": null
   },
   {
-   "at": 1796632090,
+   "at": 1796642929,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -654,7 +654,7 @@
    "run_id": null
   },
   {
-   "at": 1796631790,
+   "at": 1796642629,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -666,7 +666,7 @@
    "run_id": null
   },
   {
-   "at": 1796631790,
+   "at": 1796642629,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -682,7 +682,7 @@
    "target": "Hermes · hermes",
    "state": "DONE",
    "task": null,
-   "gist": "interactive hermes session · 19 in last 24 h · 1550 msgs · 790 tool calls",
+   "gist": "interactive hermes session · 18 in last 24 h · 1525 msgs · 777 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -952,12 +952,12 @@
     "src": "hermes",
     "profile": "hermes",
     "label": "hermes",
-    "sessions": 19,
+    "sessions": 18,
     "first_started_at": 1796050528,
     "last_activity_at": 1796622077,
     "active_sessions": 0,
-    "msgs": 1550,
-    "tools": 790,
+    "msgs": 1525,
+    "tools": 777,
     "active": false
    },
    {
