@@ -1,6 +1,6 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1797264789,
+ "sampled_at": 1797276377,
  "delegated_runs": [],
  "child_reports": [
   {
@@ -13,7 +13,7 @@
   },
   {
    "child": "Patch Watch",
-   "at": 1796667070,
+   "at": 1797273571,
    "outcome": "missing_report",
    "gist": "no summary text recorded",
    "state": "missing",
@@ -87,7 +87,7 @@
    "freshness": "stale",
    "report": {
     "state": "missing",
-    "at": 1796667070,
+    "at": 1797273571,
     "summary_present": false
    },
    "artifact": {
