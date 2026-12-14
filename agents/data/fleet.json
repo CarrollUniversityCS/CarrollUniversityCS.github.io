@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1796687444,
+ "sampled_at": 1797264789,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -29,14 +29,14 @@
    "kind": "default",
    "role": "spawns one-shot delegated runs and the project swarm",
    "status": "IDLE",
-   "stale": true,
+   "stale": false,
    "waiting_on_pi": false,
    "gist": null,
-   "last_activity_at": 1796685237,
-   "last_activity_age_s": 2206,
-   "calls": 37,
+   "last_activity_at": null,
+   "last_activity_age_s": null,
+   "calls": null,
    "agent_state": "idle",
-   "freshness": "stale",
+   "freshness": "unknown",
    "stalled": false,
    "parent": null,
    "report": {
@@ -55,9 +55,9 @@
    "stale": true,
    "waiting_on_pi": false,
    "gist": null,
-   "last_activity_at": 1796591119,
-   "last_activity_age_s": 96325,
-   "last_tick_at": 1796687421,
+   "last_activity_at": 1796694623,
+   "last_activity_age_s": 570166,
+   "last_tick_at": 1796694623,
    "children_supervised": 2,
    "agent_state": "unknown",
    "freshness": "stale",
@@ -80,10 +80,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "running now “Formally close out the HEPH BATCH 2 (D05+D06) backlog item. Prior task tick-2026-12-02T03:51 confirm” (attempt 0/3, accepted); 65 more task(s) open; last report 1.1d ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Consolidated Dec-6 fleet reconciliation: cross-reference the PI-unblock table drafted at commit 147f” (attempt 0/3, accepted); 65 more task(s) open; last report 7.8d ago: outcome missing_report (no summary text)",
    "open_tasks": 66,
    "last_activity_at": 1796591222,
-   "last_activity_age_s": 96222,
+   "last_activity_age_s": 673567,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -106,10 +106,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly” (attempt 0/3, accepted); 20 more task(s) open; last report 5.7h ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly” (attempt 0/3, accepted); 20 more task(s) open; last report 6.9d ago: outcome missing_report (no summary text)",
    "open_tasks": 21,
    "last_activity_at": 1796667274,
-   "last_activity_age_s": 20170,
+   "last_activity_age_s": 597515,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -132,10 +132,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "running now “Phase 1 hygiene commit: stage and locally commit the two certified WEC [file] files, the updated m” (attempt 0/3, accepted); 5 more task(s) open; last report 6.1d ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 12.7d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
-   "last_activity_at": 1796164474,
-   "last_activity_age_s": 522970,
+   "last_activity_at": 1796168058,
+   "last_activity_age_s": 1096731,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -198,13 +198,13 @@
    "kind": "standby",
    "role": "standby project agent · idle between assignments",
    "status": "IDLE",
-   "stale": true,
+   "stale": false,
    "waiting_on_pi": false,
-   "gist": "Catch up on all prior channel chats",
-   "last_activity_at": 1796180430,
-   "last_activity_age_s": 507014,
+   "gist": "idle",
+   "last_activity_at": null,
+   "last_activity_age_s": null,
    "agent_state": "idle",
-   "freshness": "stale",
+   "freshness": "unknown",
    "stalled": false,
    "parent": "default",
    "report": {
@@ -386,7 +386,7 @@
    "agent_state": "waiting",
    "stalled": true,
    "freshness": "stale",
-   "last_event_at": 1796164474
+   "last_event_at": 1796168058
   },
   {
    "id": "cmp114",
@@ -454,8 +454,8 @@
    "report_state": "not_required",
    "agent_state": "idle",
    "stalled": false,
-   "freshness": "stale",
-   "last_event_at": 1796180430
+   "freshness": "unknown",
+   "last_event_at": null
   },
   {
    "id": "listing-audit",
@@ -534,7 +534,7 @@
  },
  "dispatch": [
   {
-   "at": 1796687421,
+   "at": 1796694623,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -546,7 +546,7 @@
    "run_id": null
   },
   {
-   "at": 1796687421,
+   "at": 1796694623,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -558,7 +558,7 @@
    "run_id": null
   },
   {
-   "at": 1796687121,
+   "at": 1796694323,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -570,7 +570,7 @@
    "run_id": null
   },
   {
-   "at": 1796687121,
+   "at": 1796694323,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -582,7 +582,7 @@
    "run_id": null
   },
   {
-   "at": 1796686821,
+   "at": 1796694023,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -594,7 +594,7 @@
    "run_id": null
   },
   {
-   "at": 1796686821,
+   "at": 1796694023,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -606,7 +606,7 @@
    "run_id": null
   },
   {
-   "at": 1796686521,
+   "at": 1796693723,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -618,7 +618,7 @@
    "run_id": null
   },
   {
-   "at": 1796686521,
+   "at": 1796693723,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -630,7 +630,7 @@
    "run_id": null
   },
   {
-   "at": 1796686221,
+   "at": 1796693423,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -642,7 +642,7 @@
    "run_id": null
   },
   {
-   "at": 1796686221,
+   "at": 1796693423,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -654,7 +654,7 @@
    "run_id": null
   },
   {
-   "at": 1796685921,
+   "at": 1796693123,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -666,7 +666,7 @@
    "run_id": null
   },
   {
-   "at": 1796685921,
+   "at": 1796693123,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -675,102 +675,6 @@
    "kind": "heartbeat",
    "meaningful": false,
    "project_id": "patch-watch",
-   "run_id": null
-  },
-  {
-   "at": 1796685237,
-   "target": "Hermes · home",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 2 in last 24 h · 143 msgs · 72 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796684374,
-   "target": "Hermes · hermes",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 15 in last 24 h · 1291 msgs · 665 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796683697,
-   "target": "Claude · patch-watch-history",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive claude session",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796679877,
-   "target": "Hermes · marbury",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 13 in last 24 h · 872 msgs · 459 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796667063,
-   "target": "Hermes · patch-watch",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive hermes session · 67 msgs · 37 tool calls",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796621661,
-   "target": "Claude · grant-1206",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive claude session · 2 in last 24 h",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796614731,
-   "target": "Claude · hermes-scripts-supreme-court",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive claude session · 14 in last 24 h",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
-   "run_id": null
-  },
-  {
-   "at": 1796613680,
-   "target": "Claude · hermes-scratch-court-cases-genai-grant-p",
-   "state": "DONE",
-   "task": null,
-   "gist": "interactive claude session · 6 in last 24 h",
-   "attempts": null,
-   "kind": "interactive",
-   "meaningful": true,
-   "project_id": null,
    "run_id": null
   },
   {
@@ -945,106 +849,9 @@
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1796685237,
+  "last_activity_at": null,
   "interactive_running": 0,
-  "sessions": [
-   {
-    "src": "hermes",
-    "profile": "hermes",
-    "label": "home",
-    "sessions": 2,
-    "first_started_at": 1796655640,
-    "last_activity_at": 1796685237,
-    "active_sessions": 0,
-    "msgs": 143,
-    "tools": 72,
-    "active": false
-   },
-   {
-    "src": "hermes",
-    "profile": "hermes",
-    "label": "hermes",
-    "sessions": 15,
-    "first_started_at": 1796050528,
-    "last_activity_at": 1796684374,
-    "active_sessions": 0,
-    "msgs": 1291,
-    "tools": 665,
-    "active": false
-   },
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "patch-watch-history",
-    "sessions": 1,
-    "first_started_at": null,
-    "last_activity_at": 1796683697,
-    "active_sessions": 0,
-    "msgs": 0,
-    "tools": 0,
-    "active": false
-   },
-   {
-    "src": "hermes",
-    "profile": "hermes",
-    "label": "marbury",
-    "sessions": 13,
-    "first_started_at": 1796653561,
-    "last_activity_at": 1796679877,
-    "active_sessions": 0,
-    "msgs": 872,
-    "tools": 459,
-    "active": false
-   },
-   {
-    "src": "hermes",
-    "profile": "patch-watch-agent",
-    "label": "patch-watch",
-    "sessions": 1,
-    "first_started_at": 1796666440,
-    "last_activity_at": 1796667063,
-    "active_sessions": 0,
-    "msgs": 67,
-    "tools": 37,
-    "active": false
-   },
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "grant-1206",
-    "sessions": 2,
-    "first_started_at": null,
-    "last_activity_at": 1796621661,
-    "active_sessions": 0,
-    "msgs": 0,
-    "tools": 0,
-    "active": false
-   },
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "hermes-scripts-supreme-court",
-    "sessions": 14,
-    "first_started_at": null,
-    "last_activity_at": 1796614731,
-    "active_sessions": 0,
-    "msgs": 0,
-    "tools": 0,
-    "active": false
-   },
-   {
-    "src": "claude",
-    "profile": null,
-    "label": "hermes-scratch-court-cases-genai-grant-p",
-    "sessions": 6,
-    "first_started_at": null,
-    "last_activity_at": 1796613680,
-    "active_sessions": 0,
-    "msgs": 0,
-    "tools": 0,
-    "active": false
-   }
-  ],
-  "last_real_work_at": 1796685237
+  "sessions": [],
+  "last_real_work_at": null
  }
 }

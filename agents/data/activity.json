@@ -1,106 +1,22 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1796687444,
+ "sampled_at": 1797264789,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1796685237,
- "interactive_running": 0,
+ "last_activity_at": 1797265211,
+ "interactive_running": 1,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "home",
-   "sessions": 2,
-   "first_started_at": 1796655640,
-   "last_activity_at": 1796685237,
-   "active_sessions": 0,
-   "msgs": 143,
-   "tools": 72,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "hermes",
-   "sessions": 15,
-   "first_started_at": 1796050528,
-   "last_activity_at": 1796684374,
-   "active_sessions": 0,
-   "msgs": 1291,
-   "tools": 665,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "patch-watch-history",
    "sessions": 1,
-   "first_started_at": null,
-   "last_activity_at": 1796683697,
-   "active_sessions": 0,
+   "first_started_at": 1797265204,
+   "last_activity_at": 1797265211,
+   "active_sessions": 1,
    "msgs": 0,
    "tools": 0,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "marbury",
-   "sessions": 13,
-   "first_started_at": 1796653561,
-   "last_activity_at": 1796679877,
-   "active_sessions": 0,
-   "msgs": 872,
-   "tools": 459,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "patch-watch-agent",
-   "label": "patch-watch",
-   "sessions": 1,
-   "first_started_at": 1796666440,
-   "last_activity_at": 1796667063,
-   "active_sessions": 0,
-   "msgs": 67,
-   "tools": 37,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "grant-1206",
-   "sessions": 2,
-   "first_started_at": null,
-   "last_activity_at": 1796621661,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-scripts-supreme-court",
-   "sessions": 14,
-   "first_started_at": null,
-   "last_activity_at": 1796614731,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-scratch-court-cases-genai-grant-p",
-   "sessions": 6,
-   "first_started_at": null,
-   "last_activity_at": 1796613680,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
+   "active": true
   }
  ]
 }
