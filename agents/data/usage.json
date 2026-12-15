@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-15T07:27:30Z",
+ "_generated": "2026-12-15T10:27:48Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -7456,38 +7456,28 @@
     },
     {
      "h": 1,
-     "runs": 11.13,
+     "runs": 0.13,
      "ms": 10.9,
      "tc": 5.3,
-     "api": 65.9,
-     "cost": {
-      "hermes-scripts-supreme-court": 3.5955
-     },
+     "api": 47.9,
+     "cost": {},
      "ce": {
       "hermes": 0.4789
      },
      "tok": {
-      "hermes": 3510182,
-      "hermes-scripts-supreme-court": 233917
+      "hermes": 3510182
      },
      "inp": {
-      "hermes": 3409540,
-      "hermes-scripts-supreme-court": 121910
+      "hermes": 3409540
      },
      "out": {
-      "hermes": 66510,
-      "hermes-scripts-supreme-court": 87511
+      "hermes": 66510
      },
      "rsn": {
-      "hermes": 34132,
-      "hermes-scripts-supreme-court": 24496
+      "hermes": 34132
      },
-     "cr": {
-      "hermes-scripts-supreme-court": 117846
-     },
-     "cc": {
-      "hermes-scripts-supreme-court": 171843
-     }
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 2,
