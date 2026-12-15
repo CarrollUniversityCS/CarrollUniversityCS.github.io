@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797352104,
+ "sampled_at": 1797362926,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1797347872,
@@ -10,24 +10,24 @@
    "src": "hermes",
    "profile": "hermes",
    "label": "home",
-   "sessions": 3,
-   "first_started_at": 1797265204,
+   "sessions": 2,
+   "first_started_at": 1797289247,
    "last_activity_at": 1797347872,
    "active_sessions": 0,
-   "msgs": 210,
-   "tools": 111,
+   "msgs": 128,
+   "tools": 67,
    "active": false
   },
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 3,
+   "sessions": 2,
    "first_started_at": 1796057769,
    "last_activity_at": 1797347481,
    "active_sessions": 0,
-   "msgs": 192,
-   "tools": 85,
+   "msgs": 143,
+   "tools": 63,
    "active": false
   },
   {
@@ -40,30 +40,6 @@
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "meeting-notes",
-   "label": "meeting-notes",
-   "sessions": 1,
-   "first_started_at": 1797274369,
-   "last_activity_at": 1797274744,
-   "active_sessions": 0,
-   "msgs": 18,
-   "tools": 8,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "patch-watch-agent",
-   "label": "patch-watch",
-   "sessions": 1,
-   "first_started_at": 1797271204,
-   "last_activity_at": 1797273516,
-   "active_sessions": 0,
-   "msgs": 55,
-   "tools": 29,
    "active": false
   }
  ]
