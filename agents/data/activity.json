@@ -1,6 +1,6 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797362926,
+ "sampled_at": 1797373745,
  "window_s": 86400,
  "active_s": 300,
  "last_activity_at": 1797347872,
@@ -28,18 +28,6 @@
    "active_sessions": 0,
    "msgs": 143,
    "tools": 63,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "patch-watch-history",
-   "sessions": 1,
-   "first_started_at": null,
-   "last_activity_at": 1797281582,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
    "active": false
   }
  ]

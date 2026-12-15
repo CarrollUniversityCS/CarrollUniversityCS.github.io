@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-15T19:28:46Z",
+ "_generated": "2026-12-15T22:29:05Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -7724,130 +7724,95 @@
     },
     {
      "h": 13,
-     "runs": 8.39,
-     "ms": 34.2,
-     "tc": 15.9,
-     "api": 77.8,
-     "cost": {
-      "other": 7.3041
-     },
+     "runs": 0.06,
+     "ms": 2.8,
+     "tc": 1.3,
+     "api": 17.5,
+     "cost": {},
      "ce": {
-      "hermes": 0.672
+      "hermes": 0.1813
      },
      "tok": {
-      "hermes": 4780766,
-      "other": 353749
+      "hermes": 1261328
      },
      "inp": {
-      "hermes": 4682375,
-      "other": 278980
+      "hermes": 1228891
      },
      "out": {
-      "hermes": 65276,
-      "other": 51932
+      "hermes": 21901
      },
      "rsn": {
-      "hermes": 33116,
-      "other": 22837
+      "hermes": 10536
      },
-     "cr": {
-      "other": 281723
-     },
-     "cc": {
-      "other": 1032890
-     }
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 14,
-     "runs": 17.33,
-     "ms": 31.3,
-     "tc": 14.7,
-     "api": 71.3,
-     "cost": {
-      "hermes-scripts-supreme-court": 2.4494
-     },
-     "ce": {
-      "hermes": 0.4907
-     },
-     "tok": {
-      "hermes": 3519438,
-      "hermes-scripts-supreme-court": 186329
-     },
-     "inp": {
-      "hermes": 3453484,
-      "hermes-scripts-supreme-court": 49407
-     },
-     "out": {
-      "hermes": 43375,
-      "hermes-scripts-supreme-court": 90905
-     },
-     "rsn": {
-      "hermes": 22579,
-      "hermes-scripts-supreme-court": 46017
-     },
-     "cr": {
-      "hermes-scripts-supreme-court": 288946
-     },
-     "cc": {
-      "hermes-scripts-supreme-court": 215635
-     }
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
+     "cost": {},
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 15,
-     "runs": 6.89,
-     "ms": 335.7,
-     "tc": 181.9,
-     "api": 249.3,
+     "runs": 0.06,
+     "ms": 2.8,
+     "tc": 1.3,
+     "api": 17.5,
      "cost": {},
      "ce": {
-      "hermes": 1.9502,
-      "home": 0.1739
+      "hermes": 0.1813
      },
      "tok": {
-      "hermes": 13901389,
-      "home": 1209799
+      "hermes": 1261328
      },
      "inp": {
-      "hermes": 13559916,
-      "home": 1167598
+      "hermes": 1228891
      },
      "out": {
-      "hermes": 225355,
-      "home": 24367
+      "hermes": 21901
      },
      "rsn": {
-      "hermes": 116118,
-      "home": 17834
+      "hermes": 10536
      },
      "cr": {},
      "cc": {}
     },
     {
      "h": 16,
-     "runs": 14.06,
-     "ms": 378.8,
-     "tc": 204.3,
-     "api": 264.5,
+     "runs": 11.56,
+     "ms": 240.3,
+     "tc": 129.3,
+     "api": 152.0,
      "cost": {
       "hermes-scripts-supreme-court": 5.3088
      },
      "ce": {
-      "hermes": 2.1505
+      "hermes": 1.2007
      },
      "tok": {
-      "hermes": 14845916,
+      "hermes": 8212724,
       "hermes-scripts-supreme-court": 139018
      },
      "inp": {
-      "hermes": 14360936,
+      "hermes": 7926984,
       "hermes-scripts-supreme-court": 55866
      },
      "out": {
-      "hermes": 308838,
+      "hermes": 179408,
       "hermes-scripts-supreme-court": 53370
      },
      "rsn": {
-      "hermes": 176143,
+      "hermes": 106332,
       "hermes-scripts-supreme-court": 29782
      },
      "cr": {
