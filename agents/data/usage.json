@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-16T07:29:57Z",
+ "_generated": "2026-12-16T10:30:15Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -6866,41 +6866,41 @@
    {
     "d": "2026-11-30",
     "runs": 32.0,
-    "ms": 1748.0,
-    "tc": 862.0,
-    "api": 7233.0,
+    "ms": 1761.0,
+    "tc": 868.0,
+    "api": 7241.0,
     "cost": {
      "hermes-scripts-fleet-dash": 6.2349,
      "other": 13.3135
     },
     "ce": {
-     "hermes": 62.8321,
+     "hermes": 62.9433,
      "home": 1.3961,
      "patch-watch": 0.6994
     },
     "tok": {
-     "hermes": 466574044,
+     "hermes": 467363947,
      "home": 10162425,
      "patch-watch": 5274695,
      "hermes-scripts-fleet-dash": 371630,
      "other": 826193
     },
     "inp": {
-     "hermes": 457253013,
+     "hermes": 458018785,
      "home": 9887230,
      "patch-watch": 5170792,
      "hermes-scripts-fleet-dash": 238538,
      "other": 495207
     },
     "out": {
-     "hermes": 6107044,
+     "hermes": 6121034,
      "home": 177380,
      "patch-watch": 71050,
      "hermes-scripts-fleet-dash": 101370,
      "other": 247084
     },
     "rsn": {
-     "hermes": 3213987,
+     "hermes": 3224128,
      "home": 97815,
      "patch-watch": 32853,
      "hermes-scripts-fleet-dash": 31722,
@@ -7544,26 +7544,16 @@
     },
     {
      "h": 3,
-     "runs": 2.0,
-     "ms": 17.0,
-     "tc": 7.0,
-     "api": 8.0,
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
      "cost": {},
-     "ce": {
-      "home": 0.0348
-     },
-     "tok": {
-      "home": 235364
-     },
-     "inp": {
-      "home": 225744
-     },
-     "out": {
-      "home": 6001
-     },
-     "rsn": {
-      "home": 3619
-     },
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
      "cr": {},
      "cc": {}
     },
@@ -12577,8 +12567,8 @@
    {
     "m": "qwen3",
     "s": 620,
-    "tok": 2614658983,
-    "est": 354.89,
+    "tok": 2615448886,
+    "est": 355.0,
     "real": 0.0
    },
    {
