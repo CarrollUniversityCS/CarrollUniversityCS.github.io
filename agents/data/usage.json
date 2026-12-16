@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-16T10:30:15Z",
+ "_generated": "2026-12-16T13:30:32Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -7574,26 +7574,16 @@
     },
     {
      "h": 5,
-     "runs": 2.0,
-     "ms": 13.0,
-     "tc": 5.0,
-     "api": 6.0,
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
      "cost": {},
-     "ce": {
-      "home": 0.0252
-     },
-     "tok": {
-      "home": 169235
-     },
-     "inp": {
-      "home": 162017
-     },
-     "out": {
-      "home": 4594
-     },
-     "rsn": {
-      "home": 2624
-     },
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
      "cr": {},
      "cc": {}
     },
@@ -7614,43 +7604,31 @@
     },
     {
      "h": 7,
-     "runs": 11.0,
-     "ms": 28.0,
-     "tc": 13.0,
-     "api": 23.0,
+     "runs": 6.0,
+     "ms": 0.0,
+     "tc": 0.0,
+     "api": 7.0,
      "cost": {
-      "hermes-scripts-supreme-court": 2.814,
-      "other": 0.9905
+      "hermes-scripts-supreme-court": 2.814
      },
-     "ce": {
-      "home": 0.0584
-     },
+     "ce": {},
      "tok": {
-      "home": 416520,
-      "hermes-scripts-supreme-court": 150274,
-      "other": 30
+      "hermes-scripts-supreme-court": 150274
      },
      "inp": {
-      "home": 404130,
-      "hermes-scripts-supreme-court": 107072,
-      "other": 6
+      "hermes-scripts-supreme-court": 107072
      },
      "out": {
-      "home": 7793,
-      "hermes-scripts-supreme-court": 30327,
-      "other": 24
+      "hermes-scripts-supreme-court": 30327
      },
      "rsn": {
-      "home": 4597,
       "hermes-scripts-supreme-court": 12875
      },
      "cr": {
-      "hermes-scripts-supreme-court": 107932,
-      "other": 3118
+      "hermes-scripts-supreme-court": 107932
      },
      "cc": {
-      "hermes-scripts-supreme-court": 345354,
-      "other": 248040
+      "hermes-scripts-supreme-court": 345354
      }
     },
     {
