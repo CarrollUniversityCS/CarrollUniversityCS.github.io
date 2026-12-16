@@ -1,7 +1,56 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1797373746,
- "delegated_runs": [],
+ "sampled_at": 1797384564,
+ "delegated_runs": [
+  {
+   "id": "run-0",
+   "name": "one-shot run b471980e",
+   "state": "FINISHED",
+   "model_chip": "haiku",
+   "start": 1797380928,
+   "duration_s": 15,
+   "last_activity_age_s": 3621,
+   "stale": true,
+   "usage": "3.3k out · 24.8k in · $0.01",
+   "gist": "final reply sent"
+  },
+  {
+   "id": "run-1",
+   "name": "one-shot run e691f02e",
+   "state": "FINISHED",
+   "model_chip": "haiku",
+   "start": 1797380898,
+   "duration_s": 29,
+   "last_activity_age_s": 3637,
+   "stale": true,
+   "usage": "6.2k out · 24.8k in · $0.01",
+   "gist": "final reply sent"
+  },
+  {
+   "id": "run-2",
+   "name": "one-shot run 2eecae52",
+   "state": "FINISHED",
+   "model_chip": "haiku",
+   "start": 1797377349,
+   "duration_s": 22,
+   "last_activity_age_s": 7193,
+   "stale": true,
+   "usage": "4.3k out · 276.6k in · $0.29",
+   "gist": "final reply sent"
+  },
+  {
+   "id": "run-3",
+   "name": "one-shot run 5df51ad0",
+   "state": "FINISHED",
+   "model_chip": "haiku",
+   "start": 1797377316,
+   "duration_s": 32,
+   "last_activity_age_s": 7217,
+   "stale": true,
+   "usage": "7.0k out · 24.4k in · $0.01",
+   "gist": "final reply sent"
+  }
+ ],
  "child_reports": [
   {
    "child": "Orchestration",
@@ -29,6 +78,154 @@
   }
  ],
  "runs": [
+  {
+   "id": "run-0",
+   "kind": "one_shot",
+   "name": "one-shot run b471980e",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1797380928,
+   "last_event_at": 1797380943,
+   "duration_s": 15,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 24800,
+    "tokens_out": 3300
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-1",
+   "kind": "one_shot",
+   "name": "one-shot run e691f02e",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1797380898,
+   "last_event_at": 1797380927,
+   "duration_s": 29,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 24800,
+    "tokens_out": 6200
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-2",
+   "kind": "one_shot",
+   "name": "one-shot run 2eecae52",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1797377349,
+   "last_event_at": 1797377371,
+   "duration_s": 22,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 276600,
+    "tokens_out": 4300
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
+  {
+   "id": "run-3",
+   "kind": "one_shot",
+   "name": "one-shot run 5df51ad0",
+   "agent": "Default Agent",
+   "parent_id": "default",
+   "project_id": null,
+   "started_at": 1797377316,
+   "last_event_at": 1797377347,
+   "duration_s": 32,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
+   "stalled": false,
+   "freshness": "stale",
+   "report": {
+    "state": "unknown",
+    "at": null,
+    "summary_present": null
+   },
+   "artifact": {
+    "state": "unknown",
+    "kind": null
+   },
+   "evaluation": {
+    "state": "not_evaluated"
+   },
+   "telemetry": {
+    "complete": true,
+    "missing": [],
+    "model": "haiku",
+    "tokens_in": 24400,
+    "tokens_out": 7000
+   },
+   "summary": "final reply sent",
+   "attempts": null
+  },
   {
    "id": "task:tick-2026-12-06T20:53",
    "kind": "driver_task",
