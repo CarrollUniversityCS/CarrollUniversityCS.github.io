@@ -1,11 +1,23 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797460331,
+ "sampled_at": 1797471149,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1797449706,
+ "last_activity_at": 1797465384,
  "interactive_running": 0,
  "sessions": [
+  {
+   "src": "hermes",
+   "profile": "hermes",
+   "label": "home",
+   "sessions": 2,
+   "first_started_at": 1797433252,
+   "last_activity_at": 1797465384,
+   "active_sessions": 0,
+   "msgs": 114,
+   "tools": 60,
+   "active": false
+  },
   {
    "src": "claude",
    "profile": null,
@@ -22,12 +34,12 @@
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 6,
+   "sessions": 4,
    "first_started_at": 1796057769,
    "last_activity_at": 1797449496,
    "active_sessions": 0,
-   "msgs": 457,
-   "tools": 231,
+   "msgs": 310,
+   "tools": 158,
    "active": false
   },
   {
@@ -40,18 +52,6 @@
    "active_sessions": 0,
    "msgs": 16,
    "tools": 7,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "home",
-   "sessions": 2,
-   "first_started_at": 1797375649,
-   "last_activity_at": 1797434543,
-   "active_sessions": 0,
-   "msgs": 112,
-   "tools": 57,
    "active": false
   },
   {
@@ -73,30 +73,6 @@
    "sessions": 6,
    "first_started_at": null,
    "last_activity_at": 1797402160,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-scratch-court-cases-pw-same-night",
-   "sessions": 2,
-   "first_started_at": null,
-   "last_activity_at": 1797380943,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "patch-watch",
-   "sessions": 2,
-   "first_started_at": null,
-   "last_activity_at": 1797377371,
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
