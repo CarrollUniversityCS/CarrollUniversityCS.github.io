@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-17T01:32:29Z",
+ "_generated": "2026-12-17T04:32:46Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -7813,59 +7813,33 @@
     },
     {
      "h": 20,
-     "runs": 2.0,
-     "ms": 0.0,
-     "tc": 0.0,
-     "api": 2.0,
-     "cost": {
-      "hermes-scripts-supreme-court": 1.0116
-     },
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
+     "cost": {},
      "ce": {},
-     "tok": {
-      "hermes-scripts-supreme-court": 2522
-     },
-     "inp": {
-      "hermes-scripts-supreme-court": 4
-     },
-     "out": {
-      "hermes-scripts-supreme-court": 2518
-     },
+     "tok": {},
+     "inp": {},
+     "out": {},
      "rsn": {},
-     "cr": {
-      "hermes-scripts-supreme-court": 1559
-     },
-     "cc": {
-      "hermes-scripts-supreme-court": 246550
-     }
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 21,
-     "runs": 4.0,
-     "ms": 0.0,
-     "tc": 0.0,
-     "api": 6.0,
-     "cost": {
-      "hermes-scripts-supreme-court": 9.641
-     },
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
+     "cost": {},
      "ce": {},
-     "tok": {
-      "hermes-scripts-supreme-court": 667549
-     },
-     "inp": {
-      "hermes-scripts-supreme-court": 429018
-     },
-     "out": {
-      "hermes-scripts-supreme-court": 183803
-     },
-     "rsn": {
-      "hermes-scripts-supreme-court": 54728
-     },
-     "cr": {
-      "hermes-scripts-supreme-court": 12792080
-     },
-     "cc": {
-      "hermes-scripts-supreme-court": 473947
-     }
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 22,
