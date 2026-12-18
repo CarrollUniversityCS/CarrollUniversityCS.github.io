@@ -1,6 +1,6 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-18T10:35:50Z",
+ "_generated": "2026-12-18T13:36:08Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
@@ -7713,121 +7713,61 @@
     },
     {
      "h": 4,
-     "runs": 4.0,
-     "ms": 73.0,
-     "tc": 38.0,
-     "api": 38.0,
-     "cost": {
-      "marbury": 0.077
-     },
-     "ce": {
-      "other": 0.3107
-     },
-     "tok": {
-      "marbury": 21295,
-      "other": 2258296
-     },
-     "inp": {
-      "marbury": 6,
-      "other": 2199970
-     },
-     "out": {
-      "marbury": 13002,
-      "other": 35812
-     },
-     "rsn": {
-      "marbury": 8287,
-      "other": 22514
-     },
-     "cr": {
-      "marbury": 245513
-     },
-     "cc": {
-      "marbury": 105440
-     }
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
+     "cost": {},
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 5,
-     "runs": 10.0,
-     "ms": 136.0,
-     "tc": 67.0,
-     "api": 91.0,
-     "cost": {
-      "marbury": 0.17
-     },
-     "ce": {
-      "other": 0.6911
-     },
-     "tok": {
-      "marbury": 68175,
-      "other": 4945187
-     },
-     "inp": {
-      "marbury": 14,
-      "other": 4813188
-     },
-     "out": {
-      "marbury": 40516,
-      "other": 86158
-     },
-     "rsn": {
-      "marbury": 27645,
-      "other": 45841
-     },
-     "cr": {
-      "marbury": 492201
-     },
-     "cc": {
-      "marbury": 248101
-     }
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
+     "cost": {},
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
+     "cr": {},
+     "cc": {}
     },
     {
      "h": 6,
-     "runs": 2.0,
-     "ms": 118.0,
-     "tc": 61.0,
-     "api": 65.0,
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
      "cost": {},
-     "ce": {
-      "other": 0.5095
-     },
-     "tok": {
-      "other": 3515168
-     },
-     "inp": {
-      "other": 3395038
-     },
-     "out": {
-      "other": 77432
-     },
-     "rsn": {
-      "other": 42698
-     },
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
      "cr": {},
      "cc": {}
     },
     {
      "h": 7,
-     "runs": 2.0,
-     "ms": 77.0,
-     "tc": 38.0,
-     "api": 39.0,
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
      "cost": {},
-     "ce": {
-      "other": 0.2768
-     },
-     "tok": {
-      "other": 1978430
-     },
-     "inp": {
-      "other": 1920664
-     },
-     "out": {
-      "other": 42140
-     },
-     "rsn": {
-      "other": 15626
-     },
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
      "cr": {},
      "cc": {}
     },
