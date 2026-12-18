@@ -1,9 +1,9 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797611790,
+ "sampled_at": 1797622624,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1797611010,
+ "last_activity_at": 1797620571,
  "interactive_running": 0,
  "sessions": [
   {
@@ -12,10 +12,10 @@
    "label": "hermes",
    "sessions": 20,
    "first_started_at": 1796050528,
-   "last_activity_at": 1797611010,
+   "last_activity_at": 1797620571,
    "active_sessions": 0,
-   "msgs": 1540,
-   "tools": 853,
+   "msgs": 1622,
+   "tools": 891,
    "active": false
   },
   {
@@ -70,7 +70,7 @@
    "src": "claude",
    "profile": null,
    "label": "os-lit-review",
-   "sessions": 4,
+   "sessions": 3,
    "first_started_at": null,
    "last_activity_at": 1797572063,
    "active_sessions": 0,
