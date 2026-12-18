@@ -1,35 +1,35 @@
 {
  "schema": "usage-v3",
- "_generated": "2026-12-18T19:37:04Z",
+ "_generated": "2026-12-18T22:37:24Z",
  "tz": "Central Standard Time",
  "pricing_note": "est = list-price equivalent for unpriced NRP/custom endpoints (Dec 2026)",
  "today": {
-  "cost_usd": 36.359,
-  "api_s": 5769,
+  "cost_usd": 36.481,
+  "api_s": 5781,
   "lines_added": 2338,
   "lines_removed": 752,
-  "sessions": 25,
+  "sessions": 27,
   "msgs": 324,
   "tools": 208,
-  "input": 6580642,
-  "output": 752370,
-  "thinking": 398017,
-  "cache_read": 31127410,
-  "cache_creation": 1809494
+  "input": 6580646,
+  "output": 754023,
+  "thinking": 398774,
+  "cache_read": 31154384,
+  "cache_creation": 1851930
  },
  "week": {
-  "cost_usd": 64.144,
-  "api_s": 8645,
+  "cost_usd": 64.382,
+  "api_s": 8657,
   "lines_added": 2474,
   "lines_removed": 783,
-  "sessions": 83,
-  "msgs": 1764,
-  "tools": 985,
-  "input": 61295261,
-  "output": 2391979,
-  "thinking": 1288138,
-  "cache_read": 39405408,
-  "cache_creation": 4177776
+  "sessions": 85,
+  "msgs": 1706,
+  "tools": 960,
+  "input": 62168895,
+  "output": 2419052,
+  "thinking": 1299363,
+  "cache_read": 39432382,
+  "cache_creation": 4220212
  },
  "by_project": [
   {
@@ -49,31 +49,31 @@
   },
   {
    "label": "os-lit-review",
-   "cost_usd": 10.495,
+   "cost_usd": 10.498,
    "api_s": 1316,
    "lines_added": 0,
    "lines_removed": 0,
-   "sessions": 4,
+   "sessions": 5,
    "msgs": 0,
    "tools": 0,
-   "input": 308642,
-   "output": 146188,
+   "input": 308644,
+   "output": 146203,
    "thinking": 35458,
-   "cache_read": 6502345,
-   "cache_creation": 359765
+   "cache_read": 6515832,
+   "cache_creation": 376796
   },
   {
    "label": "hermes",
-   "cost_usd": 5.382,
+   "cost_usd": 5.498,
    "api_s": 0,
    "lines_added": 0,
    "lines_removed": 0,
    "sessions": 28,
    "msgs": 0,
    "tools": 0,
-   "input": 36372451,
-   "output": 970887,
-   "thinking": 551949,
+   "input": 37246081,
+   "output": 996307,
+   "thinking": 562417,
    "cache_read": 0,
    "cache_creation": 0
   },
@@ -154,18 +154,18 @@
   },
   {
    "label": "hermes-cache-scratch",
-   "cost_usd": 1.179,
-   "api_s": 319,
+   "cost_usd": 1.298,
+   "api_s": 331,
    "lines_added": 0,
    "lines_removed": 0,
-   "sessions": 1,
+   "sessions": 2,
    "msgs": 0,
    "tools": 0,
-   "input": 30205,
-   "output": 32205,
-   "thinking": 19553,
-   "cache_read": 42106,
-   "cache_creation": 16459
+   "input": 30207,
+   "output": 33843,
+   "thinking": 20310,
+   "cache_read": 55593,
+   "cache_creation": 41864
   },
   {
    "label": "workspace",
@@ -184,6 +184,46 @@
   }
  ],
  "sessions": [
+  {
+   "label": "os-lit-review",
+   "started_at": 1797632872661,
+   "dur_s": 1,
+   "cost_real": 0.0035,
+   "cost_est": 0.0,
+   "msgs": 0,
+   "tools": 0,
+   "src": "claude",
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "tokens": {
+    "input": 2,
+    "output": 15,
+    "thinking": 0,
+    "cache_read": 13487,
+    "cache_creation": 17031
+   }
+  },
+  {
+   "label": "hermes-cache-scratch",
+   "started_at": 1797632106853,
+   "dur_s": 14,
+   "cost_real": 0.1194,
+   "cost_est": 0.0,
+   "msgs": 0,
+   "tools": 0,
+   "src": "claude",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "tokens": {
+    "input": 2,
+    "output": 1638,
+    "thinking": 757,
+    "cache_read": 13487,
+    "cache_creation": 25405
+   }
+  },
   {
    "label": "hermes-scripts-supreme-court",
    "started_at": 1797608581090,
@@ -946,9 +986,9 @@
    "started_at": 1797564187586,
    "dur_s": 0,
    "cost_real": 0.0,
-   "cost_est": 0.7282,
-   "msgs": 101,
-   "tools": 45,
+   "cost_est": 0.8438,
+   "msgs": 43,
+   "tools": 20,
    "src": "hermes",
    "models": [
     "qwen3",
@@ -956,53 +996,11 @@
     "Qwen/Qwen3.8-Flash-Next-FP8"
    ],
    "tokens": {
-    "input": 5386318,
-    "output": 89823,
-    "thinking": 48980,
+    "input": 6259948,
+    "output": 115243,
+    "thinking": 59448,
     "cache_read": 0,
     "cache_creation": 0
-   }
-  },
-  {
-   "label": "patch-watch",
-   "started_at": 1797558119785,
-   "dur_s": 236,
-   "cost_real": 1.1116,
-   "cost_est": 0.0,
-   "msgs": 0,
-   "tools": 0,
-   "src": "claude",
-   "models": [
-    "claude-haiku-5-5",
-    "claude-opus-5-5"
-   ],
-   "tokens": {
-    "input": 285261,
-    "output": 56013,
-    "thinking": 17292,
-    "cache_read": 628402,
-    "cache_creation": 302791
-   }
-  },
-  {
-   "label": "patch-watch",
-   "started_at": 1797557941972,
-   "dur_s": 185,
-   "cost_real": 1.9622,
-   "cost_est": 0.0,
-   "msgs": 0,
-   "tools": 0,
-   "src": "claude",
-   "models": [
-    "claude-haiku-5-5",
-    "claude-opus-5-5"
-   ],
-   "tokens": {
-    "input": 282869,
-    "output": 37621,
-    "thinking": 13207,
-    "cache_read": 1026005,
-    "cache_creation": 371633
    }
   }
  ],
@@ -6912,41 +6910,41 @@
    {
     "d": "2026-11-30",
     "runs": 32.0,
-    "ms": 1802.0,
-    "tc": 890.0,
-    "api": 7601.0,
+    "ms": 1822.0,
+    "tc": 898.0,
+    "api": 7611.0,
     "cost": {
      "hermes-scripts-fleet-dash": 6.2349,
      "other": 13.3135
     },
     "ce": {
-     "hermes": 66.5388,
+     "hermes": 66.6485,
      "home": 1.3961,
      "patch-watch": 0.6994
     },
     "tok": {
-     "hermes": 495321495,
+     "hermes": 496177219,
      "home": 10162425,
      "patch-watch": 5274695,
      "hermes-scripts-fleet-dash": 371630,
      "other": 826193
     },
     "inp": {
-     "hermes": 485479165,
+     "hermes": 486324509,
      "home": 9887230,
      "patch-watch": 5170792,
      "hermes-scripts-fleet-dash": 238538,
      "other": 495207
     },
     "out": {
-     "hermes": 6456570,
+     "hermes": 6464775,
      "home": 177380,
      "patch-watch": 71050,
      "hermes-scripts-fleet-dash": 101370,
      "other": 247084
     },
     "rsn": {
-     "hermes": 3385760,
+     "hermes": 3387935,
      "home": 97815,
      "patch-watch": 32853,
      "hermes-scripts-fleet-dash": 31722,
@@ -7068,9 +7066,9 @@
    {
     "d": "2026-12-03",
     "runs": 68.0,
-    "ms": 1268.0,
-    "tc": 619.0,
-    "api": 3581.0,
+    "ms": 1311.0,
+    "tc": 643.0,
+    "api": 3600.0,
     "cost": {
      "hermes": 0.3243,
      "hermes-scripts-supreme-court": 0.7713,
@@ -7078,33 +7076,33 @@
      "other": 3.6657
     },
     "ce": {
-     "hermes": 29.468,
+     "hermes": 29.6773,
      "home": 0.5537,
      "other": 3.3806
     },
     "tok": {
-     "hermes": 223787607,
+     "hermes": 225408965,
      "home": 4157695,
      "hermes-scripts-supreme-court": 203100,
      "hermes-scripts-fleet-dash": 721792,
      "other": 24571924
     },
     "inp": {
-     "hermes": 217443328,
+     "hermes": 219042108,
      "home": 4077147,
      "hermes-scripts-supreme-court": 24,
      "hermes-scripts-fleet-dash": 506451,
      "other": 23674134
     },
     "out": {
-     "hermes": 4367388,
+     "hermes": 4382709,
      "home": 51813,
      "hermes-scripts-supreme-court": 113481,
      "hermes-scripts-fleet-dash": 175799,
      "other": 572974
     },
     "rsn": {
-     "hermes": 1976891,
+     "hermes": 1984148,
      "home": 28735,
      "hermes-scripts-supreme-court": 89595,
      "hermes-scripts-fleet-dash": 39542,
@@ -7296,36 +7294,36 @@
    {
     "d": "2026-12-07",
     "runs": 19.0,
-    "ms": 1236.0,
-    "tc": 640.0,
-    "api": 1357.0,
+    "ms": 1290.0,
+    "tc": 664.0,
+    "api": 1387.0,
     "cost": {},
     "ce": {
-     "hermes": 6.2097,
+     "hermes": 6.5361,
      "home": 0.4761,
      "patch-watch": 0.2861,
      "marbury": 6.204
     },
     "tok": {
-     "hermes": 49128517,
+     "hermes": 51767880,
      "home": 3615957,
      "patch-watch": 2114665,
      "marbury": 45689742
     },
     "inp": {
-     "hermes": 48081949,
+     "hermes": 50681312,
      "home": 3553866,
      "patch-watch": 2067153,
      "marbury": 44298510
     },
     "out": {
-     "hermes": 736154,
+     "hermes": 764392,
      "home": 41173,
      "patch-watch": 30668,
      "marbury": 912021
     },
     "rsn": {
-     "hermes": 310414,
+     "hermes": 322176,
      "home": 20918,
      "patch-watch": 16844,
      "marbury": 479211
@@ -7550,41 +7548,41 @@
    {
     "d": "2026-12-17",
     "runs": 23.0,
-    "ms": 812.0,
-    "tc": 448.0,
-    "api": 550.0,
+    "ms": 754.0,
+    "tc": 423.0,
+    "api": 563.0,
     "cost": {
      "patch-watch": 3.0738,
      "other": 11.8105
     },
     "ce": {
-     "hermes": 4.1419,
+     "hermes": 4.2575,
      "home": 0.4889,
      "marbury": 0.3306
     },
     "tok": {
-     "hermes": 29145470,
+     "hermes": 30054988,
      "home": 3633581,
      "patch-watch": 692263,
      "marbury": 2305388,
      "other": 577608
     },
     "inp": {
-     "hermes": 27916147,
+     "hermes": 28789777,
      "home": 3555764,
      "patch-watch": 568130,
      "marbury": 2226078,
      "other": 338849
     },
     "out": {
-     "hermes": 770945,
+     "hermes": 796365,
      "home": 49195,
      "patch-watch": 93634,
      "marbury": 49070,
      "other": 182164
     },
     "rsn": {
-     "hermes": 458378,
+     "hermes": 468846,
      "home": 28622,
      "patch-watch": 30499,
      "marbury": 30240,
@@ -7601,13 +7599,14 @@
    },
    {
     "d": "2026-12-18",
-    "runs": 25.0,
+    "runs": 27.0,
     "ms": 324.0,
     "tc": 208.0,
-    "api": 136.0,
+    "api": 138.0,
     "cost": {
      "hermes-scripts-supreme-court": 4.5494,
-     "hermes-scripts-genfam-1217-art": 31.0086
+     "hermes-scripts-genfam-1217-art": 31.0086,
+     "other": 0.1229
     },
     "ce": {
      "hermes": 0.693,
@@ -7617,33 +7616,39 @@
      "hermes": 4990264,
      "home": 803748,
      "hermes-scripts-supreme-court": 343323,
-     "hermes-scripts-genfam-1217-art": 1593694
+     "hermes-scripts-genfam-1217-art": 1593694,
+     "other": 2414
     },
     "inp": {
      "hermes": 4838451,
      "home": 787341,
      "hermes-scripts-supreme-court": 154637,
-     "hermes-scripts-genfam-1217-art": 800213
+     "hermes-scripts-genfam-1217-art": 800213,
+     "other": 4
     },
     "out": {
      "hermes": 110852,
      "home": 10724,
      "hermes-scripts-supreme-court": 117952,
-     "hermes-scripts-genfam-1217-art": 512842
+     "hermes-scripts-genfam-1217-art": 512842,
+     "other": 1653
     },
     "rsn": {
      "hermes": 40961,
      "home": 5683,
      "hermes-scripts-supreme-court": 70734,
-     "hermes-scripts-genfam-1217-art": 280639
+     "hermes-scripts-genfam-1217-art": 280639,
+     "other": 757
     },
     "cr": {
      "hermes-scripts-supreme-court": 162780,
-     "hermes-scripts-genfam-1217-art": 30964630
+     "hermes-scripts-genfam-1217-art": 30964630,
+     "other": 26974
     },
     "cc": {
      "hermes-scripts-supreme-court": 1000739,
-     "hermes-scripts-genfam-1217-art": 808755
+     "hermes-scripts-genfam-1217-art": 808755,
+     "other": 42436
     }
    }
   ],
@@ -7891,93 +7896,60 @@
     },
     {
      "h": 14,
-     "runs": 17.5,
-     "ms": 541.0,
-     "tc": 278.0,
-     "api": 269.0,
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
      "cost": {},
-     "ce": {
-      "hermes": 1.5092,
-      "marbury": 0.3899
-     },
-     "tok": {
-      "hermes": 9842304,
-      "marbury": 2818090
-     },
-     "inp": {
-      "hermes": 9382002,
-      "marbury": 2749755
-     },
-     "out": {
-      "hermes": 306605,
-      "marbury": 43094
-     },
-     "rsn": {
-      "hermes": 153697,
-      "marbury": 25240
-     },
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
      "cr": {},
      "cc": {}
     },
     {
      "h": 15,
-     "runs": 4.5,
-     "ms": 148.0,
-     "tc": 79.0,
-     "api": 83.0,
-     "cost": {
-      "other": 0.3529
-     },
-     "ce": {
-      "marbury": 0.5272
-     },
-     "tok": {
-      "marbury": 3772708,
-      "other": 69259
-     },
-     "inp": {
-      "marbury": 3670834,
-      "other": 4
-     },
-     "out": {
-      "marbury": 66030,
-      "other": 37611
-     },
-     "rsn": {
-      "marbury": 35844,
-      "other": 31644
-     },
+     "runs": 0,
+     "ms": 0,
+     "tc": 0,
+     "api": 0,
+     "cost": {},
+     "ce": {},
+     "tok": {},
+     "inp": {},
+     "out": {},
+     "rsn": {},
      "cr": {},
-     "cc": {
-      "other": 317484
-     }
+     "cc": {}
     },
     {
      "h": 16,
-     "runs": 6.7,
-     "ms": 422.7,
-     "tc": 222.1,
-     "api": 306.7,
+     "runs": 4.7,
+     "ms": 292.7,
+     "tc": 153.1,
+     "api": 245.7,
      "cost": {},
      "ce": {
       "hermes": 1.8378,
-      "marbury": 0.5776
+      "marbury": 0.1084
      },
      "tok": {
       "hermes": 13000746,
-      "marbury": 4237483
+      "marbury": 755153
      },
      "inp": {
       "hermes": 12663416,
-      "marbury": 4141806
+      "marbury": 734924
      },
      "out": {
       "hermes": 228422,
-      "marbury": 66843
+      "marbury": 15183
      },
      "rsn": {
       "hermes": 108907,
-      "marbury": 28834
+      "marbury": 5046
      },
      "cr": {},
      "cc": {}
@@ -9549,24 +9521,24 @@
     {
      "h": 0,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -9574,24 +9546,24 @@
     {
      "h": 1,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -9689,28 +9661,28 @@
     {
      "h": 8,
      "runs": 2.06,
-     "ms": 170.4,
-     "tc": 91.0,
-     "api": 109.8,
+     "ms": 173.4,
+     "tc": 92.3,
+     "api": 111.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "marbury": 0.6359
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "marbury": 4603978
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "marbury": 4473989
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "marbury": 85221
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "marbury": 44768
      },
      "cr": {},
@@ -9719,32 +9691,32 @@
     {
      "h": 9,
      "runs": 4.06,
-     "ms": 198.4,
-     "tc": 97.0,
-     "api": 153.8,
+     "ms": 201.4,
+     "tc": 98.3,
+     "api": 155.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "home": 0.2466,
       "marbury": 0.7614
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "home": 1882783,
       "marbury": 5538500
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "home": 1852395,
       "marbury": 5356752
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "home": 20089,
       "marbury": 118699
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "home": 10299,
       "marbury": 63049
      },
@@ -9754,28 +9726,28 @@
     {
      "h": 10,
      "runs": 1.56,
-     "ms": 115.9,
-     "tc": 57.5,
-     "api": 106.8,
+     "ms": 118.9,
+     "tc": 58.8,
+     "api": 108.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "marbury": 0.6768
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "marbury": 5030016
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "marbury": 4892714
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "marbury": 90942
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "marbury": 46360
      },
      "cr": {},
@@ -9784,28 +9756,28 @@
     {
      "h": 11,
      "runs": 1.56,
-     "ms": 110.4,
-     "tc": 60.0,
-     "api": 126.3,
+     "ms": 113.4,
+     "tc": 61.3,
+     "api": 128.0,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "marbury": 0.8769
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "marbury": 6557135
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "marbury": 6345224
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "marbury": 138676
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "marbury": 73234
      },
      "cr": {},
@@ -9814,32 +9786,32 @@
     {
      "h": 12,
      "runs": 3.06,
-     "ms": 184.4,
-     "tc": 100.5,
-     "api": 178.3,
+     "ms": 187.4,
+     "tc": 101.8,
+     "api": 180.0,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "patch-watch": 0.2861,
       "marbury": 1.1261
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "patch-watch": 2114665,
       "marbury": 8343171
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "patch-watch": 2067153,
       "marbury": 8057960
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "patch-watch": 30668,
       "marbury": 187250
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "patch-watch": 16844,
       "marbury": 97962
      },
@@ -9849,28 +9821,28 @@
     {
      "h": 13,
      "runs": 2.56,
-     "ms": 165.9,
-     "tc": 87.5,
-     "api": 145.8,
+     "ms": 168.9,
+     "tc": 88.8,
+     "api": 147.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "marbury": 1.0606
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "marbury": 7819215
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "marbury": 7590134
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "marbury": 153468
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "marbury": 75613
      },
      "cr": {},
@@ -9879,28 +9851,28 @@
     {
      "h": 14,
      "runs": 1.06,
-     "ms": 95.4,
-     "tc": 51.0,
-     "api": 99.8,
+     "ms": 98.4,
+     "tc": 52.3,
+     "api": 101.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "marbury": 0.6512
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "marbury": 4782802
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "marbury": 4656173
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "marbury": 82031
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "marbury": 44598
      },
      "cr": {},
@@ -9909,28 +9881,28 @@
     {
      "h": 15,
      "runs": 0.56,
-     "ms": 38.4,
-     "tc": 18.5,
-     "api": 74.8,
+     "ms": 41.4,
+     "tc": 19.8,
+     "api": 76.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "marbury": 0.415
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "marbury": 3014925
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "marbury": 2925563
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "marbury": 55735
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "marbury": 33627
      },
      "cr": {},
@@ -9939,24 +9911,24 @@
     {
      "h": 16,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -9964,28 +9936,28 @@
     {
      "h": 17,
      "runs": 2.06,
-     "ms": 80.4,
-     "tc": 41.0,
-     "api": 65.8,
+     "ms": 83.4,
+     "tc": 42.3,
+     "api": 67.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345,
+      "hermes": 0.3631,
       "home": 0.2295
      },
      "tok": {
-      "hermes": 2729362,
+      "hermes": 2875993,
       "home": 1733174
      },
      "inp": {
-      "hermes": 2671219,
+      "hermes": 2815628,
       "home": 1701471
      },
      "out": {
-      "hermes": 40897,
+      "hermes": 42466,
       "home": 21084
      },
      "rsn": {
-      "hermes": 17245,
+      "hermes": 17899,
       "home": 10619
      },
      "cr": {},
@@ -9994,24 +9966,24 @@
     {
      "h": 18,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -10019,24 +9991,24 @@
     {
      "h": 19,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -10044,24 +10016,24 @@
     {
      "h": 20,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -10069,24 +10041,24 @@
     {
      "h": 21,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -10094,24 +10066,24 @@
     {
      "h": 22,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -10119,24 +10091,24 @@
     {
      "h": 23,
      "runs": 0.06,
-     "ms": 8.4,
-     "tc": 4.0,
-     "api": 32.8,
+     "ms": 11.4,
+     "tc": 5.3,
+     "api": 34.5,
      "cost": {},
      "ce": {
-      "hermes": 0.345
+      "hermes": 0.3631
      },
      "tok": {
-      "hermes": 2729362
+      "hermes": 2875993
      },
      "inp": {
-      "hermes": 2671219
+      "hermes": 2815628
      },
      "out": {
-      "hermes": 40897
+      "hermes": 42466
      },
      "rsn": {
-      "hermes": 17245
+      "hermes": 17899
      },
      "cr": {},
      "cc": {}
@@ -11406,50 +11378,50 @@
    "2026-12-17": [
     {
      "h": 0,
-     "runs": 0.67,
-     "ms": 38.8,
-     "tc": 20.5,
+     "runs": 0.64,
+     "ms": 28.1,
+     "tc": 15.9,
      "api": 36.2,
      "cost": {},
      "ce": {
-      "hermes": 0.3381
+      "hermes": 0.3373
      },
      "tok": {
-      "hermes": 2427131
+      "hermes": 2425512
      },
      "inp": {
-      "hermes": 2321200
+      "hermes": 2317758
      },
      "out": {
-      "hermes": 68949
+      "hermes": 70442
      },
      "rsn": {
-      "hermes": 36982
+      "hermes": 37312
      },
      "cr": {},
      "cc": {}
     },
     {
      "h": 1,
-     "runs": 0.17,
-     "ms": 16.8,
-     "tc": 7.5,
+     "runs": 0.14,
+     "ms": 6.1,
+     "tc": 2.9,
      "api": 12.7,
      "cost": {},
      "ce": {
-      "hermes": 0.1214
+      "hermes": 0.1205
      },
      "tok": {
-      "hermes": 920854
+      "hermes": 919234
      },
      "inp": {
-      "hermes": 897720
+      "hermes": 894278
      },
      "out": {
-      "hermes": 14970
+      "hermes": 16463
      },
      "rsn": {
-      "hermes": 8163
+      "hermes": 8493
      },
      "cr": {},
      "cc": {}
@@ -11571,33 +11543,33 @@
     },
     {
      "h": 9,
-     "runs": 1.17,
-     "ms": 80.8,
-     "tc": 39.5,
+     "runs": 1.14,
+     "ms": 70.1,
+     "tc": 34.9,
      "api": 44.2,
      "cost": {},
      "ce": {
-      "hermes": 0.1214,
+      "hermes": 0.1205,
       "home": 0.1116,
       "marbury": 0.1653
      },
      "tok": {
-      "hermes": 920854,
+      "hermes": 919234,
       "home": 811062,
       "marbury": 1152694
      },
      "inp": {
-      "hermes": 897720,
+      "hermes": 894278,
       "home": 789991,
       "marbury": 1113039
      },
      "out": {
-      "hermes": 14970,
+      "hermes": 16463,
       "home": 13193,
       "marbury": 24535
      },
      "rsn": {
-      "hermes": 8163,
+      "hermes": 8493,
       "home": 7878,
       "marbury": 15120
      },
@@ -11720,16 +11692,26 @@
     },
     {
      "h": 16,
-     "runs": 0,
-     "ms": 0,
-     "tc": 0,
-     "api": 0,
+     "runs": 0.14,
+     "ms": 6.1,
+     "tc": 2.9,
+     "api": 12.7,
      "cost": {},
-     "ce": {},
-     "tok": {},
-     "inp": {},
-     "out": {},
-     "rsn": {},
+     "ce": {
+      "hermes": 0.1205
+     },
+     "tok": {
+      "hermes": 919234
+     },
+     "inp": {
+      "hermes": 894278
+     },
+     "out": {
+      "hermes": 16463
+     },
+     "rsn": {
+      "hermes": 8493
+     },
      "cr": {},
      "cc": {}
     },
@@ -11843,55 +11825,55 @@
     },
     {
      "h": 21,
-     "runs": 3.0,
-     "ms": 178.5,
-     "tc": 100.5,
+     "runs": 2.98,
+     "ms": 167.8,
+     "tc": 95.9,
      "api": 115.7,
      "cost": {},
      "ce": {
-      "hermes": 1.0941
+      "hermes": 1.0933
      },
      "tok": {
-      "hermes": 7600376
+      "hermes": 7598756
      },
      "inp": {
-      "hermes": 7273487
+      "hermes": 7270045
      },
      "out": {
-      "hermes": 200310
+      "hermes": 201802
      },
      "rsn": {
-      "hermes": 126579
+      "hermes": 126909
      },
      "cr": {},
      "cc": {}
     },
     {
      "h": 22,
-     "runs": 4.0,
-     "ms": 117.5,
-     "tc": 66.5,
+     "runs": 3.98,
+     "ms": 106.8,
+     "tc": 61.9,
      "api": 92.7,
      "cost": {
       "other": 3.899
      },
      "ce": {
-      "hermes": 0.8845
+      "hermes": 0.8837
      },
      "tok": {
-      "hermes": 6148445,
+      "hermes": 6146825,
       "other": 170697
      },
      "inp": {
-      "hermes": 5873600,
+      "hermes": 5870158,
       "other": 99912
      },
      "out": {
-      "hermes": 169656,
+      "hermes": 171149,
       "other": 55600
      },
      "rsn": {
-      "hermes": 105188,
+      "hermes": 105518,
       "other": 15185
      },
      "cr": {
@@ -11903,30 +11885,30 @@
     },
     {
      "h": 23,
-     "runs": 5.0,
-     "ms": 245.5,
-     "tc": 145.5,
+     "runs": 4.98,
+     "ms": 234.8,
+     "tc": 140.9,
      "api": 177.2,
      "cost": {
       "other": 3.1952
      },
      "ce": {
-      "hermes": 1.5824
+      "hermes": 1.5816
      },
      "tok": {
-      "hermes": 11127812,
+      "hermes": 11126192,
       "other": 148690
      },
      "inp": {
-      "hermes": 10652422,
+      "hermes": 10648980,
       "other": 94826
      },
      "out": {
-      "hermes": 302089,
+      "hermes": 303582,
       "other": 44946
      },
      "rsn": {
-      "hermes": 173301,
+      "hermes": 173630,
       "other": 8918
      },
      "cr": {
@@ -12245,18 +12227,32 @@
     },
     {
      "h": 16,
-     "runs": 0,
-     "ms": 0,
-     "tc": 0,
-     "api": 0,
-     "cost": {},
+     "runs": 2.0,
+     "ms": 0.0,
+     "tc": 0.0,
+     "api": 2.0,
+     "cost": {
+      "other": 0.1229
+     },
      "ce": {},
-     "tok": {},
-     "inp": {},
-     "out": {},
-     "rsn": {},
-     "cr": {},
-     "cc": {}
+     "tok": {
+      "other": 2414
+     },
+     "inp": {
+      "other": 4
+     },
+     "out": {
+      "other": 1653
+     },
+     "rsn": {
+      "other": 757
+     },
+     "cr": {
+      "other": 26974
+     },
+     "cc": {
+      "other": 42436
+     }
     },
     {
      "h": 17,
@@ -12369,16 +12365,16 @@
    {
     "m": "qwen3",
     "s": 641,
-    "tok": 2773116799,
-    "est": 376.07,
+    "tok": 2779058902,
+    "est": 376.83,
     "real": 0.0
    },
    {
     "m": "claude-sonnet-5-5",
-    "s": 88,
-    "tok": 6933685,
+    "s": 89,
+    "tok": 6936082,
     "est": 0.0,
-    "real": 265.15
+    "real": 265.27
    },
    {
     "m": "claude-opus-5-5",
@@ -12396,10 +12392,10 @@
    },
    {
     "m": "claude-haiku-5-5",
-    "s": 222,
-    "tok": 12510684,
+    "s": 223,
+    "tok": 12510701,
     "est": 0.0,
-    "real": 31.54
+    "real": 31.55
    },
    {
     "m": "gpt-oss",
@@ -12418,7 +12414,7 @@
    {
     "m": "Qwen/Qwen3.8-Flash-Next-FP8",
     "s": 279,
-    "tok": 11928309,
+    "tok": 11935340,
     "est": 3.82,
     "real": 0.0
    },

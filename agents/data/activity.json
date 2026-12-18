@@ -1,10 +1,10 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797622624,
+ "sampled_at": 1797633444,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1797620571,
- "interactive_running": 0,
+ "last_activity_at": 1797633433,
+ "interactive_running": 3,
  "sessions": [
   {
    "src": "hermes",
@@ -12,10 +12,34 @@
    "label": "hermes",
    "sessions": 20,
    "first_started_at": 1796050528,
-   "last_activity_at": 1797620571,
+   "last_activity_at": 1797633433,
+   "active_sessions": 3,
+   "msgs": 1681,
+   "tools": 922,
+   "active": true
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "os-lit-review",
+   "sessions": 4,
+   "first_started_at": null,
+   "last_activity_at": 1797632874,
    "active_sessions": 0,
-   "msgs": 1622,
-   "tools": 891,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "hermes-cache-scratch",
+   "sessions": 2,
+   "first_started_at": null,
+   "last_activity_at": 1797632120,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
    "active": false
   },
   {
@@ -69,34 +93,10 @@
   {
    "src": "claude",
    "profile": null,
-   "label": "os-lit-review",
-   "sessions": 3,
-   "first_started_at": null,
-   "last_activity_at": 1797572063,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
    "label": "patch-watch",
    "sessions": 2,
    "first_started_at": null,
    "last_activity_at": 1797558355,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-cache-scratch",
-   "sessions": 1,
-   "first_started_at": null,
-   "last_activity_at": 1797553367,
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
