@@ -1,22 +1,46 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797557690,
+ "sampled_at": 1797568509,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1797557495,
- "interactive_running": 1,
+ "last_activity_at": 1797568522,
+ "interactive_running": 6,
  "sessions": [
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 5,
-   "first_started_at": 1796057769,
-   "last_activity_at": 1797557495,
-   "active_sessions": 1,
-   "msgs": 634,
-   "tools": 296,
+   "sessions": 12,
+   "first_started_at": 1796050528,
+   "last_activity_at": 1797568522,
+   "active_sessions": 6,
+   "msgs": 925,
+   "tools": 474,
    "active": true
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "os-lit-review",
+   "sessions": 2,
+   "first_started_at": null,
+   "last_activity_at": 1797567378,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "patch-watch",
+   "sessions": 2,
+   "first_started_at": null,
+   "last_activity_at": 1797558355,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
   },
   {
    "src": "claude",
@@ -52,18 +76,6 @@
    "active_sessions": 0,
    "msgs": 127,
    "tools": 66,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "os-lit-review",
-   "sessions": 1,
-   "first_started_at": null,
-   "last_activity_at": 1797530606,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
    "active": false
   },
   {
