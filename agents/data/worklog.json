@@ -1,42 +1,42 @@
 {
  "schema": "worklog.v2",
- "sampled_at": 1797579329,
+ "sampled_at": 1797590150,
  "delegated_runs": [
   {
    "id": "run-0",
    "name": "one-shot run 6501f840",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "opus",
    "start": 1797577835,
-   "duration_s": 1494,
-   "last_activity_age_s": 0,
-   "stale": false,
-   "usage": "137.4k out · 2.7M in",
-   "gist": "reading"
+   "duration_s": 2232,
+   "last_activity_age_s": 10083,
+   "stale": true,
+   "usage": "175.7k out · 13.3M in · $11.03",
+   "gist": "final reply sent"
   },
   {
    "id": "run-1",
    "name": "one-shot run 93d5ae00",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "opus",
    "start": 1797578022,
-   "duration_s": 1307,
-   "last_activity_age_s": 0,
-   "stale": false,
-   "usage": "114.6k out · 4.1M in",
-   "gist": "reading"
+   "duration_s": 1799,
+   "last_activity_age_s": 10329,
+   "stale": true,
+   "usage": "132.0k out · 9.2M in · $11.44",
+   "gist": "final reply sent"
   },
   {
    "id": "run-2",
    "name": "one-shot run fb4d0ffb",
-   "state": "ACTIVE",
+   "state": "FINISHED",
    "model_chip": "opus",
    "start": 1797577734,
-   "duration_s": 1595,
-   "last_activity_age_s": 0,
-   "stale": false,
+   "duration_s": 1466,
+   "last_activity_age_s": 10950,
+   "stale": true,
    "usage": "117.4k out · 9.3M in · $8.55",
-   "gist": "writing a reply"
+   "gist": "final reply sent"
   },
   {
    "id": "run-3",
@@ -45,8 +45,8 @@
    "model_chip": "haiku",
    "start": 1797578885,
    "duration_s": 24,
-   "last_activity_age_s": 420,
-   "stale": false,
+   "last_activity_age_s": 11241,
+   "stale": true,
    "usage": "5.4k out · 43.3k in · $0.01",
    "gist": "final reply sent"
   }
@@ -86,13 +86,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1797577835,
-   "last_event_at": 1797579329,
-   "duration_s": 1494,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1797580067,
+   "duration_s": 2232,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -109,10 +109,10 @@
     "complete": true,
     "missing": [],
     "model": "opus",
-    "tokens_in": 2700000,
-    "tokens_out": 137400
+    "tokens_in": 13300000,
+    "tokens_out": 175700
    },
-   "summary": "reading",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -123,13 +123,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1797578022,
-   "last_event_at": 1797579329,
-   "duration_s": 1307,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1797579821,
+   "duration_s": 1799,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -146,10 +146,10 @@
     "complete": true,
     "missing": [],
     "model": "opus",
-    "tokens_in": 4099999,
-    "tokens_out": 114600
+    "tokens_in": 9200000,
+    "tokens_out": 132000
    },
-   "summary": "reading",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -160,13 +160,13 @@
    "parent_id": "default",
    "project_id": null,
    "started_at": 1797577734,
-   "last_event_at": 1797579329,
-   "duration_s": 1595,
-   "in_progress": true,
-   "outcome": "unknown",
-   "agent_state": "running",
+   "last_event_at": 1797579200,
+   "duration_s": 1466,
+   "in_progress": false,
+   "outcome": "completed",
+   "agent_state": null,
    "stalled": false,
-   "freshness": "current",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
@@ -186,7 +186,7 @@
     "tokens_in": 9300000,
     "tokens_out": 117400
    },
-   "summary": "writing a reply",
+   "summary": "final reply sent",
    "attempts": null
   },
   {
@@ -203,7 +203,7 @@
    "outcome": "completed",
    "agent_state": null,
    "stalled": false,
-   "freshness": "delayed",
+   "freshness": "stale",
    "report": {
     "state": "unknown",
     "at": null,
