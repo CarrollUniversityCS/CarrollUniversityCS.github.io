@@ -1,9 +1,9 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797600968,
+ "sampled_at": 1797611790,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1797581788,
+ "last_activity_at": 1797611010,
  "interactive_running": 0,
  "sessions": [
   {
@@ -12,10 +12,46 @@
    "label": "hermes",
    "sessions": 20,
    "first_started_at": 1796050528,
-   "last_activity_at": 1797581788,
+   "last_activity_at": 1797611010,
    "active_sessions": 0,
-   "msgs": 1564,
-   "tools": 864,
+   "msgs": 1540,
+   "tools": 853,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "hermes-scripts-supreme-court",
+   "sessions": 16,
+   "first_started_at": null,
+   "last_activity_at": 1797608618,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
+   "active": false
+  },
+  {
+   "src": "hermes",
+   "profile": "hermes",
+   "label": "home",
+   "sessions": 2,
+   "first_started_at": 1797548455,
+   "last_activity_at": 1797607150,
+   "active_sessions": 0,
+   "msgs": 104,
+   "tools": 55,
+   "active": false
+  },
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "patch-watch-history",
+   "sessions": 1,
+   "first_started_at": null,
+   "last_activity_at": 1797606616,
+   "active_sessions": 0,
+   "msgs": 0,
+   "tools": 0,
    "active": false
   },
   {
@@ -25,18 +61,6 @@
    "sessions": 3,
    "first_started_at": null,
    "last_activity_at": 1797580067,
-   "active_sessions": 0,
-   "msgs": 0,
-   "tools": 0,
-   "active": false
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "hermes-scripts-supreme-court",
-   "sessions": 4,
-   "first_started_at": null,
-   "last_activity_at": 1797578909,
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
@@ -88,30 +112,6 @@
    "active_sessions": 0,
    "msgs": 0,
    "tools": 0,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "home",
-   "sessions": 2,
-   "first_started_at": 1797519654,
-   "last_activity_at": 1797549419,
-   "active_sessions": 0,
-   "msgs": 127,
-   "tools": 66,
-   "active": false
-  },
-  {
-   "src": "hermes",
-   "profile": "hermes",
-   "label": "marbury",
-   "sessions": 1,
-   "first_started_at": 1797517215,
-   "last_activity_at": 1797522804,
-   "active_sessions": 0,
-   "msgs": 69,
-   "tools": 34,
    "active": false
   }
  ]
