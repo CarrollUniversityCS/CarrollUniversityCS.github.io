@@ -1,21 +1,33 @@
 {
  "schema": "activity.v1",
- "sampled_at": 1797698371,
+ "sampled_at": 1797709264,
  "window_s": 86400,
  "active_s": 300,
- "last_activity_at": 1797698451,
- "interactive_running": 8,
+ "last_activity_at": 1797709281,
+ "interactive_running": 25,
  "sessions": [
+  {
+   "src": "claude",
+   "profile": null,
+   "label": "os-lit-review",
+   "sessions": 1157,
+   "first_started_at": null,
+   "last_activity_at": 1797709281,
+   "active_sessions": 18,
+   "msgs": 0,
+   "tools": 0,
+   "active": true
+  },
   {
    "src": "hermes",
    "profile": "hermes",
    "label": "hermes",
-   "sessions": 35,
-   "first_started_at": 1796057769,
-   "last_activity_at": 1797698451,
-   "active_sessions": 6,
-   "msgs": 2093,
-   "tools": 1060,
+   "sessions": 49,
+   "first_started_at": 1796050528,
+   "last_activity_at": 1797709263,
+   "active_sessions": 7,
+   "msgs": 3378,
+   "tools": 1756,
    "active": true
   },
   {
@@ -24,23 +36,11 @@
    "label": "marbury",
    "sessions": 3,
    "first_started_at": 1797691098,
-   "last_activity_at": 1797698401,
-   "active_sessions": 1,
-   "msgs": 288,
-   "tools": 149,
-   "active": true
-  },
-  {
-   "src": "claude",
-   "profile": null,
-   "label": "os-lit-review",
-   "sessions": 1074,
-   "first_started_at": null,
-   "last_activity_at": 1797698135,
-   "active_sessions": 1,
-   "msgs": 0,
-   "tools": 0,
-   "active": true
+   "last_activity_at": 1797698522,
+   "active_sessions": 0,
+   "msgs": 293,
+   "tools": 151,
+   "active": false
   },
   {
    "src": "hermes",
