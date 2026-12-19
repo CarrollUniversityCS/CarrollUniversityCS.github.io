@@ -1,6 +1,6 @@
 {
  "schema": "fleet.v2",
- "sampled_at": 1797676722,
+ "sampled_at": 1797687544,
  "meta": {
   "thresholds_s": {
    "current": 360,
@@ -33,9 +33,9 @@
    "stale": false,
    "waiting_on_pi": false,
    "gist": "receiving stream response",
-   "last_activity_at": 1797676687,
-   "last_activity_age_s": 35,
-   "calls": 14,
+   "last_activity_at": 1797687539,
+   "last_activity_age_s": 5,
+   "calls": 19,
    "agent_state": "running",
    "freshness": "current",
    "stalled": false,
@@ -56,9 +56,9 @@
    "stale": false,
    "waiting_on_pi": false,
    "gist": null,
-   "last_activity_at": 1797676680,
-   "last_activity_age_s": 42,
-   "last_tick_at": 1797676680,
+   "last_activity_at": 1797687518,
+   "last_activity_age_s": 26,
+   "last_tick_at": 1797687518,
    "children_supervised": 2,
    "agent_state": "idle",
    "freshness": "current",
@@ -81,10 +81,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "running now “Ingest court ruling heph-assignment-fidelity (PASS, overturn=false, case_hash 177d91bc6cfecfe7). Rea” (attempt 0/3, accepted); 65 more task(s) open; last report 12.6d ago: outcome missing_report (no summary text)",
+   "gist": "running now “Ingest court ruling heph-assignment-fidelity (PASS, overturn=false, case_hash 177d91bc6cfecfe7). Rea” (attempt 0/3, accepted); 65 more task(s) open; last report 12.7d ago: outcome missing_report (no summary text)",
    "open_tasks": 66,
    "last_activity_at": 1796591222,
-   "last_activity_age_s": 1085500,
+   "last_activity_age_s": 1096322,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -107,10 +107,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": "no report received",
-   "gist": "waiting for next dispatch “Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly” (attempt 0/3, accepted); 20 more task(s) open; last report 4.7d ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Verify the first live atom-capture run (scheduled 16:50 CST / 22:50 UTC 2026-12-06) landed correctly” (attempt 0/3, accepted); 20 more task(s) open; last report 4.8d ago: outcome missing_report (no summary text)",
    "open_tasks": 21,
    "last_activity_at": 1797273771,
-   "last_activity_age_s": 402951,
+   "last_activity_age_s": 413773,
    "agent_state": "unknown",
    "freshness": "stale",
    "stalled": true,
@@ -133,10 +133,10 @@
    "stale": true,
    "waiting_on_pi": false,
    "substate": null,
-   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 17.5d ago: outcome missing_report (no summary text)",
+   "gist": "waiting for next dispatch “Execute Phase 3 completion and Phase 4 (scoring) of the certified scorecard run. The court ruling wi” (attempt 0/3, accepted); 5 more task(s) open; last report 17.6d ago: outcome missing_report (no summary text)",
    "open_tasks": 6,
    "last_activity_at": 1796168058,
-   "last_activity_age_s": 1508664,
+   "last_activity_age_s": 1519486,
    "agent_state": "waiting",
    "freshness": "stale",
    "stalled": true,
@@ -535,11 +535,11 @@
  },
  "dispatch": [
   {
-   "at": 1797676687,
+   "at": 1797687538,
    "target": "Hermes · hermes",
    "state": "RUNNING",
    "task": null,
-   "gist": "interactive hermes session · 24 in last 24 h · 1465 msgs · 735 tool calls",
+   "gist": "interactive hermes session · 30 in last 24 h · 1889 msgs · 960 tool calls",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -547,7 +547,7 @@
    "run_id": null
   },
   {
-   "at": 1797676680,
+   "at": 1797687518,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -559,7 +559,7 @@
    "run_id": null
   },
   {
-   "at": 1797676680,
+   "at": 1797687518,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -571,7 +571,7 @@
    "run_id": null
   },
   {
-   "at": 1797676380,
+   "at": 1797687218,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -583,7 +583,7 @@
    "run_id": null
   },
   {
-   "at": 1797676380,
+   "at": 1797687218,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -595,11 +595,11 @@
    "run_id": null
   },
   {
-   "at": 1797676096,
+   "at": 1797686933,
    "target": "Claude · os-lit-review",
    "state": "DONE",
    "task": null,
-   "gist": "interactive claude session · 701 in last 24 h",
+   "gist": "interactive claude session · 713 in last 24 h",
    "attempts": null,
    "kind": "interactive",
    "meaningful": true,
@@ -607,7 +607,7 @@
    "run_id": null
   },
   {
-   "at": 1797676080,
+   "at": 1797686918,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -619,7 +619,7 @@
    "run_id": null
   },
   {
-   "at": 1797676080,
+   "at": 1797686918,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -631,7 +631,7 @@
    "run_id": null
   },
   {
-   "at": 1797675780,
+   "at": 1797686618,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -643,7 +643,7 @@
    "run_id": null
   },
   {
-   "at": 1797675780,
+   "at": 1797686618,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -655,7 +655,7 @@
    "run_id": null
   },
   {
-   "at": 1797675480,
+   "at": 1797686318,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -667,7 +667,7 @@
    "run_id": null
   },
   {
-   "at": 1797675480,
+   "at": 1797686318,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -679,7 +679,7 @@
    "run_id": null
   },
   {
-   "at": 1797675180,
+   "at": 1797686018,
    "target": "Orchestration",
    "state": "IDLE",
    "task": null,
@@ -691,7 +691,7 @@
    "run_id": null
   },
   {
-   "at": 1797675180,
+   "at": 1797686018,
    "target": "Patch Watch",
    "state": "IDLE",
    "task": null,
@@ -934,28 +934,28 @@
  "activity": {
   "window_s": 86400,
   "active_s": 300,
-  "last_activity_at": 1797676687,
-  "interactive_running": 3,
+  "last_activity_at": 1797687538,
+  "interactive_running": 6,
   "sessions": [
    {
     "src": "hermes",
     "profile": "hermes",
     "label": "hermes",
-    "sessions": 24,
+    "sessions": 30,
     "first_started_at": 1796057769,
-    "last_activity_at": 1797676687,
-    "active_sessions": 3,
-    "msgs": 1465,
-    "tools": 735,
+    "last_activity_at": 1797687538,
+    "active_sessions": 6,
+    "msgs": 1889,
+    "tools": 960,
     "active": true
    },
    {
     "src": "claude",
     "profile": null,
     "label": "os-lit-review",
-    "sessions": 701,
+    "sessions": 713,
     "first_started_at": null,
-    "last_activity_at": 1797676096,
+    "last_activity_at": 1797686933,
     "active_sessions": 0,
     "msgs": 0,
     "tools": 0,
@@ -1022,6 +1022,6 @@
     "active": false
    }
   ],
-  "last_real_work_at": 1797676687
+  "last_real_work_at": 1797687538
  }
 }
